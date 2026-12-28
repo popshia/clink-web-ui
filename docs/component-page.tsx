@@ -11,8 +11,9 @@ const examples = import.meta.glob<{ default: React.ComponentType }>("./examples/
 const code = import.meta.glob<string>("./examples/*.tsx", { eager: true, query: "?raw", import: "default" });
 
 const linked = guidance.filter((component) => hasPage(component.name));
+// Names without a page count too, so that "Prompt Input" doesn't become a link to Input.
 const names = new RegExp(
-  `\\b(${linked
+  `\\b(${guidance
     .map((component) => component.name)
     .sort((a, b) => b.length - a.length)
     .join("|")})\\b`,
