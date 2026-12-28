@@ -1,0 +1,13 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentPage } from "../../component-page";
+import * as stories from "../../../stories/form.stories";
+
+<Meta title="Forms/Checkbox" />
+
+<ComponentPage
+  name="Checkbox"
+  api={["Checkbox", "CheckboxGroup"]}
+  examples={{
+    "States and select all": stories.Checkboxes,
+  }}
+/>

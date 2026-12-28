@@ -1,0 +1,15 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentPage } from "../../component-page";
+import * as stories from "../../../stories/data.stories";
+
+<Meta title="Data Display/Table" />
+
+<ComponentPage
+  name="Table"
+  api={["Table", "TableHead", "TableRow", "TableCell"]}
+  examples={{
+    "Sorting": stories.TableDefault,
+    "Compact": stories.TableCompact,
+    "Rows that open and select": stories.TableSelection,
+  }}
+/>

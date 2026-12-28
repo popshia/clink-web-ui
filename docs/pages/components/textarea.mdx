@@ -1,0 +1,13 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentPage } from "../../component-page";
+import * as stories from "../../../stories/choices.stories";
+
+<Meta title="Forms/Textarea" />
+
+<ComponentPage
+  name="Textarea"
+  api={["Textarea"]}
+  examples={{
+    "Character count and states": stories.TextareaStory,
+  }}
+/>

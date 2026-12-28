@@ -1,0 +1,31 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Getting started/Languages" />
+
+# Languages
+
+Components have a few texts of their own, such as 關閉, 下一頁 and the names of the months. `WebUIProvider` sets their language. All other texts are yours.
+
+```tsx
+<WebUIProvider locale="en">
+  <App />
+</WebUIProvider>
+```
+
+`locale` is `zh-TW` or `en`. Traditional Chinese is the default. Also set `lang` on the `<html>` element, so browsers and screen readers use the right language.
+
+## Change a built-in text
+
+Pass only the texts you want to change:
+
+```tsx
+<WebUIProvider locale="zh-TW" messages={{ noNotifications: "目前沒有新消息" }}>
+  <App />
+</WebUIProvider>
+```
+
+Your editor suggests the names of all texts.
+
+## Leave room for English
+
+English is often one and a half times as long as Chinese. Try each page in both languages, and avoid fixed widths on buttons and labels.

@@ -1,0 +1,13 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentPage } from "../../component-page";
+import * as stories from "../../../stories/display.stories";
+
+<Meta title="Feedback/Notification Panel" />
+
+<ComponentPage
+  name="Notification Panel"
+  api={["NotificationPanel"]}
+  examples={{
+    "With messages and empty": stories.NotificationPanelStory,
+  }}
+/>

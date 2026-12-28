@@ -1,0 +1,17 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentPage } from "../../component-page";
+import * as stories from "../../../stories/button.stories";
+
+<Meta title="Actions/Button" />
+
+<ComponentPage
+  name="Button"
+  api={["Button", "IconButton", "TextLink"]}
+  examples={{
+    "Variants": stories.Variants,
+    "Sizes": stories.Sizes,
+    "Loading": stories.Loading,
+    "Icon buttons": stories.IconButtons,
+    "Links": stories.Links,
+  }}
+/>

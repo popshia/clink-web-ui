@@ -1,0 +1,13 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentPage } from "../../component-page";
+import * as stories from "../../../stories/navigation.stories";
+
+<Meta title="Navigation/Sidebar" />
+
+<ComponentPage
+  name="Sidebar"
+  api={["Sidebar", "SidebarSection", "SidebarItem", "SidebarAccount", "SkipLink"]}
+  examples={{
+    "Collapsed": stories.SidebarCollapsed,
+  }}
+/>

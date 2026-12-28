@@ -1,0 +1,1815 @@
+[
+  {
+    "name": "Button",
+    "category": "Actions",
+    "figma": "2002:1739",
+    "summary": "Starts an action such as saving, sending or deleting. Icon Button is the same thing without a text label.",
+    "use": [
+      "The one main action of a view or dialog: Primary.",
+      "Other actions next to it: Secondary, or Ghost when space is tight.",
+      "Opening a delete confirmation: Danger Soft.",
+      "The final delete button inside that confirmation: Danger.",
+      "Common actions people know by icon alone, with a Tooltip: Icon Button.",
+      "Going to another page or site: Link."
+    ],
+    "avoid": [
+      "Turning a setting on or off: use Switch.",
+      "Picking one of a few views: use Toggle Group or Tabs.",
+      "Several related actions: use Button Group or Dropdown Menu."
+    ],
+    "notes": [
+      "28 px high for S, 36 for M and 44 for L. Use L on touch screens and keep 8 px between buttons.",
+      "Focus shows a 2 px ring inside the button, so it is never cut off.",
+      "While loading, the button keeps its width, shows a spinner and ignores clicks.",
+      "Every Icon Button has a label for screen readers and a Tooltip.",
+      "Labels are verbs that say what happens: Delete user, not OK."
+    ],
+    "related": [
+      "Button Group",
+      "Dropdown Menu",
+      "Toggle",
+      "Tooltip"
+    ]
+  },
+  {
+    "name": "Button Group",
+    "category": "Actions",
+    "figma": "2002:1740",
+    "summary": "Related actions joined into one control. Text: peer actions. Split: a main action plus a menu. Icons: compact tools. Vertical: stacked tools.",
+    "use": [
+      "Two to five actions that belong together, such as align left, center, right.",
+      "A main action with close variations: Split."
+    ],
+    "avoid": [
+      "Choosing one view: use Toggle Group.",
+      "More than five actions: use Dropdown Menu.",
+      "Actions with different importance: use separate Buttons."
+    ],
+    "notes": [
+      "The group has one name for screen readers, such as \"Align text\".",
+      "Tab moves through each button. Each item keeps its own focus ring.",
+      "In Split, the arrow button needs its own label, such as \"More save options\"."
+    ],
+    "related": [
+      "Button",
+      "Toggle Group",
+      "Dropdown Menu"
+    ]
+  },
+  {
+    "name": "Toggle",
+    "category": "Actions",
+    "figma": "2002:1741",
+    "summary": "A button that stays pressed. For formatting or view options that are on or off.",
+    "use": [
+      "Turning a format or view option on or off, such as bold or show grid.",
+      "A favorite or pin action."
+    ],
+    "avoid": [
+      "A setting that is saved: use Switch.",
+      "A one-time action: use Button."
+    ],
+    "notes": [
+      "Uses the pressed state, so screen readers say \"pressed\" or \"not pressed\".",
+      "The label stays the same in both states. Only the pressed state changes.",
+      "Pressed is shown by fill and text color together with the border, not by color alone."
+    ],
+    "related": [
+      "Toggle Group",
+      "Switch",
+      "Button"
+    ]
+  },
+  {
+    "name": "Toggle Group",
+    "category": "Actions",
+    "figma": "2002:1742",
+    "summary": "A set of options where one (or several) stays on. Segmented: switch between views. Outline: formatting tools.",
+    "use": [
+      "Switching between two to five ways to see the same data, such as list, card and map.",
+      "Formatting tools where several can be on: Outline."
+    ],
+    "avoid": [
+      "Moving between sections of a page: use Tabs.",
+      "A choice inside a form: use Radio Group.",
+      "More than five options: use Select."
+    ],
+    "notes": [
+      "Arrow keys move between options in Segmented.",
+      "One option is always selected in Segmented. Outline may have none.",
+      "Keep labels to one or two words so items stay equal in width."
+    ],
+    "related": [
+      "Tabs",
+      "Radio Group",
+      "Button Group"
+    ]
+  },
+  {
+    "name": "Checkbox",
+    "category": "Forms",
+    "figma": "2002:1744",
+    "summary": "Turns one option on or off, or picks several from a list.",
+    "use": [
+      "Picking any number of options from a list.",
+      "Agreeing to something in a form.",
+      "Selecting rows in a table."
+    ],
+    "avoid": [
+      "A setting that applies right away: use Switch.",
+      "Picking only one: use Radio Group."
+    ],
+    "notes": [
+      "The whole label is clickable. The target is at least 24 by 24 px.",
+      "Mixed means some, not all, of the children are checked.",
+      "Write labels as positive statements: \"Send me updates\", not \"Do not send\"."
+    ],
+    "related": [
+      "Switch",
+      "Radio Group",
+      "Choice Card"
+    ]
+  },
+  {
+    "name": "Choice Card",
+    "category": "Forms",
+    "figma": "2002:1745",
+    "summary": "A large radio option with a title and one line of explanation. All cards in a set are the same size.",
+    "use": [
+      "Two to four options that need a short explanation, such as roles or plans."
+    ],
+    "avoid": [
+      "Options that explain themselves: use Radio Group.",
+      "More than four options: use Select."
+    ],
+    "notes": [
+      "Works as a radio: arrow keys move, Space selects.",
+      "Keep every card in a set the same width and height.",
+      "The description is read after the label."
+    ],
+    "related": [
+      "Radio Group",
+      "Select"
+    ]
+  },
+  {
+    "name": "Color Choice",
+    "category": "Forms",
+    "figma": "2002:1746",
+    "summary": "Picks one color for a tag or category from a fixed set. The color name is always written.",
+    "use": [
+      "Letting people color their own categories."
+    ],
+    "avoid": [
+      "Showing status: status colors are fixed by meaning.",
+      "Free color picking: this library has no custom color picker on purpose, so contrast stays safe."
+    ],
+    "notes": [
+      "The name is under each color, so nobody has to tell colors apart.",
+      "Works as a radio group with arrow keys."
+    ],
+    "related": [
+      "Badge",
+      "Radio Group"
+    ]
+  },
+  {
+    "name": "Combobox",
+    "category": "Forms",
+    "figma": "2002:1747",
+    "summary": "A field you type in to filter a long list, then pick one or several options.",
+    "use": [
+      "Lists with more than eight options, such as cities or members.",
+      "Picking several options that should stay visible as chips: Multiple."
+    ],
+    "avoid": [
+      "Eight options or fewer: use Select.",
+      "Searching pages or actions: use Command."
+    ],
+    "notes": [
+      "Type to filter, arrow keys to move, Enter to pick, Esc to close.",
+      "The number of matches is announced while typing.",
+      "Backspace in an empty field removes the last chip.",
+      "The empty message repeats what was typed and says what to try next."
+    ],
+    "related": [
+      "Select",
+      "Command",
+      "Dropdown Menu"
+    ]
+  },
+  {
+    "name": "Field",
+    "category": "Forms",
+    "figma": "2002:1748",
+    "summary": "Wraps one form control with its label, help text and error message, so every form lines up the same way.",
+    "use": [
+      "Every control in a form that needs a label or help text.",
+      "Horizontal: settings pages, where the label sits left and the control right."
+    ],
+    "avoid": [
+      "Search boxes and filters above a table: use Input alone with a screen reader label.",
+      "A single on or off choice: Switch and Checkbox carry their own label."
+    ],
+    "notes": [
+      "Connect the label, description and error to the control in code, so a screen reader reads all three.",
+      "Say how to fix the problem in the error, not only that it is wrong.",
+      "Check a field when the person leaves it, not while they type."
+    ],
+    "related": [
+      "Label",
+      "Input",
+      "Select",
+      "Textarea"
+    ]
+  },
+  {
+    "name": "File Picker",
+    "category": "Forms",
+    "figma": "2002:1749",
+    "summary": "Uploads one file by dragging it in or browsing. It shows checking, success and failure in place.",
+    "use": [
+      "Uploading a document, image or data file in a form.",
+      "Files that need checking before they are used."
+    ],
+    "avoid": [
+      "Files in a chat message: use Attachment inside Prompt Input.",
+      "Choosing a file already on the server: use Combobox or Dialog with a list."
+    ],
+    "notes": [
+      "The whole area is a button: Enter or Space opens the file browser.",
+      "Dragging is never the only way to add a file.",
+      "Announce when checking ends and whether it worked.",
+      "The error says what was wrong with the file and what to try."
+    ],
+    "related": [
+      "Attachment",
+      "Field",
+      "Progress"
+    ]
+  },
+  {
+    "name": "Input",
+    "category": "Forms",
+    "figma": "2002:1750",
+    "summary": "A single line of text.",
+    "use": [
+      "Short text such as a name, email or title.",
+      "Search, with the leading icon on."
+    ],
+    "avoid": [
+      "More than one line: use Textarea.",
+      "A number with a unit: use Number Field.",
+      "A password: use Password Field.",
+      "Text with a fixed prefix, suffix or button: use Input Group."
+    ],
+    "notes": [
+      "A gray example is never the label.",
+      "Read-only text can be selected and copied. Disabled text cannot.",
+      "The error state always comes with a message, never color alone."
+    ],
+    "related": [
+      "Field",
+      "Input Group",
+      "Textarea",
+      "Password Field"
+    ]
+  },
+  {
+    "name": "Input Group",
+    "category": "Forms",
+    "figma": "2002:1751",
+    "summary": "An Input joined with a prefix, suffix, icon, shortcut or button.",
+    "use": [
+      "A fixed part the person should not type, such as https:// or GB.",
+      "An action on the value itself, such as copy.",
+      "Search with a visible keyboard shortcut."
+    ],
+    "avoid": [
+      "Actions on the whole form: put a Button below the form.",
+      "Stepping a number up and down: use Number Field."
+    ],
+    "notes": [
+      "Read the prefix and suffix together with the label, such as \"Limit, in GB\".",
+      "The button inside has its own focus ring and its own label."
+    ],
+    "related": [
+      "Input",
+      "Number Field",
+      "Button Group"
+    ]
+  },
+  {
+    "name": "Input OTP",
+    "category": "Forms",
+    "figma": "2002:1752",
+    "summary": "Six boxes for a one-time code sent by email, text message or an authenticator app.",
+    "use": [
+      "Two-step sign in.",
+      "Confirming an email address or phone number."
+    ],
+    "avoid": [
+      "Passwords: use Password Field.",
+      "Long codes such as license keys: use Input."
+    ],
+    "notes": [
+      "Build it as one input, so pasting the full code and automatic fill both work.",
+      "Move to the next box by itself. Backspace goes back.",
+      "After an error, keep the code visible and offer to send a new one."
+    ],
+    "related": [
+      "Input",
+      "Field"
+    ]
+  },
+  {
+    "name": "Label",
+    "category": "Forms",
+    "figma": "2002:1753",
+    "summary": "The name of a form control. Can mark a field as required or optional.",
+    "use": [
+      "A control that has no label of its own, such as a custom picker."
+    ],
+    "avoid": [
+      "Controls that already show a label: Input, Select and Textarea.",
+      "Section titles: use a Heading text style."
+    ],
+    "notes": [
+      "Clicking the label puts focus in the control.",
+      "Mark whichever is rarer in the form, required or optional, not both.",
+      "Two to six characters in Chinese, one to three words in English."
+    ],
+    "related": [
+      "Field",
+      "Input"
+    ]
+  },
+  {
+    "name": "Native Select",
+    "category": "Forms",
+    "figma": "2002:1754",
+    "summary": "Looks like Select but opens the browser's or phone's own list.",
+    "use": [
+      "Forms used mostly on phones, where the system list is easiest to use.",
+      "Very long simple lists, such as countries."
+    ],
+    "avoid": [
+      "Options with icons, descriptions or search: use Select or Combobox."
+    ],
+    "notes": [
+      "The browser handles the keyboard, the screen reader and the open list."
+    ],
+    "related": [
+      "Select",
+      "Combobox"
+    ]
+  },
+  {
+    "name": "Number Field",
+    "category": "Forms",
+    "figma": "2002:1755",
+    "summary": "A number with a unit and buttons to step it up or down.",
+    "use": [
+      "Small exact amounts, such as days, copies or retries."
+    ],
+    "avoid": [
+      "A rough value on a scale: use Slider.",
+      "Numbers that are not amounts, such as phone numbers or IDs: use Input."
+    ],
+    "notes": [
+      "Up and Down arrows step the value.",
+      "Say the range in the help text, such as 1 to 365.",
+      "At the limit, disable only the button that would go past it."
+    ],
+    "related": [
+      "Slider",
+      "Input",
+      "Input Group"
+    ]
+  },
+  {
+    "name": "Password Field",
+    "category": "Forms",
+    "figma": "2002:1756",
+    "summary": "Hides what is typed, with a button to show it. Password Rule lists what a new password needs.",
+    "use": [
+      "Signing in, setting or changing a password.",
+      "Password Rule: only where a new password is set."
+    ],
+    "avoid": [
+      "One-time codes: use Input OTP."
+    ],
+    "notes": [
+      "The show button says \"Show password\" or \"Hide password\".",
+      "Allow pasting and password managers.",
+      "Each rule has an icon as well as a color."
+    ],
+    "related": [
+      "Input",
+      "Input OTP"
+    ]
+  },
+  {
+    "name": "Questionnaire",
+    "category": "Forms",
+    "figma": "2002:1757",
+    "summary": "One question at a time with large answers and letter shortcuts. An assistant or a setup guide can ask it.",
+    "use": [
+      "An assistant that needs an answer before it goes on.",
+      "Short surveys and first-time setup."
+    ],
+    "avoid": [
+      "Several fields the person fills in together: use Field in a form.",
+      "A setting with two or three options: use Radio Group."
+    ],
+    "notes": [
+      "Letters pick an answer, Enter goes on.",
+      "Say which question this is, such as 2 of 5.",
+      "Always offer a way to skip or answer in your own words.",
+      "Going back keeps earlier answers."
+    ],
+    "related": [
+      "Radio Group",
+      "Choice Card",
+      "Message"
+    ]
+  },
+  {
+    "name": "Radio Group",
+    "category": "Forms",
+    "figma": "2002:1758",
+    "summary": "Picks exactly one option from a short list that stays visible.",
+    "use": [
+      "Two to five options worth comparing side by side.",
+      "Horizontal: two or three short options."
+    ],
+    "avoid": [
+      "More than five options: use Select.",
+      "On or off: use Switch.",
+      "Options that need an explanation: use Choice Card."
+    ],
+    "notes": [
+      "Tab enters the group, arrow keys move and pick.",
+      "Pick a safe default, unless the choice must be made on purpose.",
+      "The group has a label that asks the question."
+    ],
+    "related": [
+      "Choice Card",
+      "Select",
+      "Toggle Group"
+    ]
+  },
+  {
+    "name": "Select",
+    "category": "Forms",
+    "figma": "2002:1759",
+    "summary": "Picks one option from a list that opens below the field.",
+    "use": [
+      "Five to eight options in a form or filter.",
+      "Tight spaces where a Radio Group does not fit."
+    ],
+    "avoid": [
+      "More than eight options: use Combobox, which has search.",
+      "Two to four options: use Radio Group.",
+      "Running an action: use Action Menu."
+    ],
+    "notes": [
+      "Enter, Space or Down opens the list. Esc closes it without changing the value.",
+      "Typing a letter jumps to the matching option.",
+      "The open list marks the current option with a check, not only a color."
+    ],
+    "related": [
+      "Combobox",
+      "Native Select",
+      "Dropdown Menu"
+    ]
+  },
+  {
+    "name": "Slider",
+    "category": "Forms",
+    "figma": "2002:1760",
+    "summary": "Sets a value by dragging along a scale.",
+    "use": [
+      "A rough value where people adjust and watch the result, such as volume or sensitivity."
+    ],
+    "avoid": [
+      "An exact number: use Number Field.",
+      "Fewer than five steps: use Toggle Group."
+    ],
+    "notes": [
+      "Left and Right arrows move one step, Page Up and Page Down ten.",
+      "Always show the current value as text.",
+      "The handle is at least 24 by 24 px to grab."
+    ],
+    "related": [
+      "Number Field",
+      "Progress"
+    ]
+  },
+  {
+    "name": "Switch",
+    "category": "Forms",
+    "figma": "2002:1761",
+    "summary": "Turns a setting on or off right away, with no save button.",
+    "use": [
+      "Settings that apply as soon as they change."
+    ],
+    "avoid": [
+      "A form with a save button: use Checkbox.",
+      "Picking between two named things: use Radio Group."
+    ],
+    "notes": [
+      "The label names the setting and does not change when it is switched.",
+      "If the change fails, move the switch back and say why in a Toast.",
+      "The target is at least 24 by 24 px."
+    ],
+    "related": [
+      "Checkbox",
+      "Toggle"
+    ]
+  },
+  {
+    "name": "Textarea",
+    "category": "Forms",
+    "figma": "2002:1762",
+    "summary": "Several lines of text, with a character count.",
+    "use": [
+      "Notes, reasons, descriptions and messages in a form."
+    ],
+    "avoid": [
+      "A chat message: use Prompt Input.",
+      "One short line: use Input."
+    ],
+    "notes": [
+      "Let people type past the limit and show an error, instead of cutting their text.",
+      "The field can be made taller and does not scroll the page while typing.",
+      "Announce the count only near the limit."
+    ],
+    "related": [
+      "Input",
+      "Prompt Input",
+      "Field"
+    ]
+  },
+  {
+    "name": "Calendar",
+    "category": "Menus & Pickers",
+    "figma": "2002:1764",
+    "summary": "A month of days to pick one date, several dates or a range.",
+    "use": [
+      "A date that should stay visible on the page, such as in a booking panel.",
+      "Building a new kind of date picker."
+    ],
+    "avoid": [
+      "A date field in a form: use Date Picker, which opens a calendar.",
+      "A date people know by heart, such as a birthday: use Input."
+    ],
+    "notes": [
+      "Arrow keys move by day, Page Up and Page Down by month.",
+      "Today has an outline as well as a color.",
+      "A screen reader hears the full date, such as Monday, December 14, 2026.",
+      "Weeks start on Sunday, as is common in Taiwan."
+    ],
+    "related": [
+      "Date Picker",
+      "Popover"
+    ]
+  },
+  {
+    "name": "Command",
+    "category": "Menus & Pickers",
+    "figma": "2002:1765",
+    "summary": "Search pages and actions from anywhere with the keyboard.",
+    "use": [
+      "Products with many pages or actions, for people who use them every day.",
+      "Opened with Ctrl + K, in a Dialog."
+    ],
+    "avoid": [
+      "Picking a value in a form: use Combobox.",
+      "The only way to reach a page. Every page must also be in the navigation."
+    ],
+    "notes": [
+      "Focus starts in the search field. Arrow keys move, Enter runs, Esc closes.",
+      "Group results under short headings.",
+      "No result repeats what was typed and says what to try."
+    ],
+    "related": [
+      "Combobox",
+      "Dialog",
+      "Kbd"
+    ]
+  },
+  {
+    "name": "Context Menu",
+    "category": "Menus & Pickers",
+    "figma": "2002:1766",
+    "summary": "Actions for the thing under the pointer, opened with a right click or a long press.",
+    "use": [
+      "Shortcuts for expert users on files, rows and canvas items."
+    ],
+    "avoid": [
+      "The only place for an action. Also show it in an Action Menu or toolbar.",
+      "Choosing a value: use Select."
+    ],
+    "notes": [
+      "Shift + F10 or the Menu key opens it at the focused item.",
+      "Put destructive actions last, after a separator, in red."
+    ],
+    "related": [
+      "Dropdown Menu",
+      "Menubar"
+    ]
+  },
+  {
+    "name": "Date Picker",
+    "category": "Menus & Pickers",
+    "figma": "2002:1767",
+    "summary": "Picks one date, with a time if needed. Date Range Picker picks a start and an end.",
+    "use": [
+      "Dates in forms and filters.",
+      "Date Range Picker: reports, logs and history."
+    ],
+    "avoid": [
+      "A calendar that stays open on the page: use Calendar."
+    ],
+    "notes": [
+      "People can also type the date. Show the format in the field.",
+      "Esc closes without changing the date.",
+      "Dates that cannot be picked are disabled, not hidden.",
+      "Text follows the language setting: 2026 年 12 月 or December 2026."
+    ],
+    "related": [
+      "Calendar",
+      "Select"
+    ]
+  },
+  {
+    "name": "Dropdown Menu",
+    "category": "Menus & Pickers",
+    "figma": "2002:1768",
+    "summary": "A list that opens from a button or a field. Pick one option, pick several, or run an action.",
+    "use": [
+      "Single and Multiple: the list of a Select or a filter.",
+      "Searchable: more than eight options.",
+      "Action Menu: actions on a row or card, opened from a \"more\" button."
+    ],
+    "avoid": [
+      "Going to another page: use Navigation Menu or Sidebar.",
+      "A right click: use Context Menu."
+    ],
+    "notes": [
+      "Enter, Space or Down opens it. Arrow keys move, Esc closes and returns focus to the button.",
+      "About six rows show before it scrolls.",
+      "Put destructive actions last, in red, and confirm them in an Alert Dialog."
+    ],
+    "related": [
+      "Select",
+      "Combobox",
+      "Context Menu"
+    ]
+  },
+  {
+    "name": "Menubar",
+    "category": "Menus & Pickers",
+    "figma": "2002:1769",
+    "summary": "A row of menus that is always visible, like in a desktop app.",
+    "use": [
+      "Editors and tools with many commands."
+    ],
+    "avoid": [
+      "Moving between pages: use Navigation Menu or Sidebar.",
+      "Fewer than about ten commands: use Dropdown Menu."
+    ],
+    "notes": [
+      "One Tab stop. Left and Right move between menus, Down opens one.",
+      "Show the keyboard shortcut next to each command."
+    ],
+    "related": [
+      "Dropdown Menu",
+      "Navigation Menu"
+    ]
+  },
+  {
+    "name": "Breadcrumb",
+    "category": "Navigation",
+    "figma": "2002:1771",
+    "summary": "Shows where a page sits, with a link to each level above it.",
+    "use": [
+      "Pages three or more levels deep."
+    ],
+    "avoid": [
+      "Moving between pages of the same level: use Tabs.",
+      "Steps of a task: use Stepper."
+    ],
+    "notes": [
+      "Mark the current page for screen readers.",
+      "With more than four levels, use Collapsed. The dots open the hidden levels in a Dropdown Menu."
+    ],
+    "related": [
+      "Page Header",
+      "Topbar"
+    ]
+  },
+  {
+    "name": "Navigation Menu",
+    "category": "Navigation",
+    "figma": "2002:1772",
+    "summary": "Links across the top of a site. Some open a panel with more links and a short description.",
+    "use": [
+      "Public sites, help centers and portals with three to six main areas."
+    ],
+    "avoid": [
+      "Apps with many pages: use Sidebar.",
+      "Commands such as save or copy: use Menubar."
+    ],
+    "notes": [
+      "A panel opens with a click or Enter, not only on hover.",
+      "Esc closes the panel and returns focus to its button.",
+      "Mark the link of the current page."
+    ],
+    "related": [
+      "Sidebar",
+      "Menubar",
+      "Tabs"
+    ]
+  },
+  {
+    "name": "Page Header",
+    "category": "Navigation",
+    "figma": "2002:1773",
+    "summary": "The title of a page, one line about it and its main actions.",
+    "use": [
+      "The top of every page in an app."
+    ],
+    "avoid": [
+      "A section inside a page: use a Heading text style.",
+      "The title of a Dialog or Sheet: they have their own."
+    ],
+    "notes": [
+      "The title is the only level 1 heading on the page.",
+      "Keep at most one primary action.",
+      "The title matches the name in the navigation."
+    ],
+    "related": [
+      "Topbar",
+      "Breadcrumb"
+    ]
+  },
+  {
+    "name": "Pagination",
+    "category": "Navigation",
+    "figma": "2002:1774",
+    "summary": "Moves through a long list one page at a time.",
+    "use": [
+      "Numbers: tables where people jump to a page.",
+      "Simple: previous and next only.",
+      "Compact: narrow panels."
+    ],
+    "avoid": [
+      "Chat and live feeds: load more while scrolling.",
+      "Fewer than about 20 rows: show them all."
+    ],
+    "notes": [
+      "Mark the current page for screen readers.",
+      "Going to a new page moves the view back to the top of the list.",
+      "Disable the arrows at the first and last page."
+    ],
+    "related": [
+      "Table",
+      "Data Table"
+    ]
+  },
+  {
+    "name": "Sidebar",
+    "category": "Navigation",
+    "figma": "2002:1775",
+    "summary": "The main navigation of an app: product name, pages by section, and the account. It can collapse to icons.",
+    "use": [
+      "Apps with more than about five pages.",
+      "Collapsed: narrow windows, or when people want more room for content."
+    ],
+    "avoid": [
+      "Public sites: use Navigation Menu.",
+      "Views inside one page: use Tabs."
+    ],
+    "notes": [
+      "Collapsed items show their name in a Tooltip.",
+      "Mark the current page for screen readers.",
+      "A Skip to content link comes before the Sidebar."
+    ],
+    "related": [
+      "Topbar",
+      "Navigation Menu"
+    ]
+  },
+  {
+    "name": "Tabs",
+    "category": "Navigation",
+    "figma": "2002:1776",
+    "summary": "Switches between views of the same thing without leaving the page.",
+    "use": [
+      "Two to six views of one record or page.",
+      "Pill: tabs inside a card or panel."
+    ],
+    "avoid": [
+      "Filtering a list or changing its layout: use Toggle Group.",
+      "Steps in an order: use Stepper."
+    ],
+    "notes": [
+      "One Tab stop. Left and Right move between tabs.",
+      "Each view keeps its state when people switch back.",
+      "The selected tab has a line or a fill as well as a color."
+    ],
+    "related": [
+      "Toggle Group",
+      "Navigation Menu"
+    ]
+  },
+  {
+    "name": "Topbar",
+    "category": "Navigation",
+    "figma": "2002:1777",
+    "summary": "The bar above the page: where you are, system status and language.",
+    "use": [
+      "Every page of an app, together with Sidebar."
+    ],
+    "avoid": [
+      "Actions for one page: use Page Header."
+    ],
+    "notes": [
+      "Status has text or an icon as well as a color.",
+      "Language names are written in their own language, so people can find theirs."
+    ],
+    "related": [
+      "Sidebar",
+      "Page Header",
+      "Breadcrumb"
+    ]
+  },
+  {
+    "name": "Avatar",
+    "category": "Data Display",
+    "figma": "2002:1779",
+    "summary": "Stands for a person with the first character of their name.",
+    "use": [
+      "Next to a name in lists, comments and the account menu."
+    ],
+    "avoid": [
+      "A company or product: use its logo.",
+      "The only sign of who a person is. Show the name too, at least in a Tooltip."
+    ],
+    "notes": [
+      "When the name is next to it, hide the avatar from screen readers.",
+      "For photos, replace the fill with an image and keep the initial as the fallback."
+    ],
+    "related": [
+      "Hover Card",
+      "Item",
+      "Message"
+    ]
+  },
+  {
+    "name": "Badge",
+    "category": "Data Display",
+    "figma": "2002:1780",
+    "summary": "A short label with a color. Status shows a connection or health state. Count Badge shows how many.",
+    "use": [
+      "Badge: categories and tags.",
+      "Status: whether a system or service works.",
+      "Count Badge: unread or open items."
+    ],
+    "avoid": [
+      "Something to click: use Button or Toggle.",
+      "A message about a problem: use Alert."
+    ],
+    "notes": [
+      "The text carries the meaning. Color only helps to scan.",
+      "Give each category one color and keep it everywhere.",
+      "A dot alone needs a text label for screen readers."
+    ],
+    "related": [
+      "Alert",
+      "Marker"
+    ]
+  },
+  {
+    "name": "Card",
+    "category": "Data Display",
+    "figma": "2002:1781",
+    "summary": "Groups one topic with its title, content and actions.",
+    "use": [
+      "Items in a grid, each with a title and a few details.",
+      "Sections of a dashboard.",
+      "Raised: a card that floats over a busy background."
+    ],
+    "avoid": [
+      "Rows to compare: use Table.",
+      "Simple lines in a list: use Item.",
+      "A card inside a card: use Separator or space instead."
+    ],
+    "notes": [
+      "Hover and Focus are only for cards that open something.",
+      "When the whole card is clickable, make the title the link and keep other buttons separate.",
+      "Selected has a thicker border as well as a color."
+    ],
+    "related": [
+      "Item",
+      "Stat Card",
+      "Table"
+    ]
+  },
+  {
+    "name": "Carousel",
+    "category": "Data Display",
+    "figma": "2002:1782",
+    "summary": "A row of slides moved with arrows, dots or a swipe.",
+    "use": [
+      "Photos of the same thing.",
+      "A short tour with two to five steps."
+    ],
+    "avoid": [
+      "Important content: people often see only the first slide.",
+      "Many items to compare: use a grid of Cards."
+    ],
+    "notes": [
+      "Never move by itself.",
+      "Arrows and dots are real buttons with labels, such as Next slide.",
+      "Say the position, such as 2 of 5."
+    ],
+    "related": [
+      "Card",
+      "Scroll Area"
+    ]
+  },
+  {
+    "name": "Chart",
+    "category": "Data Display",
+    "figma": "2002:1783",
+    "summary": "Shows numbers as a picture: change over time, comparison, or parts of a whole.",
+    "use": [
+      "Line: change over time.",
+      "Bar: amounts per hour, day or month.",
+      "Horizontal bar: named items, longest first.",
+      "Donut: two to five parts of one whole."
+    ],
+    "avoid": [
+      "One number: use Stat Card.",
+      "Exact values to look up: use Table.",
+      "More than five series: group the rest as Other or split the chart."
+    ],
+    "notes": [
+      "Offer the same numbers as a Table.",
+      "The five chart colors can be told apart with common color blindness, in light and dark.",
+      "Never use red, amber or green to mean good or bad in a series. Those meanings belong to Status and Alert.",
+      "Say so when there is no data, instead of an empty chart."
+    ],
+    "related": [
+      "Stat Card",
+      "Table"
+    ]
+  },
+  {
+    "name": "Code Block",
+    "category": "Data Display",
+    "figma": "2002:1784",
+    "summary": "Shows code or a command, with a button to copy it.",
+    "use": [
+      "API examples, commands and settings to copy.",
+      "Code in an assistant answer."
+    ],
+    "avoid": [
+      "One short name inside a sentence: use the Mono text style."
+    ],
+    "notes": [
+      "After copying, the button says Copied for two seconds. A screen reader hears it too.",
+      "Long lines scroll sideways and never wrap.",
+      "The block can be scrolled with the keyboard."
+    ],
+    "related": [
+      "Bubble",
+      "Kbd"
+    ]
+  },
+  {
+    "name": "Data Table",
+    "category": "Data Display",
+    "figma": "2002:1785",
+    "summary": "A Table with search, filters, sorting, row selection and pages.",
+    "use": [
+      "Lists of records people search, sort and act on.",
+      "More than about 20 rows."
+    ],
+    "avoid": [
+      "Small lists only to read: use Table.",
+      "Items with pictures or uneven content: use a grid of Cards."
+    ],
+    "notes": [
+      "Keep the header visible while scrolling.",
+      "The checkbox in the header selects the rows of this page. Say so when there are more.",
+      "When nothing matches, show Empty with a way to clear the filters.",
+      "Announce the number of results after filtering."
+    ],
+    "related": [
+      "Table",
+      "Pagination",
+      "Empty"
+    ]
+  },
+  {
+    "name": "Description List",
+    "category": "Data Display",
+    "figma": "2002:1786",
+    "summary": "Names and values of one thing, such as the details of an order or a device.",
+    "use": [
+      "Details in a Card, Sheet or page.",
+      "Two columns: pages with room and more than six values."
+    ],
+    "avoid": [
+      "Several things to compare: use Table.",
+      "Values people edit: use Field."
+    ],
+    "notes": [
+      "Show a dash when a value is empty, never a blank.",
+      "Names use secondary text, values primary, so the values stand out."
+    ],
+    "related": [
+      "Card",
+      "Table",
+      "Sheet"
+    ]
+  },
+  {
+    "name": "Item",
+    "category": "Data Display",
+    "figma": "2002:1787",
+    "summary": "One line in a list: picture or icon, title, description and actions. List Row is the smaller kind for side panels.",
+    "use": [
+      "Settings, files, members and search results.",
+      "List Row: choosing a list or a folder in a side panel."
+    ],
+    "avoid": [
+      "Rows with the same columns: use Table.",
+      "Large content with its own actions: use Card."
+    ],
+    "notes": [
+      "When the whole item opens something, make the title the link.",
+      "Keep at most two actions. Put the rest in an Action Menu."
+    ],
+    "related": [
+      "Card",
+      "Table",
+      "Sidebar"
+    ]
+  },
+  {
+    "name": "Kbd",
+    "category": "Data Display",
+    "figma": "2002:1788",
+    "summary": "A key or a keyboard shortcut.",
+    "use": [
+      "Next to a command in a menu, tooltip or search field.",
+      "Help pages."
+    ],
+    "avoid": [
+      "Buttons on the screen: write their name in text."
+    ],
+    "notes": [
+      "Use Ctrl for Windows and Linux, Cmd for Mac.",
+      "Shortcuts are an extra. Every command also has a button or a menu item."
+    ],
+    "related": [
+      "Command",
+      "Tooltip",
+      "Menubar"
+    ]
+  },
+  {
+    "name": "Stat Card",
+    "category": "Data Display",
+    "figma": "2002:1789",
+    "summary": "One important number with its name and a short comparison.",
+    "use": [
+      "The top of a dashboard, three to five in a row.",
+      "Usage Card: storage, memory and other limits."
+    ],
+    "avoid": [
+      "Change over time: use Chart.",
+      "More than about six numbers: use Table."
+    ],
+    "notes": [
+      "The comparison says what it compares with, such as last month.",
+      "Use a tone only when the number needs a decision, not for every change.",
+      "Put a comma in thousands."
+    ],
+    "related": [
+      "Chart",
+      "Card",
+      "Progress"
+    ]
+  },
+  {
+    "name": "Table",
+    "category": "Data Display",
+    "figma": "2002:1790",
+    "summary": "Rows and columns for reading and comparing.",
+    "use": [
+      "The same few facts about many things.",
+      "Compact: many rows on one screen."
+    ],
+    "avoid": [
+      "Search, filters and selection: use Data Table.",
+      "One thing with many facts: use Description List."
+    ],
+    "notes": [
+      "Align text left and numbers right.",
+      "The first column names the row.",
+      "A header that sorts is a button: it can be focused, and Enter changes the order.",
+      "On narrow screens, scroll the table sideways and keep the first column in place."
+    ],
+    "related": [
+      "Data Table",
+      "Description List",
+      "Item"
+    ]
+  },
+  {
+    "name": "Alert",
+    "category": "Feedback",
+    "figma": "2002:1792",
+    "summary": "A message on the page about something that needs attention. Inline Note is a one-line version beside a field or setting.",
+    "use": [
+      "A problem that lasts, such as low storage.",
+      "A result people need to read before they go on."
+    ],
+    "avoid": [
+      "A short result that can disappear: use Toast.",
+      "A question that stops the work: use Alert Dialog.",
+      "An error in one field: use the error state of that field."
+    ],
+    "notes": [
+      "Danger and Warning are read out as soon as they appear.",
+      "Place it above the content it is about.",
+      "Remove it when the problem is solved."
+    ],
+    "related": [
+      "Toast",
+      "Alert Dialog",
+      "Notification Panel"
+    ]
+  },
+  {
+    "name": "Empty",
+    "category": "Feedback",
+    "figma": "2002:1793",
+    "summary": "Takes the place of a list or page that has nothing to show, and says what to do next.",
+    "use": [
+      "A new list with nothing in it.",
+      "A search or filter with no result.",
+      "No permission to see something."
+    ],
+    "avoid": [
+      "Content that is still loading: use Skeleton.",
+      "Something went wrong: use Alert with a way to try again."
+    ],
+    "notes": [
+      "The title says what is missing, the description says what to do.",
+      "Offer at most one main action.",
+      "For a search, repeat what was typed."
+    ],
+    "related": [
+      "Skeleton",
+      "Data Table"
+    ]
+  },
+  {
+    "name": "Notification Panel",
+    "category": "Feedback",
+    "figma": "2002:1794",
+    "summary": "A list of recent messages, opened from the bell in the Topbar.",
+    "use": [
+      "Things that happened while the person was away or on another page."
+    ],
+    "avoid": [
+      "The result of what someone just did: use Toast.",
+      "A problem on this page: use Alert."
+    ],
+    "notes": [
+      "The bell says how many are unread, such as \"3 unread notifications\".",
+      "Each message links to the place where people can act.",
+      "Show times as 5 minutes ago, then as a date after a day."
+    ],
+    "related": [
+      "Toast",
+      "Alert",
+      "Topbar"
+    ]
+  },
+  {
+    "name": "Progress",
+    "category": "Feedback",
+    "figma": "2002:1795",
+    "summary": "How far a task has come. Indeterminate is for a task of unknown length.",
+    "use": [
+      "Uploads, exports and updates that take more than about four seconds.",
+      "How much of a limit is used."
+    ],
+    "avoid": [
+      "A short wait: use Spinner.",
+      "A page that is loading: use Skeleton.",
+      "Named steps: use Stepper."
+    ],
+    "notes": [
+      "Show the percentage or the time left as text.",
+      "The bar never goes backward.",
+      "Say when it is finished, for example with a Toast."
+    ],
+    "related": [
+      "Spinner",
+      "Skeleton",
+      "Stepper"
+    ]
+  },
+  {
+    "name": "Skeleton",
+    "category": "Feedback",
+    "figma": "2002:1796",
+    "summary": "Gray shapes in the place of content that is loading.",
+    "use": [
+      "The first load of a page, list or card.",
+      "Loads longer than about half a second."
+    ],
+    "avoid": [
+      "A button that is working: use its Loading state.",
+      "A task with a known length: use Progress."
+    ],
+    "notes": [
+      "Match the size of the real content, so nothing jumps.",
+      "Hide the shapes from screen readers and say Loading once.",
+      "Stop the shimmer for people who prefer less motion."
+    ],
+    "related": [
+      "Spinner",
+      "Empty"
+    ]
+  },
+  {
+    "name": "Spinner",
+    "category": "Feedback",
+    "figma": "2002:1797",
+    "summary": "Says that something is working, when the wait is short.",
+    "use": [
+      "Waits of about one to four seconds.",
+      "A small area, such as a card or a list that refreshes."
+    ],
+    "avoid": [
+      "A whole page: use Skeleton.",
+      "A long task: use Progress."
+    ],
+    "notes": [
+      "Put a few words next to it, such as Saving.",
+      "Do not show it for waits under one second."
+    ],
+    "related": [
+      "Progress",
+      "Skeleton",
+      "Button"
+    ]
+  },
+  {
+    "name": "Stepper",
+    "category": "Feedback",
+    "figma": "2002:1798",
+    "summary": "The steps of a task: which are done, which is now, and what comes next.",
+    "use": [
+      "Setup and forms with three to six steps in an order.",
+      "Vertical: a process that runs by itself, such as an update."
+    ],
+    "avoid": [
+      "Views in any order: use Tabs.",
+      "One long task: use Progress."
+    ],
+    "notes": [
+      "Each state has its own icon as well as a color.",
+      "People can go back to a finished step.",
+      "A failed step says why and offers to try again."
+    ],
+    "related": [
+      "Progress",
+      "Tabs",
+      "Questionnaire"
+    ]
+  },
+  {
+    "name": "Toast",
+    "category": "Feedback",
+    "figma": "2002:1799",
+    "summary": "A short message in the corner about the result of an action. It goes away by itself.",
+    "use": [
+      "The result of something the person just did.",
+      "Undo, for a few seconds."
+    ],
+    "avoid": [
+      "A problem that must be read: use Alert.",
+      "News from other people or systems: use Notification Panel."
+    ],
+    "notes": [
+      "Success and Info stay at least 5 seconds, and longer while the pointer or focus is on them. Error stays until closed.",
+      "Screen readers hear it without losing their place.",
+      "Show one at a time. A new one replaces the old one."
+    ],
+    "related": [
+      "Alert",
+      "Notification Panel"
+    ]
+  },
+  {
+    "name": "Alert Dialog",
+    "category": "Overlays",
+    "figma": "2002:1801",
+    "summary": "Stops the person to confirm something that is hard to undo.",
+    "use": [
+      "Danger: deleting, or an action that affects other people.",
+      "Default: a choice that is not destructive, such as signing out other devices."
+    ],
+    "avoid": [
+      "Anything that can be undone: do it and offer Undo in a Toast.",
+      "A form: use Dialog.",
+      "A message with nothing to decide: use Alert or Toast."
+    ],
+    "notes": [
+      "Focus starts on Cancel when the action is destructive.",
+      "Esc cancels. A click outside does nothing.",
+      "Focus stays inside and returns to where it was."
+    ],
+    "related": [
+      "Dialog",
+      "Toast"
+    ]
+  },
+  {
+    "name": "Dialog",
+    "category": "Overlays",
+    "figma": "2002:1802",
+    "summary": "A window over the page for one short task. S is 480 px wide, L is 560.",
+    "use": [
+      "A form with up to about six fields.",
+      "Picking something without leaving the page."
+    ],
+    "avoid": [
+      "A yes or no question: use Alert Dialog.",
+      "A long form or details next to a list: use Sheet.",
+      "A phone screen: use Drawer."
+    ],
+    "notes": [
+      "Focus moves to the first field, stays inside, and returns to the button that opened it.",
+      "Esc and the close button both close it. Ask first when there are changes.",
+      "When the content is long, only the body scrolls."
+    ],
+    "related": [
+      "Alert Dialog",
+      "Sheet",
+      "Drawer"
+    ]
+  },
+  {
+    "name": "Drawer",
+    "category": "Overlays",
+    "figma": "2002:1803",
+    "summary": "A panel that slides up from the bottom, made for touch screens.",
+    "use": [
+      "Phones and tablets, where a Dialog feels cramped.",
+      "Compact: a few actions. Tall: a form or a list."
+    ],
+    "avoid": [
+      "Desktop: use Dialog or Sheet.",
+      "A quick hint: use Tooltip or Popover."
+    ],
+    "notes": [
+      "The handle shows it can be dragged. The Cancel button closes it too.",
+      "Focus stays inside while it is open.",
+      "Buttons are 44 px high for touch."
+    ],
+    "related": [
+      "Dialog",
+      "Sheet"
+    ]
+  },
+  {
+    "name": "Hover Card",
+    "category": "Overlays",
+    "figma": "2002:1804",
+    "summary": "A preview of a person or a link, shown when the pointer rests on it.",
+    "use": [
+      "More about a name or link without leaving the page."
+    ],
+    "avoid": [
+      "Buttons or links people need: use Popover, which opens with a click.",
+      "A short explanation: use Tooltip."
+    ],
+    "notes": [
+      "Everything in it can also be found on the page it links to.",
+      "It opens on keyboard focus too, and closes with Esc.",
+      "Wait about half a second before opening."
+    ],
+    "related": [
+      "Popover",
+      "Tooltip",
+      "Avatar"
+    ]
+  },
+  {
+    "name": "Popover",
+    "category": "Overlays",
+    "figma": "2002:1805",
+    "summary": "A small panel next to the button that opened it, with content people can use.",
+    "use": [
+      "Quick settings and filters with up to about four controls."
+    ],
+    "avoid": [
+      "A list of actions: use Action Menu.",
+      "Text only: use Tooltip.",
+      "A task that needs full attention: use Dialog."
+    ],
+    "notes": [
+      "Opens with a click or Enter. Esc closes it and returns focus to the button.",
+      "Flips to the other side when there is no room.",
+      "Changes apply right away, or with one Apply button, never both."
+    ],
+    "related": [
+      "Tooltip",
+      "Dropdown Menu",
+      "Dialog"
+    ]
+  },
+  {
+    "name": "Sheet",
+    "category": "Overlays",
+    "figma": "2002:1806",
+    "summary": "A tall panel at the side of the page for details or a long form.",
+    "use": [
+      "Details of a row while the list stays in view.",
+      "Forms with more than about six fields."
+    ],
+    "avoid": [
+      "A quick task: use Dialog.",
+      "Navigation on a wide screen: use Sidebar."
+    ],
+    "notes": [
+      "Focus moves into the sheet and returns to the row when it closes.",
+      "Esc closes it. Ask first when there are changes.",
+      "On narrow screens it covers the full width."
+    ],
+    "related": [
+      "Dialog",
+      "Drawer",
+      "Description List"
+    ]
+  },
+  {
+    "name": "Tooltip",
+    "category": "Overlays",
+    "figma": "2002:1807",
+    "summary": "A few words that explain a button or a word.",
+    "use": [
+      "Naming an icon button.",
+      "Explaining a short term or a disabled button."
+    ],
+    "avoid": [
+      "Anything people must know: write it on the page.",
+      "Links or buttons: use Popover."
+    ],
+    "notes": [
+      "Opens on hover and on keyboard focus, and closes with Esc.",
+      "Touch screens have no hover, so never rely on it alone.",
+      "One or two short lines."
+    ],
+    "related": [
+      "Popover",
+      "Hover Card"
+    ]
+  },
+  {
+    "name": "Accordion",
+    "category": "Layout",
+    "figma": "2002:1809",
+    "summary": "A stack of titles that open to show their content.",
+    "use": [
+      "Questions and answers.",
+      "Long settings pages people only partly need."
+    ],
+    "avoid": [
+      "Content everyone reads: show it.",
+      "One block that opens: use Collapsible.",
+      "Views of the same size: use Tabs."
+    ],
+    "notes": [
+      "The whole title row is a button. Enter or Space opens it.",
+      "The chevron turns to show open or closed.",
+      "Opening one does not close the others, unless space is very tight."
+    ],
+    "related": [
+      "Collapsible",
+      "Tabs"
+    ]
+  },
+  {
+    "name": "Aspect Ratio",
+    "category": "Layout",
+    "figma": "2002:1810",
+    "summary": "Keeps a picture or video in the same shape at any width.",
+    "use": [
+      "Pictures in a grid that must line up.",
+      "Video, maps and previews that load later."
+    ],
+    "avoid": [
+      "Icons and avatars: they have fixed sizes."
+    ],
+    "notes": [
+      "Crop from the center and never stretch.",
+      "Give pictures a text description.",
+      "Keep the space while loading, so the page does not jump."
+    ],
+    "related": [
+      "Card",
+      "Carousel",
+      "Skeleton"
+    ]
+  },
+  {
+    "name": "Collapsible",
+    "category": "Layout",
+    "figma": "2002:1811",
+    "summary": "One block that opens and closes, with its first line always visible.",
+    "use": [
+      "Advanced options in a form.",
+      "More of the same, such as older versions."
+    ],
+    "avoid": [
+      "Several sections: use Accordion.",
+      "Steps an assistant took: use Trace."
+    ],
+    "notes": [
+      "The button says what it opens and whether it is open.",
+      "Content that opens pushes the page down and never covers it."
+    ],
+    "related": [
+      "Accordion",
+      "Trace"
+    ]
+  },
+  {
+    "name": "Direction",
+    "category": "Layout",
+    "figma": "2002:1812",
+    "summary": "How a layout changes for languages read from right to left, such as Arabic and Hebrew.",
+    "use": [
+      "Products that will support Arabic, Hebrew, Persian or Urdu.",
+      "Checking that a component still works when it is mirrored."
+    ],
+    "avoid": [
+      "Chinese, English and Japanese: they read from left to right in this library."
+    ],
+    "notes": [
+      "Set the reading direction and language on the page, not on single components.",
+      "Keyboard keys follow the screen: Right arrow goes to the item on the right."
+    ],
+    "related": [
+      "Topbar",
+      "Breadcrumb",
+      "Pagination"
+    ]
+  },
+  {
+    "name": "Resizable",
+    "category": "Layout",
+    "figma": "2002:1813",
+    "summary": "Two panels with a handle between them that people can drag.",
+    "use": [
+      "A list next to its details, or an editor next to a preview."
+    ],
+    "avoid": [
+      "Panels with a fixed job: set a width.",
+      "Phones: show one panel at a time."
+    ],
+    "notes": [
+      "Arrow keys move the handle when it has focus.",
+      "Set a smallest size for both panels.",
+      "Remember the size for next time. A double click resets it."
+    ],
+    "related": [
+      "Sidebar",
+      "Scroll Area"
+    ]
+  },
+  {
+    "name": "Scroll Area",
+    "category": "Layout",
+    "figma": "2002:1814",
+    "summary": "A fixed area whose content scrolls, with a thin scrollbar that fits the design.",
+    "use": [
+      "Lists in a Popover, Sheet or Card.",
+      "Wide content such as a table or a row of pictures."
+    ],
+    "avoid": [
+      "The page itself: let the browser scroll it.",
+      "A scroll area inside another in the same direction."
+    ],
+    "notes": [
+      "The area can be focused and scrolled with the arrow keys.",
+      "Cut the last item in half, so people see that there is more."
+    ],
+    "related": [
+      "Carousel",
+      "Resizable"
+    ]
+  },
+  {
+    "name": "Separator",
+    "category": "Layout",
+    "figma": "2002:1815",
+    "summary": "A thin line between groups, with an optional word in the middle.",
+    "use": [
+      "Groups that need more than space to tell them apart.",
+      "With a label: two ways to do the same thing."
+    ],
+    "avoid": [
+      "Between every item. Use space first."
+    ],
+    "notes": [
+      "It is decoration, so screen readers skip it unless it has a label."
+    ],
+    "related": [
+      "Card",
+      "Item",
+      "Marker"
+    ]
+  },
+  {
+    "name": "Attachment",
+    "category": "Chat & AI",
+    "figma": "2002:1817",
+    "summary": "A file in a message or a Prompt Input, with its upload state.",
+    "use": [
+      "Row: files in a message.",
+      "Tile: pictures and files waiting in the Prompt Input."
+    ],
+    "avoid": [
+      "Uploading in a form: use File Picker.",
+      "A list of saved files: use Item."
+    ],
+    "notes": [
+      "The remove button says which file, such as Remove report.pdf.",
+      "A failed file stays in place with a way to try again.",
+      "Long names are cut in the middle, so the file type stays visible."
+    ],
+    "related": [
+      "Prompt Input",
+      "File Picker",
+      "Message"
+    ]
+  },
+  {
+    "name": "Bubble",
+    "category": "Chat & AI",
+    "figma": "2002:1818",
+    "summary": "The shape around one chat message. Start is the other side, End is the person.",
+    "use": [
+      "Tinted: messages from the person. Primary when the chat needs a stronger contrast.",
+      "Plain: long answers from the assistant.",
+      "Neutral and Outline: other people in a group.",
+      "Danger: a message that was not sent."
+    ],
+    "avoid": [
+      "Comments under a record: use Item.",
+      "A system message such as a date: use Marker."
+    ],
+    "notes": [
+      "Side and color both tell who wrote it. Add a name for screen readers.",
+      "A bubble takes at most three quarters of the width.",
+      "Use bubbles on bg/surface. On gray they are hard to see."
+    ],
+    "related": [
+      "Message",
+      "Marker"
+    ]
+  },
+  {
+    "name": "Marker",
+    "category": "Chat & AI",
+    "figma": "2002:1819",
+    "summary": "A line in a chat that is not a message, such as a date or a change of topic.",
+    "use": [
+      "A new day in a long chat.",
+      "What the system did, such as \"The model was changed\".",
+      "Working: a short task that is still going on."
+    ],
+    "avoid": [
+      "Several steps with details: use Trace.",
+      "A problem to solve: use Alert."
+    ],
+    "notes": [
+      "Working is announced once, not every second.",
+      "Keep it to one short line."
+    ],
+    "related": [
+      "Trace",
+      "Separator",
+      "Message"
+    ]
+  },
+  {
+    "name": "Message",
+    "category": "Chat & AI",
+    "figma": "2002:1820",
+    "summary": "One full message: who, what they said, the time and the actions.",
+    "use": [
+      "Every message in a chat with an assistant or between people.",
+      "Writing: while the assistant is still answering.",
+      "Failed: an answer that stopped. Offers to try again."
+    ],
+    "avoid": [
+      "Only the text with no name or time: use Bubble."
+    ],
+    "notes": [
+      "Read the answer aloud when it is finished, not word by word.",
+      "Say clearly that the assistant is an AI.",
+      "Actions can be reached with the keyboard, not only on hover.",
+      "Show the sources the assistant used, so people can check them."
+    ],
+    "related": [
+      "Bubble",
+      "Trace",
+      "Message Scroller"
+    ]
+  },
+  {
+    "name": "Message Scroller",
+    "category": "Chat & AI",
+    "figma": "2002:1821",
+    "summary": "The scrolling list of messages in a chat, with a button back to the newest one.",
+    "use": [
+      "Every chat page or chat panel."
+    ],
+    "avoid": [
+      "Notifications: use Notification Panel."
+    ],
+    "notes": [
+      "Never move the view while someone reads older messages.",
+      "Older messages load when scrolling up, without a jump.",
+      "The list is a log for screen readers, so new messages are announced politely."
+    ],
+    "related": [
+      "Message",
+      "Prompt Input",
+      "Scroll Area"
+    ]
+  },
+  {
+    "name": "Prompt Input",
+    "category": "Chat & AI",
+    "figma": "2002:1822",
+    "summary": "Where people write to the assistant, add files and send.",
+    "use": [
+      "The bottom of a chat page or panel.",
+      "The start page of an assistant."
+    ],
+    "avoid": [
+      "Text in a form: use Textarea.",
+      "Searching: use Input or Command."
+    ],
+    "notes": [
+      "Enter sends, Shift + Enter starts a new line. With Chinese input, Enter first confirms the characters.",
+      "People can keep typing while the assistant answers.",
+      "When sending fails, keep the text."
+    ],
+    "related": [
+      "Attachment",
+      "Message",
+      "Textarea"
+    ]
+  },
+  {
+    "name": "Trace",
+    "category": "Chat & AI",
+    "figma": "2002:1823",
+    "summary": "What the assistant did to get to an answer, step by step.",
+    "use": [
+      "Answers that search, read files or use tools.",
+      "Working: open while it runs. Done: one closed line."
+    ],
+    "avoid": [
+      "One short step: use Marker with Working.",
+      "Steps the person does: use Stepper."
+    ],
+    "notes": [
+      "Write what was done in plain words, such as Searched 3 documents.",
+      "A failed step says what happened, and the assistant explains it in the answer.",
+      "Closed by default when done, so the answer comes first."
+    ],
+    "related": [
+      "Marker",
+      "Collapsible",
+      "Message"
+    ]
+  }
+]

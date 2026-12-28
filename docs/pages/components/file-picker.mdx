@@ -1,0 +1,13 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentPage } from "../../component-page";
+import * as stories from "../../../stories/choices.stories";
+
+<Meta title="Forms/File Picker" />
+
+<ComponentPage
+  name="File Picker"
+  api={["FilePicker"]}
+  examples={{
+    "Empty, uploading, done and failed": stories.FilePickerStory,
+  }}
+/>

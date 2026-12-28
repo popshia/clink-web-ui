@@ -1,0 +1,74 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Getting started/Patterns" />
+
+# Patterns
+
+Four things that most pages need.
+
+## A form with checks
+
+Put each control in a `Field`, which connects the label, help text and error for screen readers. Give the `Field` a `name`, and the values are in the form data.
+
+```tsx
+const [error, setError] = React.useState<string>();
+
+<form
+  noValidate
+  onSubmit={(event) => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    if (!data.get("name")) {
+      setError("請填寫名稱");
+      return;
+    }
+    setError(undefined);
+    save(Object.fromEntries(data));
+  }}
+>
+  <Field label="名稱" name="name" error={error} required>
+    <Input />
+  </Field>
+  <Field label="部門" name="team">
+    <Select options={teams} defaultValue="sales" />
+  </Field>
+  <Button type="submit">儲存</Button>
+</form>;
+```
+
+## Links that use your router
+
+Pass your router's link in `render`. It works on `TextLink`, `SidebarItem`, `StatCard` and other components that open a page.
+
+```tsx
+<SidebarItem render={<Link to="/orders" />} icon={<List />} label="訂單" active />
+```
+
+## Deleting something
+
+Use a soft red button to open the question, and the solid red one only inside it. `AlertDialog` does the second part for you, and keeps its button loading until the promise ends.
+
+```tsx
+<AlertDialog
+  trigger={<Button variant="danger-soft">刪除訂單</Button>}
+  title="刪除訂單「A-1024」？"
+  description="刪除後無法復原。"
+  confirmLabel="永久刪除"
+  onConfirm={() => deleteOrder("A-1024")}
+/>
+```
+
+When it can be undone, don't ask. Do it, and offer 復原 in a toast.
+
+## Saying that it worked
+
+`toast` works from anywhere, also outside a component.
+
+```ts
+try {
+  await save(order);
+  toast.success("已儲存");
+} catch {
+  toast.error("無法儲存，請再試一次");
+}
+```

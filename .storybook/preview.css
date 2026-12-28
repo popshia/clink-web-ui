@@ -4,14 +4,31 @@
 @import "../src/styles/fonts.css";
 @source "../src";
 @source "../stories";
+@source "../docs";
+/* The Typography page reads these names from theme.css. */
+@source inline("type-{display,heading-h1,heading-h2,heading-h3,body-large,body-default,body-default-strong,body-small,body-small-strong,caption,caption-strong,label-overline,numeric-kpi,numeric-data,mono-code}");
 
 body {
   background-color: var(--bg-canvas);
   color: var(--text-primary);
 }
 
-/* Storybook's docs page draws each example on its own white box. */
-.docs-story {
-  background-color: var(--bg-canvas);
-  color: var(--text-primary);
+/* Documentation pages */
+.sbdocs.sbdocs-wrapper {
+  padding: 3rem 2rem 6rem;
+  background-color: var(--bg-surface);
+}
+
+.sbdocs.sbdocs-content {
+  max-width: 60rem;
+}
+
+/* The box around the code is drawn by the page, with its own copy button. */
+.docs-code .sbdocs-source,
+.docs-code .docblock-source {
+  margin: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  box-shadow: none;
 }

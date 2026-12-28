@@ -1,6 +1,8 @@
-import * as React from "react";
 import type { Preview } from "@storybook/react-vite";
-import { WebUIProvider, type Locale } from "../src/index.js";
+import { mdxComponents } from "../docs/blocks.js";
+import { WebUIProvider } from "../src/index.js";
+import { PageContainer } from "./docs-container.js";
+import { initialGlobals, useColors, type Globals } from "./globals.js";
 import "./preview.css";
 
 export default {
@@ -8,7 +10,11 @@ export default {
     layout: "padded",
     controls: { expanded: true },
     a11y: { test: "error" },
-    options: { storySort: { order: ["Getting started", "Components", "Examples"] } },
+    docs: {
+      container: PageContainer,
+      components: mdxComponents,
+      toc: { headingSelector: "h2", title: "On this page" },
+    },
   },
   globalTypes: {
     theme: {
@@ -24,22 +30,14 @@ export default {
       toolbar: { title: "Language", icon: "globe", items: ["zh-TW", "en"], dynamicTitle: true },
     },
   },
-  // The environment variables let the tests run in the other colors.
-  initialGlobals: {
-    theme: import.meta.env.STORYBOOK_THEME ?? "light",
-    brand: import.meta.env.STORYBOOK_BRAND ?? "c-link",
-    locale: "zh-TW",
-  },
+  initialGlobals,
   decorators: [
-    (Story, { globals }) => {
-      React.useLayoutEffect(() => {
-        const root = document.documentElement;
-        root.dataset.theme = globals.theme;
-        root.dataset.brand = globals.brand;
-        root.lang = globals.locale;
-      }, [globals.theme, globals.brand, globals.locale]);
+    (Story, { globals, viewMode }) => {
+      useColors(globals as Globals);
+      // A documentation page has one provider for all its examples, so a toast shows once.
+      if (viewMode === "docs") return <Story />;
       return (
-        <WebUIProvider locale={globals.locale as Locale}>
+        <WebUIProvider locale={(globals as Globals).locale}>
           <Story />
         </WebUIProvider>
       );

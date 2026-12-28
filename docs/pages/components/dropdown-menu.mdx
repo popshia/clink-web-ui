@@ -1,0 +1,13 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentPage } from "../../component-page";
+import * as stories from "../../../stories/overlay.stories";
+
+<Meta title="Menus & Pickers/Dropdown Menu" />
+
+<ComponentPage
+  name="Dropdown Menu"
+  api={["DropdownMenu", "DropdownMenuTrigger", "DropdownMenuContent", "DropdownMenuItem", "DropdownMenuCheckboxItem", "DropdownMenuRadioGroup", "DropdownMenuRadioItem"]}
+  examples={{
+    "With a disabled action": stories.ActionMenu,
+  }}
+/>

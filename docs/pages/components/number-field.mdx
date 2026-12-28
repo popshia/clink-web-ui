@@ -1,0 +1,13 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentPage } from "../../component-page";
+import * as stories from "../../../stories/choices.stories";
+
+<Meta title="Forms/Number Field" />
+
+<ComponentPage
+  name="Number Field"
+  api={["NumberField"]}
+  examples={{
+    "Range, error and disabled": stories.NumberFieldStory,
+  }}
+/>

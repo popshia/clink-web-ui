@@ -1,0 +1,13 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentPage } from "../../component-page";
+import * as stories from "../../../stories/data.stories";
+
+<Meta title="Data Display/Badge" />
+
+<ComponentPage
+  name="Badge"
+  api={["Badge", "Status", "CountBadge"]}
+  examples={{
+    "All colors and states": stories.Badges,
+  }}
+/>

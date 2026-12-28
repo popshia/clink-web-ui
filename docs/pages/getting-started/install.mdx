@@ -1,0 +1,88 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { TextTable } from "../../blocks";
+
+<Meta title="Getting started/Install" />
+
+# Install
+
+Your app needs React 19. Tailwind CSS is optional.
+
+## 1. Add the package
+
+The package is not on the npm registry. Install it from GitHub:
+
+```sh
+npm install github:popshia/clink-web-ui
+```
+
+npm 12 and later block packages from git until the app allows them. If you see `EALLOWGIT`, add this line to the `.npmrc` file next to your app's `package.json`, and install again:
+
+```ini
+allow-git=root
+```
+
+npm builds the package while it installs, so the first time takes a little longer. Your `package-lock.json` keeps the exact version. Run the same command again to update.
+
+To choose a version from the [releases](https://github.com/popshia/clink-web-ui/releases), add its tag at the end, such as `#v0.1.0`. Where GitHub is not reachable, download the `.tgz` file of a release and run `npm install` with its path.
+
+## 2. Add the styles
+
+With Tailwind v4, in your main CSS file:
+
+```css
+@import "tailwindcss";
+@import "@c-link/webui/theme.css";
+@import "@c-link/webui/fonts.css";
+```
+
+`theme.css` removes Tailwind's own colors, text sizes, corners and shadows, so only the values from Figma are available. The Foundations pages list the classes.
+
+Without Tailwind, use the ready-made CSS in your main script. It includes Tailwind's reset for headings, buttons and other elements:
+
+```ts
+import "@c-link/webui/styles.css";
+import "@c-link/webui/fonts.css";
+```
+
+## 3. Wrap the app
+
+Do this once, around the whole app. It sets the language of built-in texts and shows toasts.
+
+```tsx
+import { WebUIProvider } from "@c-link/webui";
+
+<WebUIProvider locale="zh-TW">
+  <App />
+</WebUIProvider>;
+```
+
+## 4. Use a component
+
+```tsx
+import { Button, toast } from "@c-link/webui";
+import { Plus } from "@c-link/webui/icons";
+
+export function AddButton() {
+  return (
+    <Button icon={<Plus />} onClick={() => toast.success("已新增")}>
+      新增
+    </Button>
+  );
+}
+```
+
+## Names in Figma and in code
+
+Most names are the same. The options are written in small letters, and sizes have two letters:
+
+<TextTable
+  head={["Figma", "React"]}
+  rows={[
+    ["Style=Danger Soft", '`variant="danger-soft"`'],
+    ["Size=S, M, L", '`size="sm"`, `"md"`, `"lg"`'],
+    ["State=Disabled, Loading", "`disabled`, `loading`"],
+    ["Icon/trash-2", "`Trash2` from `@c-link/webui/icons`"],
+  ]}
+/>
+
+Hover, pressed and focus need no option. The components show them by themselves.

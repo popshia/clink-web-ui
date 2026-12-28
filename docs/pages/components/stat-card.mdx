@@ -1,0 +1,13 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentPage } from "../../component-page";
+import * as stories from "../../../stories/display.stories";
+
+<Meta title="Data Display/Stat Card" />
+
+<ComponentPage
+  name="Stat Card"
+  api={["StatCard", "UsageCard", "Stat"]}
+  examples={{
+    "Tones, usage and small numbers": stories.StatCards,
+  }}
+/>

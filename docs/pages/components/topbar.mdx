@@ -1,0 +1,13 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentPage } from "../../component-page";
+import * as stories from "../../../stories/navigation.stories";
+
+<Meta title="Navigation/Topbar" />
+
+<ComponentPage
+  name="Topbar"
+  api={["Topbar", "SystemHealth", "LanguageSwitch"]}
+  examples={{
+    "System states": stories.TopbarStory,
+  }}
+/>

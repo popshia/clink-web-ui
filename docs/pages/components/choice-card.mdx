@@ -1,0 +1,13 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentPage } from "../../component-page";
+import * as stories from "../../../stories/choices.stories";
+
+<Meta title="Forms/Choice Card" />
+
+<ComponentPage
+  name="Choice Card"
+  api={["ChoiceCardGroup"]}
+  examples={{
+    "Four cards, one disabled": stories.ChoiceCards,
+  }}
+/>

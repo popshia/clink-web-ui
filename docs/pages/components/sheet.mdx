@@ -1,0 +1,13 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentPage } from "../../component-page";
+import * as stories from "../../../stories/overlay.stories";
+
+<Meta title="Overlays/Sheet" />
+
+<ComponentPage
+  name="Sheet"
+  api={["Sheet", "SheetTrigger", "SheetContent", "SheetClose"]}
+  examples={{
+    "Asks before closing with changes": stories.SheetStory,
+  }}
+/>

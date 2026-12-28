@@ -1,0 +1,13 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentPage } from "../../component-page";
+import * as stories from "../../../stories/overlay.stories";
+
+<Meta title="Overlays/Popover" />
+
+<ComponentPage
+  name="Popover"
+  api={["Popover", "PopoverTrigger", "PopoverContent", "PopoverClose"]}
+  examples={{
+    "With a description and two buttons": stories.PopoverStory,
+  }}
+/>
