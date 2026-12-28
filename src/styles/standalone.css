@@ -1,0 +1,5 @@
+/* Source of dist/styles.css, for apps that do not use Tailwind. */
+@import "tailwindcss" source(none);
+@import "./theme.css";
+@source "../components";
+@source "../lib";

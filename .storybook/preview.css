@@ -1,0 +1,16 @@
+@import "tailwindcss";
+@import "../src/styles/theme.css";
+@import "../src/styles/fonts.css";
+@source "../src";
+@source "../stories";
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+}
+
+/* Storybook's docs page draws each example on its own white box. */
+.docs-story {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+}

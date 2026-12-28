@@ -1,0 +1,177 @@
+import * as React from "react";
+import { ArrowUpDown, ChevronDown, ChevronUp } from "lucide-react";
+import { cn } from "../lib/cn.js";
+import { Tooltip } from "./tooltip.js";
+
+type Density = "default" | "compact";
+const DensityContext = React.createContext<Density>("default");
+
+export interface TableProps extends React.ComponentProps<"table"> {
+  /** Rows are 52px high, or 40px in `compact`. */
+  density?: Density;
+  /** Keeps the first column in place when the table scrolls sideways. */
+  stickyFirstColumn?: boolean;
+  containerClassName?: string;
+}
+
+/** Rows and columns for reading and comparing. */
+export function Table({
+  density = "default",
+  stickyFirstColumn,
+  containerClassName,
+  className,
+  ...props
+}: TableProps) {
+  return (
+    <DensityContext.Provider value={density}>
+      <div
+        className={cn(
+          "w-full overflow-x-auto rounded-lg border border-border-default bg-bg-surface",
+          containerClassName,
+        )}
+      >
+        <table
+          className={cn(
+            "w-full border-separate border-spacing-0 text-left type-body-default text-text-primary",
+            stickyFirstColumn &&
+              "[&_tr>:first-child]:sticky [&_tr>:first-child]:left-0 [&_tr>:first-child]:z-1 [&_td:first-child]:bg-inherit",
+            className,
+          )}
+          {...props}
+        />
+      </div>
+    </DensityContext.Provider>
+  );
+}
+
+export function TableHeader(props: React.ComponentProps<"thead">) {
+  return <thead {...props} />;
+}
+
+export function TableBody(props: React.ComponentProps<"tbody">) {
+  return <tbody {...props} />;
+}
+
+export type SortDirection = "asc" | "desc" | null;
+
+export interface TableHeadProps extends React.ComponentProps<"th"> {
+  /** Set it, also to `null`, to make the column sortable. */
+  sort?: SortDirection;
+  /** Called with the next order: up, then down, then up again. */
+  onSortChange?: (sort: "asc" | "desc") => void;
+}
+
+/** The name of a column. */
+export function TableHead({ sort, onSortChange, className, children, ...props }: TableHeadProps) {
+  const sortable = sort !== undefined;
+  const Icon = sort === "asc" ? ChevronUp : sort === "desc" ? ChevronDown : ArrowUpDown;
+  return (
+    <th
+      scope="col"
+      aria-sort={sort === "asc" ? "ascending" : sort === "desc" ? "descending" : sortable ? "none" : undefined}
+      className={cn(
+        "h-10 border-b border-border-default bg-bg-subtle type-caption-strong whitespace-nowrap text-text-secondary",
+        sortable ? "p-0" : "px-4",
+        className,
+      )}
+      {...props}
+    >
+      {sortable ? (
+        <button
+          type="button"
+          onClick={() => onSortChange?.(sort === "asc" ? "desc" : "asc")}
+          className={cn(
+            "flex h-9.75 w-full cursor-pointer items-center gap-1 px-4 text-left hover:bg-bg-pressed",
+            "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-border-focus",
+            sort && "text-text-primary",
+          )}
+        >
+          {children}
+          <Icon aria-hidden className={cn("size-3 shrink-0", sort ? "text-accent-text" : "text-icon-secondary")} />
+        </button>
+      ) : (
+        children
+      )}
+    </th>
+  );
+}
+
+const interactive = "a, button, input, select, textarea, label, [role=checkbox], [role=switch], [role=menuitem]";
+
+export interface TableRowProps extends React.ComponentProps<"tr"> {
+  selected?: boolean;
+  /**
+   * Opens the details of this row. The whole row then takes the focus, and a
+   * click or Enter opens it. Buttons and checkboxes in the row keep working.
+   */
+  onOpen?: () => void;
+}
+
+export function TableRow({ selected, onOpen, className, onClick, onKeyDown, ...props }: TableRowProps) {
+  const fromControl = (event: React.SyntheticEvent) => {
+    const target = event.target as Element;
+    // Popups are React children of the row but sit elsewhere in the page.
+    if (!event.currentTarget.contains(target)) return true;
+    return target.closest(interactive) !== null;
+  };
+  return (
+    <tr
+      data-selected={selected || undefined}
+      aria-selected={selected}
+      tabIndex={onOpen ? 0 : undefined}
+      onClick={(event) => {
+        onClick?.(event);
+        if (onOpen && !event.defaultPrevented && !fromControl(event)) onOpen();
+      }}
+      onKeyDown={(event) => {
+        onKeyDown?.(event);
+        if (onOpen && event.key === "Enter" && event.target === event.currentTarget) onOpen();
+      }}
+      className={cn(
+        "bg-bg-surface",
+        onOpen &&
+          "cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-border-focus",
+        selected
+          ? "bg-accent-subtle [&>td:first-child]:shadow-[inset_3px_0_0_var(--border-focus)]"
+          : "[tbody>&]:hover:bg-bg-hover",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+export interface TableCellProps extends React.ComponentProps<"td"> {
+  /** Cuts long text with an ellipsis. Hovering it shows all of it. Set a width or `max-w-*` too. */
+  truncate?: boolean;
+}
+
+export function TableCell({ truncate, className, children, ...props }: TableCellProps) {
+  const density = React.useContext(DensityContext);
+  return (
+    <td
+      className={cn(
+        "border-b border-border-subtle px-4 py-0 whitespace-nowrap *:align-middle",
+        density === "compact" ? "h-10" : "h-13",
+        className,
+      )}
+      {...props}
+    >
+      {truncate ? <TruncatedText>{children}</TruncatedText> : children}
+    </td>
+  );
+}
+
+function TruncatedText({ children }: { children: React.ReactNode }) {
+  const [cut, setCut] = React.useState(false);
+  return (
+    <Tooltip content={children} align="start" disabled={!cut}>
+      <div
+        className="truncate"
+        onPointerEnter={(event) => setCut(event.currentTarget.scrollWidth > event.currentTarget.clientWidth)}
+      >
+        {children}
+      </div>
+    </Tooltip>
+  );
+}

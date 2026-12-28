@@ -1,0 +1,10 @@
+@import "tailwindcss" source(none);
+@import "../src/styles/theme.css";
+@source "../src";
+@source "../stories";
+@source ".";
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+}
