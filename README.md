@@ -2,10 +2,7 @@
 
 The components of the "C-LINK WebUI" Figma library as React components, with light and dark mode and the C-LINK and Grobest colors.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/sample-page-dark.png">
-  <img src="docs/sample-page-light.png" alt="A sample camera management page built with the library: sidebar, page header, alert, filters and a table">
-</picture>
+![Cover of the C-LINK WebUI Figma library](docs/cover.png)
 
 Built on [Base UI](https://base-ui.com) (the base shadcn/ui uses by default) and Tailwind CSS v4. Fonts and icons are part of your app's build, so it works without internet.
 
