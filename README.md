@@ -2,17 +2,24 @@
 
 The components of the "C-LINK WebUI" Figma library as React components, with light and dark mode and the C-LINK and Grobest colors.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/sample-page-dark.png">
+  <img src="docs/sample-page-light.png" alt="A sample camera management page built with the library: sidebar, page header, alert, filters and a table">
+</picture>
+
 Built on [Base UI](https://base-ui.com) (the base shadcn/ui uses by default) and Tailwind CSS v4. Fonts and icons are part of your app's build, so it works without internet.
 
 Needs React 19.
 
 ## Install
 
-The package is not on a registry yet. Install the file:
+The package is not on the npm registry. Install it from this repository:
 
 ```sh
-npm install ./c-link-webui-0.1.0.tgz
+npm install github:popshia/clink-web-ui
 ```
+
+npm builds the package while it installs, so the first time takes a little longer. Your `package-lock.json` keeps the exact version. Run the same command again to update.
 
 ## Set up
 
@@ -108,9 +115,9 @@ npm run dev        # preview site at http://localhost:6006
 npm test           # every example runs as a test in Chrome
 npm run build      # writes dist/
 npm run build-preview  # one page with the examples, for sharing
-npm pack           # makes the .tgz file to install, after a build
+npm pack           # builds and makes a .tgz file, to install where GitHub is not reachable
 ```
 
 `npm test` needs a browser: run `npx playwright install chromium` once, or set `CHROME_PATH` to an installed Chrome. To test in other colors, set `STORYBOOK_THEME=dark` or `STORYBOOK_BRAND=grobest`.
 
-`src/styles/theme.css` is a copy of the project's `c-link-theme.css`, made from the Figma library. When a color, size or text style changes in Figma, update both.
+`src/styles/theme.css` holds the colors, sizes, text styles and shadows of the Figma library. When one of them changes in Figma, change it there too.

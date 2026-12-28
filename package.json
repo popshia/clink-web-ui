@@ -3,6 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "description": "C-LINK WebUI components for React, built from the C-LINK WebUI Figma library",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/popshia/clink-web-ui.git"
+  },
   "type": "module",
   "sideEffects": [
     "*.css"
@@ -29,7 +33,8 @@
     "build-storybook": "storybook build",
     "build-preview": "vite build -c vite.preview.config.ts",
     "typecheck": "tsc -p .",
-    "test": "vitest run"
+    "test": "vitest run",
+    "prepare": "npm run build"
   },
   "peerDependencies": {
     "react": "^19.0.0",
