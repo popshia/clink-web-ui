@@ -9,10 +9,10 @@ import { Progress } from "./progress.js";
 const card = "rounded-lg border border-border-default bg-bg-surface";
 
 const tones = {
-  neutral: ["text-text-primary", "bg-accent-subtle text-accent-text"],
-  danger: ["text-status-danger-text", "bg-status-danger-subtle text-status-danger-text"],
-  warning: ["text-status-warning-text", "bg-status-warning-subtle text-status-warning-text"],
-  success: ["text-status-success-text", "bg-status-success-subtle text-status-success-text"],
+  neutral: ["text-text-primary", "bg-accent-subtle text-accent-default"],
+  danger: ["text-status-danger-text", "bg-status-danger-subtle text-status-danger-default"],
+  warning: ["text-status-warning-text", "bg-status-warning-subtle text-status-warning-default"],
+  success: ["text-status-success-text", "bg-status-success-subtle text-status-success-default"],
 } as const;
 
 export interface StatCardProps extends Omit<useRender.ComponentProps<"div">, "children"> {
@@ -53,7 +53,7 @@ export function StatCard({
         ),
         children: (
           <>
-            <div className="flex min-h-8 items-start justify-between gap-2">
+            <div className="flex min-h-8 items-center justify-between gap-2">
               <span className="type-body-small text-text-secondary">{label}</span>
               {icon && (
                 <span
@@ -113,7 +113,7 @@ export function UsageCard({ label, value, meta, icon, high, className, ...props 
         ) : (
           <>
             <span className="type-numeric-kpi text-text-primary">{value}</span>
-            <span className="pb-1 type-body-small text-text-secondary">%</span>
+            <span className="pb-0.75 type-body-small text-text-secondary">%</span>
           </>
         )}
       </div>

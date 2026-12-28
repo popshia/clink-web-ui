@@ -196,7 +196,7 @@ export function ColorChoiceGroup<Value extends TagColor = TagColor>({
             className={cn(
               "flex size-9 items-center justify-center rounded-full border border-transparent transition-colors duration-100",
               !props.disabled && "group-hover/color:border-border-strong group-hover/color:bg-bg-hover",
-              "group-has-data-checked/color:border-2 group-has-focus-visible/color:border-2 group-has-focus-visible/color:border-border-focus",
+              "group-has-data-checked/color:border-2 group-has-focus-visible/color:border-0! group-has-focus-visible/color:inset-shadow-focus-ring",
               swatch[option.value],
             )}
           >

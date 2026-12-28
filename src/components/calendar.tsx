@@ -14,7 +14,7 @@ const classNames: DayPickerProps["classNames"] = {
   month_caption: "flex h-7 items-center justify-center",
   caption_label: "type-body-default-strong text-text-primary",
   nav: "absolute inset-x-0 top-0 z-1 flex justify-between pointer-events-none *:pointer-events-auto",
-  month_grid: "block",
+  month_grid: "flex flex-col gap-2",
   weekdays: "flex",
   weekday: "flex h-6 w-9 items-center justify-center type-caption text-text-secondary",
   weeks: "flex flex-col gap-0.5",
@@ -38,8 +38,10 @@ const classNames: DayPickerProps["classNames"] = {
 const inPanel = {
   ...classNames,
   root: "mx-auto w-fit",
+  month: "flex w-63 flex-col gap-1",
+  month_grid: "flex flex-col gap-1",
   weekday: "flex h-7 w-9 items-center justify-center type-caption text-text-secondary",
-  weeks: "flex flex-col",
+  weeks: "flex flex-col gap-1",
 };
 
 const components: DayPickerProps["components"] = {

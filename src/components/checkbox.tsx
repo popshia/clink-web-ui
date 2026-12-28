@@ -8,7 +8,7 @@ import { focusOuter } from "../lib/focus.js";
 /** The 16px box. Also used by menu items, where the item itself is the control. */
 export const checkboxBox = cn(
   "flex size-4 shrink-0 items-center justify-center rounded-xs border border-border-input bg-bg-surface text-text-on-accent transition-colors duration-100",
-  "data-checked:border-transparent data-checked:bg-accent-default data-indeterminate:border-transparent data-indeterminate:bg-accent-default",
+  "data-checked:border-transparent data-checked:bg-accent-default not-data-disabled:data-indeterminate:border-transparent not-data-disabled:data-indeterminate:bg-accent-default",
   "data-disabled:border-border-default data-disabled:bg-bg-disabled data-disabled:text-text-disabled",
 );
 

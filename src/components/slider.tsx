@@ -66,7 +66,7 @@ export function Slider({
           >
             <BaseSlider.Value
               aria-hidden
-              className="pointer-events-none absolute bottom-full left-1/2 mb-2 hidden -translate-x-1/2 rounded-sm bg-bg-inverse px-2 py-0.5 type-numeric-data whitespace-nowrap text-text-inverse group-data-dragging/thumb:block"
+              className="pointer-events-none absolute bottom-full left-1/2 mb-2.25 hidden -translate-x-1/2 rounded-sm bg-bg-inverse px-2 py-0.5 type-numeric-data whitespace-nowrap text-text-inverse group-data-dragging/thumb:block"
             />
           </BaseSlider.Thumb>
         </BaseSlider.Track>

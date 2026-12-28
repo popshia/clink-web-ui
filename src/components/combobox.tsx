@@ -80,8 +80,12 @@ export function Combobox<Value extends string = string>(props: ComboboxProps<Val
       id={id}
       aria-label={props["aria-label"]}
       {...(invalid && { "aria-invalid": true })}
-      placeholder={pickedOptions.length > 0 ? undefined : (placeholder ?? messages.selectPlaceholder)}
-      className={inputStyle}
+      placeholder={pickedOptions.length > 0 ? (props.multiple ? placeholder : undefined) : (placeholder ?? messages.selectPlaceholder)}
+      className={cn(
+        inputStyle,
+        // Beside chips, the placeholder shows only while people can type.
+        pickedOptions.length > 0 && "placeholder:text-text-tertiary not-focus:placeholder:text-transparent",
+      )}
     />
   );
 
@@ -116,7 +120,7 @@ export function Combobox<Value extends string = string>(props: ComboboxProps<Val
                 {!readOnly && (
                   <BaseCombobox.ChipRemove
                     aria-label={messages.removeOption(option.label)}
-                    className="flex size-4 cursor-pointer items-center justify-center rounded-xs hover:bg-accent-subtle-hover in-data-disabled:cursor-not-allowed"
+                    className="-mx-0.5 flex size-4 cursor-pointer items-center justify-center rounded-xs hover:bg-accent-subtle-hover in-data-disabled:cursor-not-allowed"
                   >
                     <X className="size-3" />
                   </BaseCombobox.ChipRemove>
@@ -131,7 +135,7 @@ export function Combobox<Value extends string = string>(props: ComboboxProps<Val
         {!readOnly && (
           <BaseCombobox.Trigger
             aria-label={messages.showOptions}
-            className="flex size-6 shrink-0 cursor-pointer items-center justify-center text-icon-secondary data-disabled:cursor-not-allowed data-disabled:text-text-disabled"
+            className="flex size-6 shrink-0 cursor-pointer items-center justify-center text-icon-primary data-disabled:cursor-not-allowed data-disabled:text-text-disabled"
           >
             <ChevronsUpDown className="size-icon-sm" />
           </BaseCombobox.Trigger>

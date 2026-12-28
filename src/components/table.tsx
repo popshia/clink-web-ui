@@ -1,5 +1,5 @@
 import * as React from "react";
-import { ArrowUpDown, ChevronDown, ChevronUp } from "lucide-react";
+import { ChevronDown, ChevronUp } from "lucide-react";
 import { cn } from "../lib/cn.js";
 import { Tooltip } from "./tooltip.js";
 
@@ -64,13 +64,13 @@ export interface TableHeadProps extends React.ComponentProps<"th"> {
 /** The name of a column. */
 export function TableHead({ sort, onSortChange, className, children, ...props }: TableHeadProps) {
   const sortable = sort !== undefined;
-  const Icon = sort === "asc" ? ChevronUp : sort === "desc" ? ChevronDown : ArrowUpDown;
+  const Icon = sort === "desc" ? ChevronDown : ChevronUp;
   return (
     <th
       scope="col"
       aria-sort={sort === "asc" ? "ascending" : sort === "desc" ? "descending" : sortable ? "none" : undefined}
       className={cn(
-        "h-10 border-b border-border-default bg-bg-subtle type-caption-strong whitespace-nowrap text-text-secondary",
+        "h-10 border-b border-border-default bg-bg-subtle text-start type-caption-strong whitespace-nowrap text-text-secondary",
         sortable ? "p-0" : "px-4",
         className,
       )}
@@ -87,7 +87,8 @@ export function TableHead({ sort, onSortChange, className, children, ...props }:
           )}
         >
           {children}
-          <Icon aria-hidden className={cn("size-3 shrink-0", sort ? "text-accent-text" : "text-icon-secondary")} />
+          {/* Always takes its space, so sorting does not move the columns. */}
+          <Icon aria-hidden className={cn("size-3 shrink-0 text-accent-text", !sort && "invisible")} />
         </button>
       ) : (
         children
@@ -151,7 +152,8 @@ export function TableCell({ truncate, className, children, ...props }: TableCell
   return (
     <td
       className={cn(
-        "border-b border-border-subtle px-4 py-0 whitespace-nowrap *:align-middle",
+        "border-b border-border-subtle px-4 py-0 whitespace-nowrap [&>:is(button,label,img,svg)]:align-middle",
+        "[&>[data-slot=icon-button]:not([data-disabled],[aria-pressed=true])]:text-icon-primary",
         density === "compact" ? "h-10" : "h-13",
         className,
       )}

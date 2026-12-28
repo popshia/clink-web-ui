@@ -44,7 +44,7 @@ export function Alert({ tone = "info", title, action, className, children, ...pr
         <div className={cn("type-body-default-strong", text)}>{title}</div>
         {children && <div className="type-body-small text-text-secondary">{children}</div>}
       </div>
-      {action && <div className="shrink-0 [&>[data-slot=text-link]]:type-body-small-strong">{action}</div>}
+      {action && <div className="flex shrink-0 [&>[data-slot=text-link]]:type-body-small-strong">{action}</div>}
     </div>
   );
 }

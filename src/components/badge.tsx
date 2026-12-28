@@ -63,7 +63,8 @@ export function Status({ type, className, children, ...props }: StatusProps) {
       {...props}
     >
       <span aria-hidden className={cn("size-2 shrink-0 rounded-full", statusDot[type])} />
-      {children}
+      {/* The text sets the baseline, not the dot, so it lines up in a sentence or a cell. */}
+      <span className="self-baseline">{children}</span>
     </span>
   );
 }

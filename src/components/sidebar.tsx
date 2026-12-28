@@ -5,13 +5,12 @@ import { ChevronsUpDown, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { cn } from "../lib/cn.js";
 import { useMessages } from "../lib/messages.js";
 import { Avatar } from "./avatar.js";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from "./dropdown-menu.js";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuSeparator, DropdownMenuTrigger } from "./dropdown-menu.js";
 import { Tooltip } from "./tooltip.js";
 
 const CollapsedContext = React.createContext(false);
 
-const navFocus =
-  "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-nav-text-active";
+const navFocus = "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-nav-text-active";
 
 export interface SidebarProps extends Omit<React.ComponentProps<"aside">, "children"> {
   /** The product icon, such as `<ScanFace />`. */
@@ -133,7 +132,7 @@ export function SidebarSection({ label, children }: SidebarSectionProps) {
       role="group"
       aria-label={collapsed ? label : undefined}
       aria-labelledby={!collapsed && label ? labelId : undefined}
-      className={cn("flex flex-col gap-1", collapsed && "pt-3")}
+      className={cn("flex flex-col gap-1", collapsed && "pt-4")}
     >
       {label && !collapsed && (
         <span id={labelId} className="px-3 pt-4 pb-1 type-label-overline text-nav-section-label">
@@ -172,7 +171,7 @@ export function SidebarItem({ icon, label, active, count, render, className, ...
           collapsed ? "w-10 justify-center" : "gap-3 px-3",
           active
             ? "bg-nav-item-active type-body-default-strong text-nav-text-active"
-            : "type-body-default text-nav-text hover:bg-nav-item-hover hover:[&>span:first-child]:text-nav-text-active",
+            : "type-body-default text-nav-text hover:bg-nav-item-hover hover:[&>span:first-child]:text-nav-text-active focus-visible:[&>span:first-child]:text-nav-text-active",
           className,
         ),
         children: (
@@ -254,6 +253,7 @@ export function SidebarAccount({ name, role, meta, children }: SidebarAccountPro
             {meta && <div className="type-caption text-text-secondary">{meta}</div>}
           </div>
         </div>
+        <DropdownMenuSeparator />
         {children}
       </DropdownMenuContent>
     </DropdownMenu>

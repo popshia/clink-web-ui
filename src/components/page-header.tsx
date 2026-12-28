@@ -23,7 +23,7 @@ export interface PageHeaderProps extends Omit<React.ComponentProps<"header">, "t
 /** The title of a page, one line about it and its main actions. */
 export function PageHeader({ title, subtitle, actions, className, ...props }: PageHeaderProps) {
   return (
-    <header className={cn("flex items-start gap-4", className)} {...props}>
+    <header className={cn("flex items-end gap-4", className)} {...props}>
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <h1 className="type-heading-h1 text-text-primary">{title}</h1>
         {subtitle && <p className="type-body-small text-text-secondary">{subtitle}</p>}
@@ -48,6 +48,7 @@ export function Topbar({ section, page, className, children, ...props }: TopbarP
     <header
       className={cn(
         "flex h-topbar shrink-0 items-center gap-4 border-b border-border-default bg-bg-surface px-6",
+        "[&_[data-slot=icon-button]:not([data-disabled],[aria-pressed=true])]:text-icon-primary",
         className,
       )}
       {...props}

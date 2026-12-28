@@ -5,6 +5,7 @@ import { cn } from "../lib/cn.js";
 import { controlBox, controlHover } from "../lib/control.js";
 import { useMessages } from "../lib/messages.js";
 import { IconButton } from "./button.js";
+import { FieldDisabledContext } from "./field.js";
 
 export interface InputProps extends Omit<BaseInput.Props, "className" | "size"> {
   /** An icon at the start, such as `<Search />`. */
@@ -62,7 +63,9 @@ export function Input({
 export type PasswordInputProps = Omit<InputProps, "type" | "trailing">;
 
 /** Hides what is typed, with a button to show it. */
-export function PasswordInput({ disabled, ...props }: PasswordInputProps) {
+export function PasswordInput({ disabled: disabledProp, ...props }: PasswordInputProps) {
+  const fieldDisabled = React.useContext(FieldDisabledContext);
+  const disabled = disabledProp || fieldDisabled;
   const messages = useMessages();
   const [visible, setVisible] = React.useState(false);
   return (

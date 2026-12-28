@@ -109,6 +109,8 @@ export const TableDefault: Story = {
     </div>
   ),
   play: async ({ canvas }) => {
+    // Names of columns start where their values start, also without sorting.
+    for (const name of canvas.getAllByRole("columnheader")) await expect(name).toHaveStyle({ textAlign: "start" });
     const header = canvas.getByRole("columnheader", { name: "姓名" });
     await expect(header).toHaveAttribute("aria-sort", "ascending");
     await expect(canvas.getAllByRole("row").map((row) => row.offsetHeight)).toEqual([40, 52, 52, 52, 52]);

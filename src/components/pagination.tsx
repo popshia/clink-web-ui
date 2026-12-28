@@ -1,5 +1,5 @@
 import * as React from "react";
-import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Ellipsis } from "lucide-react";
+import { ArrowLeft, ChevronLeft, ChevronRight, Ellipsis } from "lucide-react";
 import { cn } from "../lib/cn.js";
 import { focusInset } from "../lib/focus.js";
 import { useMessages } from "../lib/messages.js";
@@ -28,6 +28,8 @@ export interface PaginationProps extends Omit<React.ComponentProps<"nav">, "chil
   onPageChange: (page: number) => void;
   /** `numbers` for tables, `simple` for two buttons, `compact` for tight spaces. */
   type?: "numbers" | "simple" | "compact";
+  /** Turns every button off, such as while the next page is loading. */
+  disabled?: boolean;
 }
 
 /** Moves through a long list one page at a time. */
@@ -37,13 +39,14 @@ export function Pagination({
   total,
   onPageChange,
   type = "numbers",
+  disabled = false,
   className,
   ...props
 }: PaginationProps) {
   const messages = useMessages();
   const pageCount = Math.max(1, Math.ceil(total / pageSize));
-  const atStart = page <= 1;
-  const atEnd = page >= pageCount;
+  const atStart = disabled || page <= 1;
+  const atEnd = disabled || page >= pageCount;
 
   if (type === "simple") {
     return (
@@ -53,7 +56,6 @@ export function Pagination({
         </Button>
         <Button variant="secondary" disabled={atEnd} onClick={() => onPageChange(page + 1)}>
           {messages.nextPage}
-          <ArrowRight aria-hidden className="size-icon-sm" />
         </Button>
       </nav>
     );
@@ -86,7 +88,7 @@ export function Pagination({
     return (
       <nav aria-label={messages.pagination} className={cn("flex items-center gap-1", className)} {...props}>
         {previous}
-        <span className="type-numeric-data text-text-primary">
+        <span className="type-numeric-data whitespace-nowrap text-text-primary">
           {page} / {pageCount}
         </span>
         {next}
@@ -116,13 +118,14 @@ export function Pagination({
               type="button"
               aria-label={messages.page(item)}
               aria-current={item === page ? "page" : undefined}
+              disabled={disabled}
               onClick={() => onPageChange(item)}
               className={cn(
-                "h-8 min-w-8 cursor-pointer rounded-md px-1.5 type-numeric-data",
+                "h-8 min-w-8 cursor-pointer rounded-md px-1.5 type-numeric-data disabled:cursor-not-allowed disabled:text-text-disabled",
                 focusInset,
                 item === page
                   ? "border border-accent-border bg-accent-subtle text-accent-text"
-                  : "text-text-secondary hover:bg-bg-hover",
+                  : "text-text-secondary enabled:hover:bg-bg-hover",
               )}
             >
               {item}
