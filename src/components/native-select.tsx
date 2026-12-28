@@ -6,9 +6,13 @@ import { controlBox, controlHover } from "../lib/control.js";
 
 export interface NativeSelectProps<Value extends string = string>
   extends Omit<React.ComponentProps<"select">, "className" | "children" | "value" | "defaultValue" | "multiple" | "size"> {
+  /** The list to pick from. */
   options: readonly { value: Value; label: string; disabled?: boolean }[];
+  /** The value picked, `""` for none. Set it to control the field yourself. */
   value?: Value | "";
+  /** The value picked at the start. */
   defaultValue?: Value | "";
+  /** Called when people pick an option. */
   onValueChange?: (value: Value) => void;
   /** Shown while nothing is picked. */
   placeholder?: string;

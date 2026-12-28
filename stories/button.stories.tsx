@@ -58,23 +58,22 @@ export const Sizes: Story = {
   },
 };
 
+const onSave = fn();
 export const Loading: Story = {
-  render: (args) => (
+  render: () => (
     <div className="flex gap-3">
-      <Button {...args} icon={undefined}>
-        儲存
-      </Button>
-      <Button {...args} icon={undefined} loading>
+      <Button onClick={onSave}>儲存</Button>
+      <Button onClick={onSave} loading>
         儲存
       </Button>
     </div>
   ),
-  play: async ({ args, canvas }) => {
+  play: async ({ canvas }) => {
     const [ready, loading] = canvas.getAllByRole("button", { name: "儲存" });
     await expect(loading!.offsetWidth).toBe(ready!.offsetWidth);
     await expect(loading).toHaveAttribute("aria-busy", "true");
     loading!.click();
-    await expect(args.onClick).not.toHaveBeenCalled();
+    await expect(onSave).not.toHaveBeenCalled();
   },
 };
 

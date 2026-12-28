@@ -16,6 +16,7 @@ export interface InputProps extends Omit<BaseInput.Props, "className" | "size"> 
   invalid?: boolean;
   /** Goes on the outer box, for width and spacing. */
   className?: string;
+  /** Goes on the input element inside the box. */
   inputClassName?: string;
   ref?: React.Ref<HTMLInputElement>;
 }

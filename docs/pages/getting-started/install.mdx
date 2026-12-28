@@ -5,7 +5,18 @@ import { TextTable } from "../../blocks";
 
 # Install
 
-Your app needs React 19. Tailwind CSS is optional.
+## What you need
+
+<TextTable
+  head={["What", "Version", "Good to know"]}
+  rows={[
+    ["React", "19", "Also React DOM 19."],
+    ["Node.js", "20.19, or 22.12 and later", "To build the package while it installs from GitHub. The `.tgz` file of a release is already built."],
+    ["TypeScript", "5.9 and later", "Optional. All examples are checked with 5.9 and 7.1."],
+    ["Tailwind CSS", "4", "Optional. There is a ready-made CSS file for apps without it."],
+    ["Browsers", "Chrome and Edge 111, Firefox 128, Safari 16.4, and later", "What Tailwind CSS v4 needs. The automatic tests run in Chrome."],
+  ]}
+/>
 
 ## 1. Add the package
 
@@ -23,7 +34,7 @@ allow-git=root
 
 npm builds the package while it installs, so the first time takes a little longer. Your `package-lock.json` keeps the exact version. Run the same command again to update.
 
-To choose a version from the [releases](https://github.com/popshia/clink-web-ui/releases), add its tag at the end, such as `#v0.1.0`. Where GitHub is not reachable, download the `.tgz` file of a release and run `npm install` with its path.
+To choose a version from the [releases](https://github.com/popshia/clink-web-ui/releases), add its tag at the end, such as `#v0.4.0`. Where GitHub is not reachable, download the `.tgz` file of a release and run `npm install` with its path.
 
 ## 2. Add the styles
 
@@ -43,6 +54,8 @@ Without Tailwind, use the ready-made CSS in your main script. It includes Tailwi
 import "@c-link/webui/styles.css";
 import "@c-link/webui/fonts.css";
 ```
+
+This file styles the components. The classes that the examples here use around them, such as `flex gap-3` or `w-80`, are Tailwind's. Without Tailwind, write that part in your own CSS.
 
 ## 3. Wrap the app
 
@@ -70,6 +83,27 @@ export function AddButton() {
   );
 }
 ```
+
+## With Next.js
+
+It works in the App Router. Import the CSS in `app/layout.tsx` and put `WebUIProvider` inside `<body>`:
+
+```tsx
+import "./globals.css";
+import { WebUIProvider } from "@c-link/webui";
+
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="zh-Hant-TW">
+      <body>
+        <WebUIProvider locale="zh-TW">{children}</WebUIProvider>
+      </body>
+    </html>
+  );
+}
+```
+
+Pages can stay server components. A part that passes a function, such as `onClick`, needs `"use client"` at the top of its file.
 
 ## Names in Figma and in code
 

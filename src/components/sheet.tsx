@@ -19,7 +19,9 @@ export const SheetTrigger = BaseDialog.Trigger;
 export const SheetClose = BaseDialog.Close;
 
 export interface SheetContentProps {
+  /** Says the task or the name of the thing. */
   title: React.ReactNode;
+  /** One line below the title. */
   subtitle?: React.ReactNode;
   /** Cancel and one primary action. They stay in place while the body scrolls. */
   footer?: React.ReactNode;
@@ -29,6 +31,7 @@ export interface SheetContentProps {
   onSubmit?: React.FormEventHandler<HTMLFormElement>;
   /** Changes the width of 560px, such as `w-105`. On a phone it always fills the screen. */
   className?: string;
+  /** The body. It scrolls when it is too high for the window. */
   children?: React.ReactNode;
 }
 

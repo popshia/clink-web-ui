@@ -7,6 +7,7 @@ import { Tooltip } from "./tooltip.js";
 export interface ButtonGroupProps extends React.ComponentProps<"div"> {
   /** Says what the actions are for, such as 對齊文字. */
   "aria-label": string;
+  /** Side by side, or below each other. */
   direction?: "horizontal" | "vertical";
 }
 

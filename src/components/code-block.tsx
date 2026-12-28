@@ -7,6 +7,7 @@ import { useMessages } from "../lib/messages.js";
 import { IconButton } from "./button.js";
 
 export interface CodeBlockProps {
+  /** The text to show and copy. */
   code: string;
   /** Shown above the code, such as JSON. */
   language?: string;

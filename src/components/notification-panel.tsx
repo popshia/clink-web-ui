@@ -15,24 +15,32 @@ const tones = {
   info: ["bg-status-info-subtle text-status-info-text", <Info key="icon" />],
 } as const;
 
+/** One entry in `notifications` of the NotificationPanel. */
 export interface Notification {
+  /** A value that stays the same for this notification. */
   id: string;
+  /** What happened, in one short line. */
   title: string;
+  /** More detail below the title. */
   message?: React.ReactNode;
   /** 5 分鐘前, and a date after a day. */
   time: string;
   /** Where a click goes, such as 查看詳情. */
   action?: string;
+  /** The color and the icon. */
   tone?: keyof typeof tones;
   /** Replaces the icon of the tone. */
   icon?: React.ReactNode;
+  /** Set it once people have seen it. Unread ones get a dot. */
   read?: boolean;
 }
 
 export interface NotificationPanelProps {
+  /** The newest first. */
   notifications: readonly Notification[];
   /** Mark it as read and open the place where people can act. The panel closes by itself. */
   onSelect: (notification: Notification) => void;
+  /** Shows the button that marks all as read, and runs when people press it. */
   onMarkAllAsRead?: () => void;
   /** A line at the bottom, such as 已處理的通知會自動移除。 */
   footer?: React.ReactNode;

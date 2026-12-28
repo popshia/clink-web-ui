@@ -36,6 +36,7 @@ export function PageHeader({ title, subtitle, actions, className, ...props }: Pa
 export interface TopbarProps extends React.ComponentProps<"header"> {
   /** The group the page belongs to in the Sidebar. */
   section?: string;
+  /** The name of the current page. */
   page: string;
   /** What sits on the right: SystemHealth, LanguageSwitch and Icon Buttons. */
   children?: React.ReactNode;
@@ -78,6 +79,7 @@ const health = {
 } as const;
 
 export interface SystemHealthProps extends React.ComponentProps<"span"> {
+  /** The color of the dot and the background. */
   status: keyof typeof health;
 }
 
@@ -105,7 +107,9 @@ const defaultLanguages = [
 ] as const;
 
 export interface LanguageSwitchProps<Value extends string = "zh-TW" | "en"> {
+  /** The current language. */
   value: Value;
+  /** Called when people pick a language. Change `locale` of the WebUIProvider here. */
   onValueChange: (value: Value) => void;
   /** Write each language in its own language. */
   languages?: readonly { value: Value; label: string }[];

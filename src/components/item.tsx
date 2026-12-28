@@ -11,14 +11,19 @@ const coverFocus =
   "has-[[data-cover]:focus-visible]:outline-2 has-[[data-cover]:focus-visible]:-outline-offset-2 has-[[data-cover]:focus-visible]:outline-border-focus";
 
 export interface ItemProps extends Omit<React.ComponentProps<"div">, "title" | "children">, LinkTargetProps {
+  /** The name of the thing. */
   title: React.ReactNode;
+  /** One line below the title. */
   description?: React.ReactNode;
+  /** An icon in a square at the start. */
   icon?: React.ReactNode;
   /** A picture or an Avatar, in place of the icon. */
   media?: React.ReactNode;
   /** At most two. Put the rest in an action menu. */
   actions?: React.ReactNode;
+  /** No frame, a border, or a gray background. */
   variant?: "plain" | "outline" | "muted";
+  /** The space around the content. */
   size?: "sm" | "md";
 }
 
@@ -98,12 +103,15 @@ export function ItemGroup({ className, children, ...props }: React.ComponentProp
 }
 
 export interface ListRowProps extends Omit<useRender.ComponentProps<"button">, "children"> {
+  /** The name of the row. */
   label: string;
+  /** A second line below the name. */
   description?: React.ReactNode;
   /** The color of a list or tag. */
   dot?: TagColor;
   /** An icon near the end, such as a bell for lists that notify. */
   icon?: React.ReactNode;
+  /** A number at the end, such as how many are inside. */
   count?: React.ReactNode;
   /** The one whose content is shown beside it. */
   selected?: boolean;
@@ -178,8 +186,11 @@ export function ListRow({
 }
 
 export interface ListCardProps extends Omit<React.ComponentProps<"div">, "title" | "children">, LinkTargetProps {
+  /** The name of the thing. */
   title: React.ReactNode;
+  /** One line below the title. */
   description?: React.ReactNode;
+  /** An icon in a square at the start. */
   icon?: React.ReactNode;
   /** A Switch that turns this one on or off. */
   control?: React.ReactNode;

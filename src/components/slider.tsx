@@ -2,21 +2,29 @@ import { Slider as BaseSlider } from "@base-ui/react/slider";
 import { cn } from "../lib/cn.js";
 
 export interface SliderProps {
+  /** The value. Set it to control the slider yourself. */
   value?: number;
+  /** The value at the start. */
   defaultValue?: number;
   /** Called while the handle moves. */
   onValueChange?: (value: number) => void;
   /** Called once, when the handle is let go. Save here. */
   onValueCommitted?: (value: number) => void;
+  /** The lowest value. */
   min?: number;
+  /** The highest value. */
   max?: number;
+  /** How much one step changes the value. */
   step?: number;
   /** How the value is written, such as `{ minimumFractionDigits: 2 }`. */
   format?: Intl.NumberFormatOptions;
+  /** The name above the slider. Screen readers read it too. */
   label: string;
   /** Hides the label and value above the slider. Then show the value as text elsewhere. */
   hideHeader?: boolean;
+  /** Turns the slider off. */
   disabled?: boolean;
+  /** The name used when a form is submitted. */
   name?: string;
   className?: string;
 }

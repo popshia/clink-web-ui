@@ -12,11 +12,17 @@ const ring = cn(
 );
 
 interface GroupProps<Value extends string> {
+  /** The question above the options. */
   label: React.ReactNode;
+  /** The value picked. Set it to control the group yourself. */
   value?: Value;
+  /** The value picked at the start. */
   defaultValue?: Value;
+  /** Called when people pick another option. */
   onValueChange?: (value: Value) => void;
+  /** Turns the whole group off. */
   disabled?: boolean;
+  /** One must be picked before the form can be sent. */
   required?: boolean;
   /** The name used when a form is submitted. */
   name?: string;
@@ -52,14 +58,20 @@ function Group<Value extends string>({
   );
 }
 
+/** One option in `options` of the RadioGroup. */
 export interface RadioOption<Value extends string = string> {
+  /** The value in `onValueChange`. */
   value: Value;
+  /** The text of the option. */
   label: string;
+  /** Turns this option off. */
   disabled?: boolean;
 }
 
 export interface RadioGroupProps<Value extends string = string> extends GroupProps<Value> {
+  /** The options, in order. */
   options: readonly RadioOption<Value>[];
+  /** Below each other, or side by side for a few short options. */
   direction?: "vertical" | "horizontal";
 }
 
@@ -99,12 +111,14 @@ export function RadioGroup<Value extends string = string>({
   );
 }
 
+/** One card in `options` of the ChoiceCardGroup. */
 export interface ChoiceCardOption<Value extends string = string> extends RadioOption<Value> {
   /** One sentence that says what happens when it is picked. */
   description?: string;
 }
 
 export interface ChoiceCardGroupProps<Value extends string = string> extends GroupProps<Value> {
+  /** The options, in order. */
   options: readonly ChoiceCardOption<Value>[];
   /** Cards side by side. On a narrow page they go below each other. */
   columns?: 1 | 2 | 3;

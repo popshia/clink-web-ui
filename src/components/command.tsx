@@ -8,33 +8,44 @@ import { popupItem } from "../lib/popup.js";
 import { dialogBackdrop } from "./dialog.js";
 import { Kbd } from "./kbd.js";
 
+/** One page or action in a CommandGroup. */
 export interface CommandItem {
   /** Unique in all groups. */
   value: string;
+  /** The text people see and search. */
   label: string;
   /** Goes to the page or runs the action. The window closes by itself. */
   onSelect: () => void;
+  /** An icon before the label. */
   icon?: React.ReactNode;
   /** The item's own shortcut, such as `Ctrl+N`. Only a note: your app has to listen for it. */
   shortcut?: string;
   /** Other words that find this item, such as an English name. */
   keywords?: readonly string[];
+  /** Turns this item off. */
   disabled?: boolean;
 }
 
+/** Items under one heading in `groups` of the Command. */
 export interface CommandGroup {
   /** Such as 建議 or 動作. */
   label: string;
+  /** The pages or actions in this group. */
   items: readonly CommandItem[];
 }
 
 export interface CommandProps {
+  /** What people can find, in groups. */
   groups: readonly CommandGroup[];
+  /** Set it to control the window yourself, together with `onOpenChange`. */
   open?: boolean;
+  /** Opens the window at the start. */
   defaultOpen?: boolean;
+  /** Called when the window opens or closes. */
   onOpenChange?: (open: boolean) => void;
   /** Opens and closes with Ctrl+K, or Cmd+K on a Mac. Turn it off when your app uses that key. */
   hotkey?: boolean;
+  /** Shown while the search field is empty. */
   placeholder?: string;
 }
 

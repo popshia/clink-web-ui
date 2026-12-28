@@ -5,6 +5,7 @@ import { cn } from "../lib/cn.js";
 const ratios = { "16:9": "aspect-video", "4:3": "aspect-4/3", "1:1": "aspect-square", "3:4": "aspect-3/4" };
 
 export interface AspectRatioProps extends React.ComponentProps<"div"> {
+  /** Width to height. */
   ratio?: keyof typeof ratios;
 }
 

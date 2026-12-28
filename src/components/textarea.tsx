@@ -6,8 +6,11 @@ import { controlBox, controlHover } from "../lib/control.js";
 import { useMessages } from "../lib/messages.js";
 
 export interface TextareaProps extends Omit<React.ComponentProps<"textarea">, "value" | "defaultValue" | "maxLength"> {
+  /** The text. Set it to control the field yourself. */
   value?: string;
+  /** The text at the start. */
   defaultValue?: string;
+  /** Called after every change. */
   onValueChange?: (value: string) => void;
   /**
    * Shows a character count. People can type past the limit: the field then

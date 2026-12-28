@@ -15,6 +15,7 @@ interface ToastData {
 const manager = BaseToast.createToastManager<ToastData>();
 let current: string | undefined;
 
+/** What a toast says and does. */
 export interface ToastOptions {
   /** One action, usually Undo. The toast closes after it runs. */
   action?: { label: string; onClick: () => void };

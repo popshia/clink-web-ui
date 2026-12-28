@@ -55,16 +55,23 @@ function CheckboxMark() {
   );
 }
 
+/** One checkbox in `options` of the CheckboxGroup. */
 export interface CheckboxGroupOption {
+  /** The value in `onValueChange`. */
   value: string;
+  /** The text beside the checkbox. */
   label: string;
+  /** Turns this checkbox off. */
   disabled?: boolean;
 }
 
 export interface CheckboxGroupProps
   extends Omit<BaseCheckboxGroup.Props, "className" | "children" | "allValues" | "onValueChange"> {
+  /** The question above the checkboxes. */
   label: React.ReactNode;
+  /** The checkboxes, in order. */
   options: readonly CheckboxGroupOption[];
+  /** Called with all checked values. */
   onValueChange?: (value: string[]) => void;
   /** The label of a checkbox that picks all options. Leave it out for no select-all. */
   selectAll?: string;

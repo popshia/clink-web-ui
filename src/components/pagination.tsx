@@ -21,6 +21,7 @@ export function pageItems(page: number, pageCount: number): (number | null)[] {
 export interface PaginationProps extends Omit<React.ComponentProps<"nav">, "children" | "onChange"> {
   /** The current page, starting at 1. */
   page: number;
+  /** How many rows a page shows. */
   pageSize: number;
   /** The number of rows on all pages. */
   total: number;

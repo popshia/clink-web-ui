@@ -6,6 +6,7 @@ export interface EmptyProps extends Omit<React.ComponentProps<"div">, "title"> {
   title: React.ReactNode;
   /** Says what to do. */
   description?: React.ReactNode;
+  /** An icon in the circle above the title. */
   icon?: React.ReactNode;
   /** At most one main action, usually a small secondary Button. */
   action?: React.ReactNode;

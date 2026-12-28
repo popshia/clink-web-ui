@@ -26,7 +26,9 @@ export function Menubar({ className, ...props }: MenubarProps) {
 }
 
 export interface MenubarMenuProps {
+  /** The name of the menu, such as 檔案. */
   label: string;
+  /** Turns the whole menu off. */
   disabled?: boolean;
   /** The same items as in a Dropdown Menu. Show the shortcut of a command in `meta`. */
   children: React.ReactNode;

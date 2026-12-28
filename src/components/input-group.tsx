@@ -8,6 +8,7 @@ export interface InputGroupProps extends Omit<BaseInput.Props, "className" | "si
   prefix?: React.ReactNode;
   /** A fixed part after the value, such as GB. */
   suffix?: React.ReactNode;
+  /** An icon at the start, such as `<Search />`. */
   icon?: React.ReactNode;
   /** Shows keys at the end, such as `Ctrl+K`. Listening to them is up to you. */
   shortcut?: string;

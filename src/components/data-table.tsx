@@ -11,6 +11,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow, type Tab
 export interface BulkActionBarProps extends React.ComponentProps<"div"> {
   /** How many rows are selected. */
   count: number;
+  /** Clears the selection. The bar has the button for it. */
   onClear: () => void;
   /** Small secondary Buttons. The delete button is `danger-soft`. */
   children?: React.ReactNode;
@@ -38,9 +39,13 @@ export function BulkActionBar({ count, onClear, className, children, ...props }:
   );
 }
 
+/** One column in `columns` of the DataTable. */
 export interface DataTableColumn<Row> {
+  /** A unique name for the column. `sort` uses it. */
   key: string;
+  /** The heading of the column. */
   header: string;
+  /** What a cell shows for a row. */
   cell: (row: Row) => React.ReactNode;
   /** Makes the column sortable. Returns the value to sort by, not the formatted text. */
   sortValue?: (row: Row) => SortValue;
@@ -52,14 +57,18 @@ export interface DataTableColumn<Row> {
   truncate?: boolean;
 }
 
+/** Which column a DataTable is sorted by, and in which direction. */
 export interface DataTableSort {
+  /** The `key` of the column to sort by. */
   key: string;
+  /** `asc` starts with the smallest value, `desc` with the largest. */
   direction: "asc" | "desc";
 }
 
 export interface DataTableProps<Row> {
   /** Says what the table holds, such as 成員. Read by screen readers. */
   label: string;
+  /** The columns, in order. */
   columns: readonly DataTableColumn<Row>[];
   /** All rows. With `total`, only the rows of the current page. */
   rows: readonly Row[];
@@ -73,14 +82,18 @@ export interface DataTableProps<Row> {
   /** Buttons at the end of the toolbar, with the primary one last. */
   actions?: React.ReactNode;
 
+  /** The column to sort by. Set it to control the order yourself. */
   sort?: DataTableSort | null;
+  /** The order at the start. */
   defaultSort?: DataTableSort | null;
+  /** Called when people click the heading of a sortable column. */
   onSortChange?: (sort: DataTableSort) => void;
 
   /** Shows a checkbox for each row, and these actions once something is selected. */
   bulkActions?: (selected: string[], clear: () => void) => React.ReactNode;
   /** The keys of the selected rows. They stay selected on other pages. */
   selected?: readonly string[];
+  /** Called with the keys of all selected rows. */
   onSelectedChange?: (selected: string[]) => void;
 
   /** What sits at the end of a row, usually an IconButton with a DropdownMenu. */
@@ -88,8 +101,11 @@ export interface DataTableProps<Row> {
   /** Opens the details of a row on click or Enter. */
   onOpenRow?: (row: Row) => void;
 
+  /** How many rows a page shows. */
   pageSize?: number;
+  /** The current page, starting at 1. Set it to control the page yourself. */
   page?: number;
+  /** Called when people go to another page. */
   onPageChange?: (page: number) => void;
   /**
    * Set it when a server sorts and splits the pages: the number of rows on all
@@ -102,6 +118,7 @@ export interface DataTableProps<Row> {
   /** Replaces the text when there are no rows. For a search, repeat what was typed. */
   empty?: { title: React.ReactNode; description?: React.ReactNode; action?: React.ReactNode };
 
+  /** Rows are 52px high, or 40px in `compact`. */
   density?: TableProps["density"];
   /** Makes the rows scroll below a fixed header. Any CSS height. */
   maxHeight?: number | string;

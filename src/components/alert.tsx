@@ -20,6 +20,7 @@ const alertTone = {
 } as const;
 
 export interface AlertProps extends Omit<React.ComponentProps<"div">, "title"> {
+  /** The color and the icon. `warning` and `danger` are read out at once by screen readers. */
   tone?: keyof typeof alertTone;
   /** What happened, in one short sentence. */
   title: React.ReactNode;
@@ -58,6 +59,7 @@ const noteTone = {
 } as const;
 
 export interface InlineNoteProps extends React.ComponentProps<"p"> {
+  /** The color and the icon. */
   tone?: keyof typeof noteTone;
 }
 

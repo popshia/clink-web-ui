@@ -41,6 +41,7 @@ export interface DialogContentProps {
   children?: React.ReactNode;
 }
 
+/** The window, with a title, a body and a footer. */
 export function DialogContent({ title, size = "sm", footer, onSubmit, className, children }: DialogContentProps) {
   const messages = useMessages();
   const bodyRef = React.useRef<HTMLDivElement>(null);

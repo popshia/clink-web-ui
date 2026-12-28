@@ -23,9 +23,13 @@ const scroll = "overflow-y-auto [scrollbar-color:var(--border-strong)_transparen
 export interface FilterMenuProps<Value extends string = string> {
   /** The button that opens the menu, such as `<Button variant="secondary">分類</Button>`. */
   trigger: React.ReactElement<Record<string, unknown>>;
+  /** What people can pick. */
   options: readonly SelectOption<Value>[];
+  /** The values picked. Set it to control the menu yourself. */
   value?: readonly Value[];
+  /** The values picked at the start. */
   defaultValue?: readonly Value[];
+  /** Called with all picked values after every change. */
   onValueChange?: (value: Value[]) => void;
   className?: string;
 }
@@ -112,9 +116,13 @@ export function FilterMenu<Value extends string = string>({
 export interface SearchMenuProps<Value extends string = string> {
   /** The button that opens the menu, such as `<Button variant="secondary">城市</Button>`. */
   trigger: React.ReactElement<Record<string, unknown>>;
+  /** The list to pick from. Typing filters it by label. */
   options: readonly SelectOption<Value>[];
+  /** The value picked. Set it to control the menu yourself. */
   value?: Value | null;
+  /** The value picked at the start. */
   defaultValue?: Value | null;
+  /** Called when people pick an option. */
   onValueChange?: (value: Value) => void;
   /** Shown while the search field is empty. */
   placeholder?: string;

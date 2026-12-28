@@ -34,7 +34,9 @@ const inks: Record<ChartColor, string> = {
 const order: ChartColor[] = [1, 2, 3, 4, 5];
 const colorOf = (color: ChartColor | undefined, index: number, colors = order) => color ?? colors[index] ?? 5;
 
+/** One line or one set of bars in `series` of a chart. */
 export interface ChartSeries {
+  /** The name in the legend and the tooltip. */
   name: string;
   /** One value for each label. `null` when there is none. */
   values: readonly (number | null)[];
@@ -465,9 +467,13 @@ function lastValue(values: ChartSeries["values"], count: number) {
   return Math.max(0, index);
 }
 
+/** One part in `parts` of the DonutChart. */
 export interface ChartPart {
+  /** The name in the legend. */
   name: string;
+  /** The amount. The chart works out the percentages. */
   value: number;
+  /** Left out, colors go in order. Give a part the same color in every chart. */
   color?: ChartColor;
 }
 
@@ -476,6 +482,7 @@ export interface DonutChartProps extends FrameProps {
   parts: readonly ChartPart[];
   /** Below the total in the middle, such as 件. */
   unit?: string;
+  /** Writes the total and the amounts. Left out, numbers get a comma for thousands. */
   formatValue?: (value: number) => string;
 }
 
@@ -550,7 +557,9 @@ export function DonutChart({ title, parts, unit, formatValue = plain, className,
 }
 
 export interface HorizontalBarChartProps extends FrameProps {
+  /** One bar for each name and value. */
   parts: readonly { name: string; value: number }[];
+  /** Writes the number beside each bar. Left out, numbers get a comma for thousands. */
   formatValue?: (value: number) => string;
   /** Keeps your order, for names with an order of their own. Otherwise the longest bar comes first. */
   keepOrder?: boolean;

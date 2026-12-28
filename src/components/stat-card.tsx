@@ -16,11 +16,15 @@ const tones = {
 } as const;
 
 export interface StatCardProps extends Omit<useRender.ComponentProps<"div">, "children"> {
+  /** The name of the number. */
   label: React.ReactNode;
+  /** The number, with its unit. */
   value: React.ReactNode;
   /** A short comparison, such as 較上月增加 12%. */
   meta?: React.ReactNode;
+  /** An icon at the top right. */
   icon?: React.ReactNode;
+  /** The color of the number and the icon. Use it only when the number needs attention. */
   tone?: keyof typeof tones;
   /** Opens a page: the whole card becomes one link. */
   href?: string;
@@ -86,6 +90,7 @@ export interface UsageCardProps extends Omit<React.ComponentProps<"div">, "child
   value: number | null;
   /** More detail, such as 6 核・58°C. */
   meta?: React.ReactNode;
+  /** An icon before the label. */
   icon?: React.ReactNode;
   /** Turns the bar to the warning color and says 偏高. You decide from which value. */
   high?: boolean;
@@ -128,7 +133,9 @@ export function UsageCard({ label, value, meta, icon, high, className, ...props 
 }
 
 export interface StatProps extends Omit<React.ComponentProps<"div">, "children"> {
+  /** The name of the number. */
   label: React.ReactNode;
+  /** The number, with its unit. */
   value: React.ReactNode;
 }
 

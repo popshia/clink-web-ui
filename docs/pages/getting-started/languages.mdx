@@ -1,4 +1,5 @@
 import { Meta } from "@storybook/addon-docs/blocks";
+import { BuiltInTexts } from "../../built-in-texts";
 
 <Meta title="Getting started/Languages" />
 
@@ -24,7 +25,7 @@ Pass only the texts you want to change:
 </WebUIProvider>
 ```
 
-Your editor suggests the names of all texts.
+The names are in the table at the end of this page. A text with a number or a name in it is a function, such as ``page: (page) => `第 ${page} 頁` ``.
 
 ## Right to left
 
@@ -45,3 +46,7 @@ The built-in texts are in Traditional Chinese and English only. Pass your own in
 ## Leave room for English
 
 English is often one and a half times as long as Chinese. Try each page in both languages, and avoid fixed widths on buttons and labels.
+
+## All built-in texts
+
+<BuiltInTexts />

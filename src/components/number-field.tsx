@@ -9,9 +9,11 @@ export interface NumberFieldProps
   extends Omit<BaseNumberField.Root.Props, "className" | "children" | "render" | "style" | "onValueChange"> {
   /** Written after the number, such as 天. */
   unit?: React.ReactNode;
+  /** Called when the number changes. `null` when the field is empty. */
   onValueChange?: (value: number | null) => void;
   /** Shows the error border. Inside a Field, set `error` on the Field instead. */
   invalid?: boolean;
+  /** Needed when the Number Field is not inside a Field. */
   "aria-label"?: string;
   className?: string;
 }

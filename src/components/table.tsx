@@ -11,7 +11,9 @@ export interface TableProps extends React.ComponentProps<"table"> {
   density?: Density;
   /** Keeps the first column in place when the table scrolls sideways. */
   stickyFirstColumn?: boolean;
+  /** Goes on the box around the table that scrolls. */
   containerClassName?: string;
+  /** Goes on the box around the table that scrolls, such as a `maxHeight`. */
   containerStyle?: React.CSSProperties;
 }
 
@@ -103,6 +105,7 @@ export function TableHead({ sort, onSortChange, className, children, ...props }:
 const interactive = "a, button, input, select, textarea, label, [role=checkbox], [role=switch], [role=menuitem]";
 
 export interface TableRowProps extends React.ComponentProps<"tr"> {
+  /** Marks the row as selected. */
   selected?: boolean;
   /**
    * Opens the details of this row. The whole row then takes the focus, and a
@@ -111,6 +114,7 @@ export interface TableRowProps extends React.ComponentProps<"tr"> {
   onOpen?: () => void;
 }
 
+/** One row. With `onOpen`, the whole row opens its details. */
 export function TableRow({ selected, onOpen, className, onClick, onKeyDown, ...props }: TableRowProps) {
   const fromControl = (event: React.SyntheticEvent) => {
     const target = event.target as Element;
@@ -150,6 +154,7 @@ export interface TableCellProps extends React.ComponentProps<"td"> {
   truncate?: boolean;
 }
 
+/** One value in a row. */
 export function TableCell({ truncate, className, children, ...props }: TableCellProps) {
   const density = React.useContext(DensityContext);
   return (

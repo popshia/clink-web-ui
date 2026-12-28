@@ -7,12 +7,15 @@ import { popoverSurface } from "./popover.js";
 export interface HoverCardProps {
   /** A link to the page with the same information, such as `<TextLink href="/members/1">陳怡君</TextLink>`. */
   trigger: React.ReactElement<Record<string, unknown>>;
+  /** The name of the person or page. */
   title: string;
+  /** One or two lines about it. */
   description?: React.ReactNode;
   /** A small note at the bottom, such as 2024 年 3 月加入. */
   meta?: React.ReactNode;
   /** A picture in place of the first character of the title. Set to `null` for none. */
   media?: React.ReactNode;
+  /** The side of the link where the card opens. It moves when there is no room. */
   side?: PreviewCard.Positioner.Props["side"];
   className?: string;
   /** More content below the text. Nothing people need, because touch screens do not open it. */

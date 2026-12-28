@@ -9,19 +9,25 @@ type GroupStyle = { type: "segmented" | "outline"; size: "sm" | "md" };
 const GroupContext = React.createContext<GroupStyle>({ type: "segmented", size: "md" });
 
 interface SharedProps {
+  /** 28 or 36px high. */
   size?: "sm" | "md";
+  /** Turns the whole group off. */
   disabled?: boolean;
   /** Says what the group chooses, such as "檢視方式". */
   "aria-label": string;
   className?: string;
+  /** ToggleGroupItems. */
   children: React.ReactNode;
 }
 
 interface SegmentedProps<Value extends string> extends SharedProps {
   /** Switches between views. One option is always on. */
   type?: "segmented";
+  /** What is on: one value, or a list with `outline`. Set it to control the group yourself. */
   value?: Value;
+  /** What is on at the start. */
   defaultValue?: Value;
+  /** Called when people change what is on. */
   onValueChange?: (value: Value) => void;
 }
 
@@ -82,6 +88,7 @@ export function ToggleGroup<Value extends string = string>(props: ToggleGroupPro
 }
 
 export interface ToggleGroupItemProps extends Omit<BaseToggle.Props, "className" | "value"> {
+  /** The value in `onValueChange`. */
   value: string;
   className?: string;
 }

@@ -4,6 +4,7 @@ import { cn } from "../lib/cn.js";
 const sizes = { sm: "size-4", md: "size-6", lg: "size-10" };
 
 export interface SpinnerProps extends React.ComponentProps<"svg"> {
+  /** 16, 24 or 40px. */
   size?: keyof typeof sizes;
   /** Read by screen readers. Leave it out when text beside it already says it. */
   label?: string;

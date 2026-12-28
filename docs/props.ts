@@ -102,6 +102,7 @@ function typeText(checker: Checker, type: Type, written = "") {
     .replace(/^.*FormEventHandler<.*$/, "(event: FormEvent) => void")
     .replace(/NonNullable<(\w+)>/g, "$1")
     .replace(/\bValue\b/g, "string")
+    .replace(/^"" \| string$/, "string")
     .replace(/; \}/g, " }");
 }
 
@@ -112,12 +113,13 @@ export function readProps(): AllProps {
     const { checker } = project;
     const index = checker.getSymbolOfSourceFile(path.join(root, "src/index.ts"))!;
 
-    // The default of a prop is written where the component takes it apart.
+    // The default of a prop is written where the component takes it apart. Only plain
+    // values count: a name from inside the component says nothing to a reader.
     const defaults = (component: Symbol) => {
       const text = component.valueDeclaration?.resolve(project)?.getText() ?? "";
       const parameters = /\(\s*\{([\s\S]*?)\n?\}\s*:/.exec(text)?.[1] ?? /const \{([\s\S]*?)\} = props/.exec(text)?.[1] ?? "";
       return new Map(
-        [...parameters.matchAll(/(?:^|[\s,{])"?([\w-]+)"?(?:: \w+)? = ("[^"]*"|[\w.]+)(?=\s*(?:,|$))/g)].map((match) => [
+        [...parameters.matchAll(/(?:^|[\s,{])"?([\w-]+)"?(?:: \w+)? = ("[^"]*"|true|false|null|[\d.]+)(?=\s*(?:,|$))/g)].map((match) => [
           match[1]!,
           match[2]!,
         ]),

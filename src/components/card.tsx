@@ -3,6 +3,7 @@ import { cn } from "../lib/cn.js";
 import { aboveCover, CoverLink, type LinkTargetProps } from "../lib/cover-link.js";
 
 export interface CardProps extends Omit<React.ComponentProps<"div">, "title">, LinkTargetProps {
+  /** The heading of the card. */
   title?: React.ReactNode;
   /** One line about the content. */
   description?: React.ReactNode;

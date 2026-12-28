@@ -4,7 +4,9 @@ import { cn } from "../lib/cn.js";
 import { useMessages } from "../lib/messages.js";
 import { Spinner } from "./spinner.js";
 
+/** One step in `steps` of the Stepper. */
 export interface StepperStep {
+  /** The name of the step. */
   label: string;
   /** Vertical only: a short text at the end, such as 完成 or 45%. */
   meta?: React.ReactNode;
@@ -13,6 +15,7 @@ export interface StepperStep {
 }
 
 export interface StepperProps {
+  /** The steps, in order. */
   steps: readonly StepperStep[];
   /** The step that is happening now, counted from 0. Use `steps.length` when all are done. */
   current: number;

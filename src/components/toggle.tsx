@@ -7,11 +7,15 @@ import { Tooltip } from "./tooltip.js";
 export interface ToggleProps extends Omit<BaseToggle.Props, "className" | "children" | "aria-label" | "onPressedChange"> {
   /** Stays the same when it is pressed, such as 粗體. */
   label: string;
+  /** An icon, such as `<Bold />`. */
   icon?: React.ReactNode;
   /** Shows the label beside the icon. Without it, the label is a tooltip. */
   showLabel?: boolean;
+  /** `outline` has a border. */
   variant?: "ghost" | "outline";
+  /** 28 or 36px high. */
   size?: "sm" | "md";
+  /** Called with `true` when it is pressed in, and `false` when it is released. */
   onPressedChange?: (pressed: boolean) => void;
   className?: string;
 }

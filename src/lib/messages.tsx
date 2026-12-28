@@ -1,5 +1,6 @@
 import * as React from "react";
 
+/** Every text in the components, with its English version. Replace single ones with `messages` of the WebUIProvider. */
 export interface Messages {
   close: string;
   cancel: string;
@@ -362,9 +363,11 @@ export const useMessages = () => React.useContext(MessagesContext);
 export const useLocale = () => React.useContext(LocaleContext);
 
 export interface MessagesProviderProps {
+  /** The language of the texts in the components, and of dates. Left out, it is zh-TW. */
   locale?: Locale;
   /** Replaces single texts, for example `{ cancel: "返回" }`. */
   messages?: Partial<Messages>;
+  /** Your app. */
   children?: React.ReactNode;
 }
 
