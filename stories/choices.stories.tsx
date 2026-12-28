@@ -9,6 +9,7 @@ import {
   NumberField,
   RadioGroup,
   Slider,
+  Questionnaire,
   Textarea,
 } from "../src/index.js";
 import { FileSpreadsheet } from "../src/icons.js";
@@ -244,5 +245,70 @@ export const FilePickerStory: Story = {
     await expect(canvas.getByText("3 B・上傳完成")).toBeVisible();
     await waitFor(() => expect(canvas.queryByText("只接受 PDF 或 CSV")).toBeNull());
     await expect(canvas.getByText("2.4 MB・上傳完成")).toBeVisible();
+  },
+};
+
+const onComplete = fn();
+export const QuestionnaireStory: Story = {
+  name: "Questionnaire",
+  render: () => (
+    <Questionnaire
+      className="max-w-120"
+      onComplete={onComplete}
+      questions={[
+        {
+          id: "reader",
+          title: "這份報表要給誰看？",
+          hint: "選一個最接近的答案。",
+          options: [
+            { value: "manager", label: "主管" },
+            { value: "team", label: "團隊成員" },
+            { value: "client", label: "外部客戶" },
+          ],
+        },
+        {
+          id: "content",
+          title: "報表要包含哪些內容？",
+          hint: "可以選多個。",
+          type: "multiple",
+          options: [
+            { value: "count", label: "每週數量" },
+            { value: "issues", label: "異常清單" },
+            { value: "compare", label: "與上月比較" },
+          ],
+        },
+        {
+          id: "note",
+          title: "還有什麼需要注意的嗎？",
+          hint: "用一兩句話說明，也可以略過。",
+          type: "text",
+          placeholder: "例如：只看上班時間",
+          limit: 200,
+        },
+      ]}
+    />
+  ),
+  play: async ({ canvas }) => {
+    onComplete.mockClear();
+    await userEvent.click(canvas.getByRole("button", { name: "下一題" }));
+    await expect(canvas.getByRole("alert")).toHaveTextContent("請選一個答案再繼續");
+    await expect(canvas.getByRole("radio", { name: "主管" })).toHaveFocus();
+    // Letters pick an answer, Enter goes on.
+    await userEvent.keyboard("b");
+    await expect(canvas.getByRole("radio", { name: "團隊成員" })).toBeChecked();
+    await expect(canvas.queryByRole("alert")).toBeNull();
+    await userEvent.keyboard("{Enter}");
+    await expect(canvas.getByText("第 2 題，共 3 題")).toBeVisible();
+    await waitFor(() => expect(canvas.getByText("報表要包含哪些內容？")).toHaveFocus());
+    await userEvent.keyboard("ca");
+    await expect(canvas.getAllByRole("checkbox", { checked: true })).toHaveLength(2);
+    // Going back keeps the answer.
+    await userEvent.click(canvas.getByRole("button", { name: "上一題" }));
+    await expect(canvas.getByRole("radio", { name: "團隊成員" })).toBeChecked();
+    await userEvent.click(canvas.getByRole("button", { name: "下一題" }));
+    await userEvent.click(canvas.getByRole("button", { name: "下一題" }));
+    await expect(canvas.getByRole("textbox", { name: "還有什麼需要注意的嗎？" })).toBeVisible();
+    await userEvent.click(canvas.getByRole("button", { name: "略過" }));
+    await expect(onComplete).toHaveBeenCalledExactlyOnceWith({ reader: "team", content: ["count", "compare"] });
   },
 };

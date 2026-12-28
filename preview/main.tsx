@@ -8,6 +8,7 @@ import { composeStories } from "@storybook/react-vite";
 import { Select, TextLink, ToggleGroup, ToggleGroupItem, WebUIProvider } from "../src/index.js";
 import * as actions from "../stories/actions.stories.js";
 import * as button from "../stories/button.stories.js";
+import * as chat from "../stories/chat.stories.js";
 import * as choices from "../stories/choices.stories.js";
 import * as content from "../stories/content.stories.js";
 import * as data from "../stories/data.stories.js";
@@ -55,6 +56,7 @@ const groups = [
   { id: "display", title: "Numbers, progress and views", stories: examples(display) },
   { id: "navigation", title: "Navigation", stories: examples(navigation) },
   { id: "menus", title: "More menus and panels", stories: examples(menus) },
+  { id: "chat", title: "Chat and AI", stories: examples(chat) },
   { id: "overlays", title: "Dialogs, messages and menus", stories: examples(overlay) },
 ];
 const { CameraManagement } = composeStories(example);
