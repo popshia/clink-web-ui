@@ -244,6 +244,7 @@ export const CodeBlockStory: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "複製" }));
     await expect(write).toHaveBeenCalledWith(expect.stringContaining("ORD-20261211-0045"));
     write.mockRestore();
-    await expect(await canvas.findByText("已複製")).toBeVisible();
+    await expect(await canvas.findByRole("button", { name: "已複製" })).toBeVisible();
+    await expect(canvas.getByRole("status")).toHaveTextContent("已複製");
   },
 };

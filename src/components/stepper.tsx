@@ -49,9 +49,9 @@ export function Stepper({ steps, current, direction = "horizontal", onStepClick,
               aria-current={state === "current" ? "step" : undefined}
               className="flex items-center gap-2 type-body-default"
             >
-              {state === "done" && <CircleCheck aria-hidden className="size-4.5 shrink-0 text-status-success-default" />}
+              {state === "done" && <CircleCheck aria-hidden className="size-4.5 shrink-0 text-status-success-text" />}
               {state === "current" && <Spinner className="size-4.5 shrink-0" />}
-              {state === "failed" && <CircleAlert aria-hidden className="size-4.5 shrink-0 text-status-danger-default" />}
+              {state === "failed" && <CircleAlert aria-hidden className="size-4.5 shrink-0 text-status-danger-text" />}
               {state === "waiting" && (
                 <span aria-hidden className="size-4.5 shrink-0 rounded-full border-[1.5px] border-border-strong" />
               )}
@@ -60,7 +60,7 @@ export function Stepper({ steps, current, direction = "horizontal", onStepClick,
                   "min-w-0 flex-1",
                   state === "done" && "text-text-primary",
                   state === "current" && "type-body-default-strong text-text-primary",
-                  state === "waiting" && "text-text-secondary",
+                  state === "waiting" && "text-text-tertiary",
                   state === "failed" && "text-status-danger-text",
                 )}
               >

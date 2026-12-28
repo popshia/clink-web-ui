@@ -4,6 +4,9 @@ import { CircleAlert } from "lucide-react";
 import { cn } from "../lib/cn.js";
 import { useMessages } from "../lib/messages.js";
 
+/** Tells parts that Base UI does not know, such as the eye button, that the field is off. */
+export const FieldDisabledContext = React.createContext(false);
+
 export interface FieldProps extends Omit<BaseField.Root.Props, "className" | "invalid" | "children"> {
   label: React.ReactNode;
   /** One sentence of help. Leave it out when the label says enough. */
@@ -80,7 +83,7 @@ export function Field({
         )}
       </div>
       <div className={cn("flex w-full min-w-0 flex-col gap-1.5", layout === "horizontal" && "flex-1")}>
-        {children}
+        <FieldDisabledContext.Provider value={props.disabled ?? false}>{children}</FieldDisabledContext.Provider>
         {hasError && (
           <BaseField.Error match className="flex items-center gap-1 type-caption text-status-danger-text">
             <CircleAlert aria-hidden className="size-3 shrink-0" />

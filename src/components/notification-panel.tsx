@@ -126,7 +126,7 @@ export function NotificationPanel({ notifications, onSelect, onMarkAllAsRead, fo
                           {!notification.read && <span className="sr-only">{messages.unread} </span>}
                           {notification.title}
                         </span>
-                        <span className="shrink-0 type-caption text-text-secondary">{notification.time}</span>
+                        <span className="shrink-0 type-caption text-text-tertiary">{notification.time}</span>
                         {!notification.read && (
                           <span aria-hidden className="size-2 shrink-0 rounded-full bg-accent-default" />
                         )}

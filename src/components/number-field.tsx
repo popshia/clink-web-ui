@@ -50,7 +50,7 @@ export function NumberField({
           <BaseNumberField.Input
             aria-label={ariaLabel}
             {...(invalid && { "aria-invalid": true })}
-            className="field-sizing-content max-w-full min-w-2 bg-transparent type-numeric-data outline-hidden"
+            className="-me-0.5 field-sizing-content max-w-full min-w-2 bg-transparent type-numeric-data outline-hidden"
           />
           {unit && (
             <span aria-hidden className="truncate type-body-small text-text-secondary in-data-disabled:text-text-disabled">

@@ -125,7 +125,7 @@ export function Button({
 }
 
 const iconButton = cva(
-  "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-md text-icon-secondary transition-colors duration-100 data-disabled:cursor-not-allowed data-disabled:text-text-disabled",
+  "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-md transition-colors duration-100 data-disabled:cursor-not-allowed data-disabled:text-text-disabled",
   {
     variants: {
       variant: {
@@ -137,9 +137,11 @@ const iconButton = cva(
         md: "size-control-md [&>svg]:size-icon-md",
         lg: "size-control-lg [&>svg]:size-icon-md",
       },
-      selected: { true: "", false: "" },
+      selected: { true: "not-data-disabled:text-accent-text", false: "" },
     },
     compoundVariants: [
+      { variant: "ghost", selected: false, class: "not-data-disabled:text-icon-secondary" },
+      { variant: "secondary", selected: false, class: "not-data-disabled:text-text-primary" },
       {
         variant: "ghost",
         selected: false,
@@ -183,6 +185,7 @@ export function IconButton({
 }: IconButtonProps) {
   const element = (
     <BaseButton
+      data-slot="icon-button"
       type={props.render ? undefined : "button"}
       aria-label={label}
       aria-pressed={selected}

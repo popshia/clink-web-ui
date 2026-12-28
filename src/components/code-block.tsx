@@ -29,11 +29,26 @@ export function CodeBlock({ code, language, className }: CodeBlockProps) {
       <div className="flex items-center justify-between border-b border-border-default bg-bg-surface py-1 pr-1 pl-4">
         <span className="type-caption text-text-secondary">{language}</span>
         <div className="flex items-center">
-          <span role="status" className={cn("type-body-small-strong text-status-success-text", copied && "pr-1")}>
+          <span role="status" className="sr-only">
             {copied && messages.copied}
           </span>
-          <IconButton size="sm" label={messages.copy} tooltip={!copied} onClick={async () => setCopied(await copyText(code))}>
-            {copied ? <Check className="text-status-success-default" /> : <Copy />}
+          <IconButton
+            size="sm"
+            label={copied ? messages.copied : messages.copy}
+            tooltip={!copied}
+            onClick={async () => setCopied(await copyText(code))}
+            className={cn(
+              copied && "w-auto gap-1 px-3 type-body-small-strong not-data-disabled:text-status-success-text",
+            )}
+          >
+            {copied ? (
+              <>
+                <Check aria-hidden />
+                <span aria-hidden>{messages.copied}</span>
+              </>
+            ) : (
+              <Copy />
+            )}
           </IconButton>
         </div>
       </div>

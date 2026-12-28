@@ -204,7 +204,7 @@ export function DatePicker({
       >
         <Calendar frame={false} value={day} onValueChange={setDay} min={min} max={max} />
         {showTime && <TimeInput label={messages.time} value={time} onValueChange={setTime} />}
-        <div className="flex justify-between gap-2">
+        <div className={cn("flex justify-between gap-2", showTime && "mt-1")}>
           <Button
             variant="ghost"
             onClick={() => {

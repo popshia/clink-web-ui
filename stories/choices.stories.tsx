@@ -24,7 +24,7 @@ export const TextareaStory: Story = {
   render: () => (
     <div className={column}>
       <Field label="備註">
-        <Textarea placeholder="請輸入備註" limit={20} />
+        <Textarea placeholder="請輸入備註" limit={20} hint="只有管理員看得到" />
       </Field>
       <Field label="原因" error="請填寫原因">
         <Textarea />

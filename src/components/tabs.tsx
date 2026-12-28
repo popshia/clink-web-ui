@@ -63,7 +63,7 @@ export function Tab({ className, ...props }: TabProps) {
         focusInset,
         variant === "line"
           ? [
-              "relative h-10 rounded-t-xs px-1 type-body-default text-text-secondary focus-visible:rounded-xs",
+              "relative h-10 rounded-t-xs px-1 pb-0.5 type-body-default text-text-secondary focus-visible:rounded-xs",
               "after:absolute after:inset-x-1 after:bottom-0 after:h-0.5",
               "not-data-disabled:hover:bg-bg-hover not-data-disabled:hover:text-text-primary not-data-disabled:hover:after:bg-border-strong",
               "data-active:type-body-default-strong not-data-disabled:data-active:text-text-primary not-data-disabled:data-active:after:bg-accent-default data-active:data-disabled:after:bg-border-strong",
