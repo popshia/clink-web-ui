@@ -7,6 +7,8 @@ const examples = import.meta.glob<{ default: React.ComponentType }>("./examples/
 export default { title: "Components/Documentation examples" } satisfies Meta;
 
 export const All: StoryObj = {
+  // Two examples with page numbers, for example, have the same landmark. They are never on one page elsewhere.
+  parameters: { a11y: { config: { rules: [{ id: "landmark-unique", enabled: false }] } } },
   render: () => (
     <div className="grid gap-10">
       {Object.entries(examples).map(([file, { default: Example }]) => (

@@ -26,6 +26,22 @@ Pass only the texts you want to change:
 
 Your editor suggests the names of all texts.
 
+## Right to left
+
+For languages such as Arabic and Hebrew, set the direction on `<html>` and on the provider. Layouts, menus and arrow keys are then mirrored.
+
+```html
+<html lang="ar" dir="rtl">
+```
+
+```tsx
+<WebUIProvider direction="rtl" locale="en">
+  <App />
+</WebUIProvider>
+```
+
+The built-in texts are in Traditional Chinese and English only. Pass your own in `messages`.
+
 ## Leave room for English
 
 English is often one and a half times as long as Chinese. Try each page in both languages, and avoid fixed widths on buttons and labels.

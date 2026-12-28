@@ -1,0 +1,15 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentPage } from "../../component-page";
+import * as stories from "../../../stories/tables-and-charts.stories";
+
+<Meta title="Data Display/Chart" />
+
+<ComponentPage
+  name="Chart"
+  api={["BarChart", "LineChart", "DonutChart", "HorizontalBarChart"]}
+  examples={{
+    "Bars": stories.BarChartStory,
+    "Lines and areas": stories.LineChartStory,
+    "Parts of a whole and rankings": stories.DonutChartStory,
+  }}
+/>

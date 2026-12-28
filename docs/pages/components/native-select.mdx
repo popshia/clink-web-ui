@@ -1,0 +1,13 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentPage } from "../../component-page";
+import * as stories from "../../../stories/actions.stories";
+
+<Meta title="Forms/Native Select" />
+
+<ComponentPage
+  name="Native Select"
+  api={["NativeSelect"]}
+  examples={{
+    "With an error and disabled": stories.NativeSelectStory,
+  }}
+/>

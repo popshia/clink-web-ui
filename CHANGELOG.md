@@ -2,6 +2,23 @@
 
 Until version 1.0.0, a new release can change how a component is used. This page says so when it does.
 
+## 0.3.0
+
+28 more components from the Figma library, for data, content, layout, menus and fields, and support for languages that read from right to left.
+
+**New**
+
+- Data: `DataTable`, `BulkActionBar`, `BarChart`, `LineChart`, `DonutChart`, `HorizontalBarChart`, `DescriptionList`
+- Content: `Card`, `Item`, `ListRow`, `ListCard`, `Empty`, `Skeleton`, `Kbd`
+- Layout: `Accordion`, `Collapsible`, `Resizable`, `ScrollArea`, `AspectRatio`, `Separator`
+- Menus and panels: `Command`, `ContextMenu`, `Menubar`, `NavigationMenu`, `Breadcrumb`, `Drawer`, `HoverCard`, `FilterMenu`, `SearchMenu`, `DropdownMenuLinkItem`
+- Fields and buttons: `InputGroup`, `InputOTP`, `NativeSelect`, `Label`, `PasswordRule`, `ButtonGroup`, `Toggle`
+- Right to left: `direction="rtl"` on `WebUIProvider`, together with `dir="rtl"` on `<html>`
+
+**Changed**
+
+- In dark mode, `NotificationPanel` has the same background as in Figma.
+
 ## 0.2.0
 
 18 more components from the Figma library, mainly forms and the parts that management pages need.

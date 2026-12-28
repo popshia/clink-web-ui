@@ -1,0 +1,13 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentPage } from "../../component-page";
+import * as stories from "../../../stories/actions.stories";
+
+<Meta title="Actions/Toggle" />
+
+<ComponentPage
+  name="Toggle"
+  api={["Toggle"]}
+  examples={{
+    "Icons, with text and disabled": stories.ToggleStory,
+  }}
+/>

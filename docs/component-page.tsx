@@ -12,9 +12,9 @@ const code = import.meta.glob<string>("./examples/*.tsx", { eager: true, query: 
 
 const linked = guidance.filter((component) => hasPage(component.name));
 // Names without a page count too, so that "Prompt Input" doesn't become a link to Input.
+// Usage Card is a kind of Stat Card, not a Card.
 const names = new RegExp(
-  `\\b(${guidance
-    .map((component) => component.name)
+  `\\b(${[...guidance.map((component) => component.name), "Usage Card"]
     .sort((a, b) => b.length - a.length)
     .join("|")})\\b`,
 );
@@ -99,11 +99,11 @@ function PropsTable({ name }: { name: string }) {
   );
 }
 
-/** Types that the options use and that have fields of their own, such as SelectOption. */
+/** Types that the options use and that have fields of their own, such as SelectOption. Messages is too long to list. */
 function usedTypes(api: string[]) {
   const text = api.flatMap((name) => allProps[name]!.props.map((prop) => prop.type)).join(" ");
   return Object.keys(allProps).filter(
-    (name) => !api.includes(name) && allProps[name]!.props.length > 0 && new RegExp(`\\b${name}\\b`).test(text),
+    (name) => name !== "Messages" && !api.includes(name) && allProps[name]!.props.length > 0 && new RegExp(`\\b${name}\\b`).test(text),
   );
 }
 

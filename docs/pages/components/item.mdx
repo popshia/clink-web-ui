@@ -1,0 +1,14 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentPage } from "../../component-page";
+import * as stories from "../../../stories/content.stories";
+
+<Meta title="Data Display/Item" />
+
+<ComponentPage
+  name="Item"
+  api={["Item", "ItemGroup", "ListRow", "ListCard"]}
+  examples={{
+    "Outline, link and small": stories.ItemStory,
+    "List Row and List Card": stories.ListRowStory,
+  }}
+/>

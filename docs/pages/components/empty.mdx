@@ -1,0 +1,13 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentPage } from "../../component-page";
+import * as stories from "../../../stories/content.stories";
+
+<Meta title="Feedback/Empty" />
+
+<ComponentPage
+  name="Empty"
+  api={["Empty"]}
+  examples={{
+    "No result and no permission": stories.EmptyStory,
+  }}
+/>

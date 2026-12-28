@@ -1,0 +1,13 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentPage } from "../../component-page";
+import * as stories from "../../../stories/menus.stories";
+
+<Meta title="Navigation/Navigation Menu" />
+
+<ComponentPage
+  name="Navigation Menu"
+  api={["NavigationMenu", "NavigationMenuItem", "NavigationMenuLink"]}
+  examples={{
+    "A panel with four links": stories.NavigationMenuStory,
+  }}
+/>

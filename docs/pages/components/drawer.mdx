@@ -1,0 +1,13 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentPage } from "../../component-page";
+import * as stories from "../../../stories/menus.stories";
+
+<Meta title="Overlays/Drawer" />
+
+<ComponentPage
+  name="Drawer"
+  api={["Drawer", "DrawerTrigger", "DrawerContent", "DrawerClose"]}
+  examples={{
+    "Two sizes": stories.DrawerStory,
+  }}
+/>

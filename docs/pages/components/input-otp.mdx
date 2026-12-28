@@ -1,0 +1,13 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentPage } from "../../component-page";
+import * as stories from "../../../stories/actions.stories";
+
+<Meta title="Forms/Input OTP" />
+
+<ComponentPage
+  name="Input OTP"
+  api={["InputOTP"]}
+  examples={{
+    "Error, four digits and disabled": stories.InputOTPStory,
+  }}
+/>

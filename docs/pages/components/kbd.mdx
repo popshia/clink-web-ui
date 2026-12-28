@@ -1,0 +1,13 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentPage } from "../../component-page";
+import * as stories from "../../../stories/content.stories";
+
+<Meta title="Data Display/Kbd" />
+
+<ComponentPage
+  name="Kbd"
+  api={["Kbd"]}
+  examples={{
+    "Sizes, next to Separator": stories.KbdStory,
+  }}
+/>

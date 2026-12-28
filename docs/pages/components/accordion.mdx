@@ -1,0 +1,13 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentPage } from "../../component-page";
+import * as stories from "../../../stories/content.stories";
+
+<Meta title="Layout/Accordion" />
+
+<ComponentPage
+  name="Accordion"
+  api={["Accordion", "AccordionItem"]}
+  examples={{
+    "Plain and bordered": stories.AccordionStory,
+  }}
+/>
