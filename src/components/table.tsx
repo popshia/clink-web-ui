@@ -12,6 +12,7 @@ export interface TableProps extends React.ComponentProps<"table"> {
   /** Keeps the first column in place when the table scrolls sideways. */
   stickyFirstColumn?: boolean;
   containerClassName?: string;
+  containerStyle?: React.CSSProperties;
 }
 
 /** Rows and columns for reading and comparing. */
@@ -19,12 +20,14 @@ export function Table({
   density = "default",
   stickyFirstColumn,
   containerClassName,
+  containerStyle,
   className,
   ...props
 }: TableProps) {
   return (
     <DensityContext.Provider value={density}>
       <div
+        style={containerStyle}
         className={cn(
           "w-full overflow-x-auto rounded-lg border border-border-default bg-bg-surface",
           containerClassName,
@@ -32,9 +35,9 @@ export function Table({
       >
         <table
           className={cn(
-            "w-full border-separate border-spacing-0 text-left type-body-default text-text-primary",
+            "w-full border-separate border-spacing-0 text-start type-body-default text-text-primary",
             stickyFirstColumn &&
-              "[&_tr>:first-child]:sticky [&_tr>:first-child]:left-0 [&_tr>:first-child]:z-1 [&_td:first-child]:bg-inherit",
+              "[&_tr>:first-child]:sticky [&_tr>:first-child]:inset-s-0 [&_tr>:first-child]:z-1 [&_td:first-child]:bg-inherit",
             className,
           )}
           {...props}
@@ -81,7 +84,7 @@ export function TableHead({ sort, onSortChange, className, children, ...props }:
           type="button"
           onClick={() => onSortChange?.(sort === "asc" ? "desc" : "asc")}
           className={cn(
-            "flex h-9.75 w-full cursor-pointer items-center gap-1 px-4 text-left hover:bg-bg-pressed",
+            "flex h-9.75 w-full cursor-pointer items-center gap-1 px-4 text-start hover:bg-bg-pressed",
             "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-border-focus",
             sort && "text-text-primary",
           )}
@@ -133,7 +136,7 @@ export function TableRow({ selected, onOpen, className, onClick, onKeyDown, ...p
         onOpen &&
           "cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-border-focus",
         selected
-          ? "bg-accent-subtle [&>td:first-child]:shadow-[inset_3px_0_0_var(--border-focus)]"
+          ? "bg-accent-subtle [&>td:first-child]:shadow-[inset_3px_0_0_var(--border-focus)] rtl:[&>td:first-child]:shadow-[inset_-3px_0_0_var(--border-focus)]"
           : "[tbody>&]:hover:bg-bg-hover",
         className,
       )}

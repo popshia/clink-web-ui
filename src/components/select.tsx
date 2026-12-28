@@ -79,7 +79,7 @@ export function Select<Value extends string = string>({
         className={cn(
           controlBox,
           controlHover,
-          "flex cursor-pointer items-center gap-2 text-left select-none",
+          "flex cursor-pointer items-center gap-2 text-start select-none",
           "data-readonly:cursor-default data-readonly:border-border-subtle data-readonly:bg-bg-subtle data-readonly:select-text",
           className,
         )}

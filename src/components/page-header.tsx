@@ -58,7 +58,7 @@ export function Topbar({ section, page, className, children, ...props }: TopbarP
           {section && (
             <li className="flex shrink-0 items-center gap-2 type-body-small text-text-secondary">
               {section}
-              <ChevronRight aria-hidden className="size-icon-sm text-icon-secondary" />
+              <ChevronRight aria-hidden className="size-icon-sm text-icon-secondary rtl:rotate-180" />
             </li>
           )}
           <li aria-current="page" className="truncate type-body-small-strong text-text-primary">
@@ -126,7 +126,7 @@ export function LanguageSwitch<Value extends string = "zh-TW" | "en">({
       <DropdownMenuTrigger
         aria-label={`${messages.language}: ${current?.label ?? value}`}
         className={cn(
-          "group flex h-control-md shrink-0 cursor-pointer items-center gap-1.5 rounded-md pr-2 pl-3 type-body-small-strong text-text-primary hover:bg-bg-hover data-popup-open:bg-bg-pressed",
+          "group flex h-control-md shrink-0 cursor-pointer items-center gap-1.5 rounded-md pe-2 ps-3 type-body-small-strong text-text-primary hover:bg-bg-hover data-popup-open:bg-bg-pressed",
           focusInset,
           className,
         )}

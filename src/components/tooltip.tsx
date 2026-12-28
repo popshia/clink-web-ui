@@ -6,7 +6,7 @@ export interface TooltipProps {
   /** The text in the tooltip. */
   content: React.ReactNode;
   title?: React.ReactNode;
-  side?: "top" | "right" | "bottom" | "left";
+  side?: "top" | "right" | "bottom" | "left" | "inline-start" | "inline-end";
   align?: "start" | "center" | "end";
   disabled?: boolean;
   className?: string;

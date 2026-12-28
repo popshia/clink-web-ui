@@ -57,6 +57,27 @@ export interface Messages {
   markAllAsRead: string;
   noNotifications: string;
   noNotificationsHint: string;
+  loading: string;
+  empty: string;
+  hiddenPages: string;
+  commandPlaceholder: string;
+  hintMove: string;
+  hintOpen: string;
+  results: (count: number) => string;
+  selectedRows: (count: number) => string;
+  clearSelection: string;
+  selectPage: string;
+  selectRow: (row: string) => string;
+  actions: string;
+  noRows: string;
+  character: (index: number, length: number) => string;
+  ruleMet: string;
+  all: string;
+  selectedOptionCount: (count: number) => string;
+  searchOptions: string;
+  ruleNotMet: string;
+  resizePanels: string;
+  chartKeys: string;
 }
 
 const zhTW: Messages = {
@@ -117,6 +138,27 @@ const zhTW: Messages = {
   markAllAsRead: "全部標為已讀",
   noNotifications: "目前沒有通知",
   noNotificationsHint: "需要你注意的事會顯示在這裡。",
+  loading: "載入中",
+  empty: "沒有資料",
+  hiddenPages: "顯示中間的頁面",
+  commandPlaceholder: "搜尋頁面、紀錄或動作",
+  hintMove: "移動",
+  hintOpen: "開啟",
+  results: (count) => `${count.toLocaleString("en-US")} 筆結果`,
+  selectedRows: (count) => `已選 ${count.toLocaleString("en-US")} 筆`,
+  clearSelection: "取消選取",
+  selectPage: "選取這一頁的所有列",
+  selectRow: (row) => `選取${row}`,
+  actions: "動作",
+  noRows: "還沒有資料",
+  character: (index, length) => `第 ${index} 碼，共 ${length} 碼`,
+  ruleMet: "符合：",
+  all: "全部",
+  selectedOptionCount: (count) => `已選 ${count} 項`,
+  searchOptions: "搜尋選項",
+  ruleNotMet: "不符合：",
+  resizePanels: "調整面板大小",
+  chartKeys: "用左右方向鍵查看數值",
 };
 
 const en: Messages = {
@@ -177,6 +219,27 @@ const en: Messages = {
   markAllAsRead: "Mark all as read",
   noNotifications: "No notifications",
   noNotificationsHint: "Things that need your attention show up here.",
+  loading: "Loading",
+  empty: "No value",
+  hiddenPages: "Show the pages in between",
+  commandPlaceholder: "Search pages, records or actions",
+  hintMove: "Move",
+  hintOpen: "Open",
+  results: (count) => `${count.toLocaleString("en-US")} ${count === 1 ? "result" : "results"}`,
+  selectedRows: (count) => `${count.toLocaleString("en-US")} selected`,
+  clearSelection: "Clear selection",
+  selectPage: "Select all rows on this page",
+  selectRow: (row) => `Select ${row}`,
+  actions: "Actions",
+  noRows: "Nothing here yet",
+  character: (index, length) => `Character ${index} of ${length}`,
+  ruleMet: "Met: ",
+  all: "All",
+  selectedOptionCount: (count) => `${count} selected`,
+  searchOptions: "Search options",
+  ruleNotMet: "Not met: ",
+  resizePanels: "Resize panels",
+  chartKeys: "Use the left and right arrow keys to read the values",
 };
 
 export type Locale = "zh-TW" | "en";

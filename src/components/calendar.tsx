@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useDirection } from "@base-ui/react/direction-provider";
 import { DayPicker, useDayPicker, type DayPickerProps, type Matcher } from "react-day-picker";
 import { enUS } from "react-day-picker/locale/en-US";
 import { zhTW } from "react-day-picker/locale/zh-TW";
@@ -27,8 +28,8 @@ const classNames: DayPickerProps["classNames"] = {
     "group-data-selected/day:not-disabled:bg-accent-default group-data-selected/day:not-disabled:text-text-on-accent group-data-selected/day:hover:not-disabled:bg-accent-hover",
   ),
   // The band behind a range. The ends cover half of their cell.
-  range_start: "bg-linear-to-r from-transparent from-50% to-accent-subtle-hover to-50% [&.is-end]:bg-none",
-  range_end: "is-end bg-linear-to-l from-transparent from-50% to-accent-subtle-hover to-50%",
+  range_start: "bg-linear-to-r rtl:bg-linear-to-l from-transparent from-50% to-accent-subtle-hover to-50% [&.is-end]:bg-none",
+  range_end: "is-end bg-linear-to-l rtl:bg-linear-to-r from-transparent from-50% to-accent-subtle-hover to-50%",
   range_middle:
     "bg-accent-subtle-hover [&>button]:rounded-none [&>button]:not-disabled:bg-transparent! [&>button]:not-disabled:text-accent-text!",
   hidden: "invisible",
@@ -58,7 +59,7 @@ const components: DayPickerProps["components"] = {
           focusableWhenDisabled
           onClick={(event) => onPreviousClick?.(event as React.MouseEvent<HTMLButtonElement>)}
         >
-          <ChevronLeft />
+          <ChevronLeft className="rtl:rotate-180" />
         </IconButton>
         <IconButton
           size="sm"
@@ -68,7 +69,7 @@ const components: DayPickerProps["components"] = {
           focusableWhenDisabled
           onClick={(event) => onNextClick?.(event as React.MouseEvent<HTMLButtonElement>)}
         >
-          <ChevronRight />
+          <ChevronRight className="rtl:rotate-180" />
         </IconButton>
       </div>
     );
@@ -116,12 +117,14 @@ export type CalendarProps = SingleProps | MultipleProps | RangeProps;
 export function Calendar(props: CalendarProps) {
   const { min, max, isDisabled, defaultMonth, months = 1, frame = true, className } = props;
   const locale = useLocale();
+  const direction = useDirection();
   const disabled: Matcher[] = [];
   if (min) disabled.push({ before: min });
   if (max) disabled.push({ after: max });
   if (isDisabled) disabled.push(isDisabled);
 
   const shared = {
+    dir: direction,
     locale: locale === "en" ? enUS : zhTW,
     formatters: {
       formatCaption: (month: Date) =>

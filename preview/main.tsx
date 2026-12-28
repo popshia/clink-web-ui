@@ -6,15 +6,19 @@ import * as React from "react";
 import { createRoot } from "react-dom/client";
 import { composeStories } from "@storybook/react-vite";
 import { Select, TextLink, ToggleGroup, ToggleGroupItem, WebUIProvider } from "../src/index.js";
+import * as actions from "../stories/actions.stories.js";
 import * as button from "../stories/button.stories.js";
 import * as choices from "../stories/choices.stories.js";
+import * as content from "../stories/content.stories.js";
 import * as data from "../stories/data.stories.js";
 import * as display from "../stories/display.stories.js";
 import * as example from "../stories/example.stories.js";
 import * as form from "../stories/form.stories.js";
+import * as menus from "../stories/menus.stories.js";
 import * as navigation from "../stories/navigation.stories.js";
 import * as overlay from "../stories/overlay.stories.js";
 import * as pickers from "../stories/pickers.stories.js";
+import * as tables from "../stories/tables-and-charts.stories.js";
 import "./preview.css";
 
 // Examples that open something by themselves, or repeat another one.
@@ -23,6 +27,7 @@ const hidden = [
   "Dropdown Menu, filters",
   "Select, open",
   "Combobox, open",
+  "Command, open",
   "Sidebar, account menu",
   "Primary",
 ];
@@ -42,10 +47,14 @@ const groups = [
   { id: "buttons", title: "Button", stories: examples(button) },
   { id: "forms", title: "Forms", stories: examples(form) },
   { id: "choices", title: "More form controls", stories: examples(choices) },
+  { id: "actions", title: "Button groups and more fields", stories: examples(actions) },
   { id: "pickers", title: "Search and dates", stories: examples(pickers) },
   { id: "data", title: "Badge, Table and Pagination", stories: examples(data) },
+  { id: "tables", title: "Data Table and charts", stories: examples(tables) },
+  { id: "content", title: "Cards, lists and layout", stories: examples(content) },
   { id: "display", title: "Numbers, progress and views", stories: examples(display) },
   { id: "navigation", title: "Navigation", stories: examples(navigation) },
+  { id: "menus", title: "More menus and panels", stories: examples(menus) },
   { id: "overlays", title: "Dialogs, messages and menus", stories: examples(overlay) },
 ];
 const { CameraManagement } = composeStories(example);

@@ -26,7 +26,7 @@ export function CodeBlock({ code, language, className }: CodeBlockProps) {
 
   return (
     <div className={cn("w-full overflow-hidden rounded-md border border-border-default bg-bg-subtle", className)}>
-      <div className="flex items-center justify-between border-b border-border-default bg-bg-surface py-1 pr-1 pl-4">
+      <div className="flex items-center justify-between border-b border-border-default bg-bg-surface py-1 pe-1 ps-4">
         <span className="type-caption text-text-secondary">{language}</span>
         <div className="flex items-center">
           <span role="status" className="sr-only">
@@ -54,6 +54,7 @@ export function CodeBlock({ code, language, className }: CodeBlockProps) {
       </div>
       {/* Long lines scroll sideways. The tab stop lets keyboards scroll too. */}
       <pre
+        dir="ltr"
         tabIndex={0}
         role="group"
         aria-label={language ?? messages.code}
