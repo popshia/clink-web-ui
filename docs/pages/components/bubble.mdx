@@ -1,0 +1,13 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentPage } from "../../component-page";
+import * as stories from "../../../stories/chat.stories";
+
+<Meta title="Chat & AI/Bubble" />
+
+<ComponentPage
+  name="Bubble"
+  api={["Bubble", "BubbleReactions"]}
+  examples={{
+    "All variants": stories.BubbleStory,
+  }}
+/>

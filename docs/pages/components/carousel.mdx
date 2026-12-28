@@ -1,0 +1,13 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentPage } from "../../component-page";
+import * as stories from "../../../stories/content.stories";
+
+<Meta title="Data Display/Carousel" />
+
+<ComponentPage
+  name="Carousel"
+  api={["Carousel"]}
+  examples={{
+    "One and three at a time": stories.CarouselStory,
+  }}
+/>

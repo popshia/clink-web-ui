@@ -230,8 +230,9 @@ export function ComponentList() {
   return (
     <>
       <Paragraph>
-        The Figma library has {guidance.length} components. {linked.length} of them have a page here. The others are
-        designed but not ready in React yet.
+        {linked.length === guidance.length
+          ? `All ${guidance.length} components of the Figma library are ready in React.`
+          : `The Figma library has ${guidance.length} components. ${linked.length} of them have a page here. The others are designed but not ready in React yet.`}
       </Paragraph>
       {categories.map((category) => (
         <React.Fragment key={category}>

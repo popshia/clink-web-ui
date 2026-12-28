@@ -2,6 +2,19 @@
 
 Until version 1.0.0, a new release can change how a component is used. This page says so when it does.
 
+## 0.4.0
+
+The last 9 components. Every component of the Figma library now has a React version.
+
+**New**
+
+- Chat: `Message`, `MessageScroller`, `MessageScrollerEmpty`, `PromptInput`, `Attachment`, `Bubble`, `BubbleReactions`, `Marker`, `Trace`, `TraceLine`
+- `Carousel` and `Questionnaire`
+
+**Changed**
+
+- `Textarea` with a `hint` keeps the `aria-describedby` that you pass.
+
 ## 0.3.0
 
 28 more components from the Figma library, for data, content, layout, menus and fields, and support for languages that read from right to left.
