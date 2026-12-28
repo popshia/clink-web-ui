@@ -64,8 +64,8 @@ export function Textarea({
             className,
           )}
           render={<textarea />}
-          {...(hint && { "aria-describedby": hintId })}
           {...(props as BaseField.Control.Props)}
+          {...(hint && { "aria-describedby": [hintId, props["aria-describedby"]].filter(Boolean).join(" ") })}
         />
         <GripHorizontal
           aria-hidden

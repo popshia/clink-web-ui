@@ -1,6 +1,6 @@
 import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, fn, userEvent, within } from "storybook/test";
+import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import {
   Accordion,
   AccordionItem,
@@ -9,6 +9,7 @@ import {
   Badge,
   Button,
   Card,
+  Carousel,
   Collapsible,
   DescriptionList,
   Empty,
@@ -402,5 +403,41 @@ export const ResizableStory: Story = {
       "aria-orientation",
       "horizontal",
     );
+  },
+};
+
+const onIndexChange = fn();
+export const CarouselStory: Story = {
+  name: "Carousel",
+  render: () => (
+    <div className="grid max-w-5xl gap-8 md:grid-cols-2">
+      {[1, 3].map((perView) => (
+        <Carousel
+          key={perView}
+          aria-label={perView === 1 ? "辦公室照片" : "產品照片"}
+          perView={perView}
+          onIndexChange={perView === 1 ? onIndexChange : undefined}
+        >
+          {Array.from({ length: perView === 1 ? 4 : 6 }, (_, index) => (
+            <div key={index} className="flex h-45 flex-col items-center justify-center gap-2 bg-accent-subtle">
+              <Image aria-hidden className="size-icon-lg text-icon-secondary" />
+              <span className="type-caption text-text-secondary">照片 {index + 1}</span>
+            </div>
+          ))}
+        </Carousel>
+      ))}
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    onIndexChange.mockClear();
+    const photos = within(canvas.getByRole("region", { name: "辦公室照片" }));
+    const [back, next] = [photos.getByRole("button", { name: "上一張" }), photos.getByRole("button", { name: "下一張" })];
+    await expect(back).toBeDisabled();
+    await userEvent.click(next);
+    await waitFor(() => expect(photos.getByRole("status")).toHaveTextContent("第 2 張，共 4 張"));
+    await userEvent.click(photos.getByRole("button", { name: "第 4 張，共 4 張" }));
+    await waitFor(() => expect(next).toBeDisabled());
+    await expect(onIndexChange).toHaveBeenLastCalledWith(3);
+    await expect(back).toBeEnabled();
   },
 };

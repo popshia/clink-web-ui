@@ -106,6 +106,7 @@ Run `npm run dev` for the preview site, with every component, its options and a 
 | Radio Group | `RadioGroup` |
 | Choice Card | `ChoiceCardGroup` |
 | Color Choice | `ColorChoiceGroup` |
+| Questionnaire | `Questionnaire` |
 | Switch | `Switch` |
 | Slider | `Slider` |
 | File Picker | `FilePicker` |
@@ -121,6 +122,7 @@ Run `npm run dev` for the preview site, with every component, its options and a 
 | Item, List Row | `Item`, `ItemGroup`, `ListRow`, `ListCard` |
 | Description List | `DescriptionList` |
 | Accordion, Collapsible | `Accordion`, `AccordionItem`, `Collapsible` |
+| Carousel | `Carousel` |
 | Empty | `Empty` |
 | Skeleton | `Skeleton`, `SkeletonGroup` |
 | Kbd | `Kbd` |
@@ -143,6 +145,13 @@ Run `npm run dev` for the preview site, with every component, its options and a 
 | Alert | `Alert`, `InlineNote` |
 | Toast | `toast` |
 | Notification Panel | `NotificationPanel` |
+| Message | `Message` |
+| Message Scroller | `MessageScroller`, `MessageScrollerEmpty` |
+| Prompt Input | `PromptInput` |
+| Attachment | `Attachment` |
+| Bubble | `Bubble`, `BubbleReactions` |
+| Marker | `Marker` |
+| Trace | `Trace`, `TraceLine` |
 | Dropdown Menu | `DropdownMenu` and its parts, `FilterMenu` (several options with 全部), `SearchMenu` (one option with a search field) |
 | Context Menu | `ContextMenu` and its parts |
 | Separator, Scroll Area, Resizable, Aspect Ratio | `Separator`, `ScrollArea`, `Resizable`, `AspectRatio` |

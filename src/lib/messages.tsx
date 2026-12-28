@@ -78,6 +78,41 @@ export interface Messages {
   ruleNotMet: string;
   resizePanels: string;
   chartKeys: string;
+  uploadProgress: (percent?: number) => string;
+  reading: string;
+  uploadFailed: string;
+  retryFile: (name: string) => string;
+  goodAnswer: string;
+  badAnswer: string;
+  assistant: string;
+  you: string;
+  writing: string;
+  notSent: string;
+  answerStopped: string;
+  tryAgain: string;
+  answerAgain: string;
+  conversation: string;
+  toNewest: string;
+  promptPlaceholder: string;
+  promptNote: string;
+  addFile: string;
+  send: string;
+  stopAnswer: string;
+  traceWorking: string;
+  traceDone: (steps: number, seconds?: number) => string;
+  stepWaiting: string;
+  carousel: string;
+  slide: string;
+  previousSlide: string;
+  nextSlide: string;
+  slidePosition: (index: number, count: number) => string;
+  questionCount: (index: number, count: number) => string;
+  previousQuestion: string;
+  nextQuestion: string;
+  skipQuestion: string;
+  characterLimit: (limit: number) => string;
+  pickAnswer: string;
+  writeAnswer: string;
 }
 
 const zhTW: Messages = {
@@ -159,6 +194,42 @@ const zhTW: Messages = {
   ruleNotMet: "不符合：",
   resizePanels: "調整面板大小",
   chartKeys: "用左右方向鍵查看數值",
+  uploadProgress: (percent) => (percent === undefined ? "上傳中" : `上傳中 ${percent}%`),
+  reading: "讀取中",
+  uploadFailed: "上傳失敗",
+  retryFile: (name) => `重新上傳${name}`,
+  goodAnswer: "好的回答",
+  badAnswer: "不好的回答",
+  assistant: "助理",
+  you: "你",
+  writing: "正在回答",
+  notSent: "沒有送出",
+  answerStopped: "回答中斷了，請再試一次。",
+  tryAgain: "再試一次",
+  answerAgain: "重新回答",
+  conversation: "對話",
+  toNewest: "回到最新訊息",
+  promptPlaceholder: "輸入問題或需求",
+  promptNote: "助理可能會出錯，重要內容請再確認。",
+  addFile: "加入檔案",
+  send: "送出",
+  stopAnswer: "停止回答",
+  traceWorking: "正在處理",
+  traceDone: (steps, seconds) =>
+    seconds === undefined ? `共 ${steps} 個步驟` : `處理了 ${Math.round(seconds)} 秒，共 ${steps} 個步驟`,
+  stepWaiting: "等待中",
+  carousel: "輪播",
+  slide: "投影片",
+  previousSlide: "上一張",
+  nextSlide: "下一張",
+  slidePosition: (index, count) => `第 ${index} 張，共 ${count} 張`,
+  questionCount: (index, count) => `第 ${index} 題，共 ${count} 題`,
+  previousQuestion: "上一題",
+  nextQuestion: "下一題",
+  skipQuestion: "略過",
+  characterLimit: (limit) => `最多 ${limit} 個字`,
+  pickAnswer: "請選一個答案再繼續",
+  writeAnswer: "請寫下答案再繼續",
 };
 
 const en: Messages = {
@@ -240,6 +311,44 @@ const en: Messages = {
   ruleNotMet: "Not met: ",
   resizePanels: "Resize panels",
   chartKeys: "Use the left and right arrow keys to read the values",
+  uploadProgress: (percent) => (percent === undefined ? "Uploading" : `Uploading ${percent}%`),
+  reading: "Reading",
+  uploadFailed: "Upload failed",
+  retryFile: (name) => `Upload ${name} again`,
+  goodAnswer: "Good answer",
+  badAnswer: "Bad answer",
+  assistant: "Assistant",
+  you: "You",
+  writing: "Writing an answer",
+  notSent: "Not sent",
+  answerStopped: "The answer stopped. Please try again.",
+  tryAgain: "Try again",
+  answerAgain: "Answer again",
+  conversation: "Conversation",
+  toNewest: "Back to the newest message",
+  promptPlaceholder: "Ask a question",
+  promptNote: "The assistant can make mistakes. Check important facts.",
+  addFile: "Add files",
+  send: "Send",
+  stopAnswer: "Stop answering",
+  traceWorking: "Working on it",
+  traceDone: (steps, seconds) => {
+    const count = steps === 1 ? "1 step" : `${steps} steps`;
+    return seconds === undefined ? count : `Worked for ${Math.round(seconds)} s, ${count}`;
+  },
+  stepWaiting: "Waiting",
+  carousel: "carousel",
+  slide: "slide",
+  previousSlide: "Previous slide",
+  nextSlide: "Next slide",
+  slidePosition: (index, count) => `Slide ${index} of ${count}`,
+  questionCount: (index, count) => `Question ${index} of ${count}`,
+  previousQuestion: "Back",
+  nextQuestion: "Next",
+  skipQuestion: "Skip",
+  characterLimit: (limit) => `Up to ${limit} characters`,
+  pickAnswer: "Pick an answer to go on",
+  writeAnswer: "Write an answer to go on",
 };
 
 export type Locale = "zh-TW" | "en";
