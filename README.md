@@ -8,6 +8,8 @@ Built on [Base UI](https://base-ui.com) (the base shadcn/ui uses by default) and
 
 Needs React 19.
 
+**[Documentation](https://popshia.github.io/clink-web-ui/)**: every component with examples to copy, its options and when to use it.
+
 ## Install
 
 The package is not on the npm registry. Install it from this repository:

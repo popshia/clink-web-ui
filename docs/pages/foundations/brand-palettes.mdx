@@ -1,0 +1,26 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Brands } from "../../foundations";
+
+<Meta title="Foundations/Brand palettes" />
+
+# Brand palettes
+
+One library for every project, with one palette per project. A palette changes 17 brand colors and leaves the components as they are. Set it with `data-brand` on the `<html>` element.
+
+## What stays the same
+
+- Status colors. Red, amber and green mean the same in every product.
+- Tag and chart colors, and the grays of text, surfaces and lines.
+- Fonts, spacing, corners and the size of every component.
+
+## The two palettes
+
+<Brands />
+
+## Add a palette for a project
+
+1. Add it to the Brand Palettes page in [Figma](https://www.figma.com/design/1mk6ubFCkYeOqdbr4Wzq8x/C-LINK-WebUI?node-id=2023-175) first, and check the contrast there.
+2. In `src/styles/theme.css`, copy the block `[data-brand="grobest"]`, give it the name of the project and change the 17 light and 17 dark values.
+3. Set `data-brand` to that name in the app.
+
+A red brand color looks like the Danger button. Choose a clearly different shade, or use a neutral accent.

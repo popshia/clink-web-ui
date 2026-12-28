@@ -1,0 +1,13 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentPage } from "../../component-page";
+import * as stories from "../../../stories/chat.stories";
+
+<Meta title="Chat & AI/Message" />
+
+<ComponentPage
+  name="Message"
+  api={["Message"]}
+  examples={{
+    "With files, writing and failed": stories.MessageStory,
+  }}
+/>

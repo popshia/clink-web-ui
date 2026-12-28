@@ -1,0 +1,13 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentPage } from "../../component-page";
+import * as stories from "../../../stories/form.stories";
+
+<Meta title="Actions/Toggle Group" />
+
+<ComponentPage
+  name="Toggle Group"
+  api={["ToggleGroup", "ToggleGroupItem"]}
+  examples={{
+    "Segmented, small and outline": stories.ToggleGroups,
+  }}
+/>

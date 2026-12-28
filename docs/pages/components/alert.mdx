@@ -1,0 +1,13 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentPage } from "../../component-page";
+import * as stories from "../../../stories/overlay.stories";
+
+<Meta title="Feedback/Alert" />
+
+<ComponentPage
+  name="Alert"
+  api={["Alert", "InlineNote"]}
+  examples={{
+    "All tones": stories.Alerts,
+  }}
+/>

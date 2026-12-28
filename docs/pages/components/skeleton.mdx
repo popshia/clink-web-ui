@@ -1,0 +1,13 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentPage } from "../../component-page";
+import * as stories from "../../../stories/content.stories";
+
+<Meta title="Feedback/Skeleton" />
+
+<ComponentPage
+  name="Skeleton"
+  api={["Skeleton", "SkeletonGroup"]}
+  examples={{
+    "All shapes": stories.SkeletonStory,
+  }}
+/>

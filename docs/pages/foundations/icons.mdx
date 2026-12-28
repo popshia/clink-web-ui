@@ -1,0 +1,27 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Icons } from "../../foundations";
+
+<Meta title="Foundations/Icons" />
+
+# Icons
+
+Line icons from [Lucide](https://lucide.dev), the same set as in Figma. Icon/trash-2 in Figma is `Trash2` in code. They become part of your app, so nothing is loaded from the internet.
+
+```tsx
+import { Button } from "@c-link/webui";
+import { Plus } from "@c-link/webui/icons";
+
+<Button icon={<Plus />}>新增</Button>;
+```
+
+## All icons
+
+<Icons />
+
+## Rules
+
+- One meaning, one icon. A trash can always deletes.
+- A button with only an icon is an `IconButton`. Its `label` is the tooltip and the text for screen readers.
+- Components set the size of an icon. On its own, use `size-icon-sm`, `size-icon-md` or `size-icon-lg`.
+- Use `text-icon-primary` or `text-icon-secondary`, or the text color of the button it sits in.
+- No emoji in the interface.

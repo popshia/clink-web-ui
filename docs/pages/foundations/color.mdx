@@ -1,0 +1,27 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Colors } from "../../foundations";
+
+<Meta title="Foundations/Color" />
+
+# Color
+
+Use these classes, never a hex value. Each one has a light and a dark value, so a page switches theme by itself. The colors are the ones in [Figma](https://www.figma.com/design/1mk6ubFCkYeOqdbr4Wzq8x/C-LINK-WebUI?node-id=4-3).
+
+## Rules
+
+- Pick a color by its job, not by how it looks.
+- Text on a color uses its partner: `accent` with `text-on-accent`, `danger` with `text-on-danger`, each status with its own text color.
+- Color never carries meaning alone. Add an icon or words.
+- Tag colors are for categories, status colors for states, chart colors for data. Do not mix them.
+
+## Names
+
+A class is what it does plus the name in Figma. `bg/surface` as a background is `bg-bg-surface`, and `text/primary` as a text color is `text-text-primary`. In handwritten CSS, use the variable: `var(--bg-surface)`.
+
+Each table shows the class people need most. The others work too, such as `border-accent-default`.
+
+## All colors
+
+The values are those of the brand you choose at the top of the page.
+
+<Colors />

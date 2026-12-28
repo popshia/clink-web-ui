@@ -1,0 +1,39 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Getting started/Colors and brands" />
+
+# Colors and brands
+
+Set both on the `<html>` element. Light and C-LINK are the defaults.
+
+```html
+<html lang="zh-Hant-TW" data-theme="dark" data-brand="grobest">
+```
+
+Menus and dialogs open at the end of the page. If you set the attributes on an element further down, they keep the wrong colors.
+
+## Let people switch to dark mode
+
+```ts
+function setTheme(theme: "light" | "dark") {
+  document.documentElement.dataset.theme = theme;
+  localStorage.setItem("theme", theme);
+}
+```
+
+To avoid a flash of the wrong color, read the saved value in a small script in the `<head>`, before the app starts.
+
+## Follow the system
+
+```ts
+const dark = matchMedia("(prefers-color-scheme: dark)");
+const update = () => {
+  document.documentElement.dataset.theme = dark.matches ? "dark" : "light";
+};
+update();
+dark.addEventListener("change", update);
+```
+
+## Your own parts of the page
+
+Use the color classes, such as `bg-bg-surface` and `text-text-secondary`. They change with the theme and the brand, so you never write a dark version. The Color page under Foundations lists all of them.

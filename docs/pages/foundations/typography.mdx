@@ -1,0 +1,26 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { TextStyles } from "../../foundations";
+
+<Meta title="Foundations/Typography" />
+
+# Typography
+
+Fifteen text styles. Noto Sans TC for Chinese and English, Inter for numbers, JetBrains Mono for code. One class sets the font, size, line height and weight.
+
+```tsx
+<h1 className="type-heading-h1">訂單</h1>
+<p className="type-body-default text-text-secondary">查看與處理所有訂單</p>
+```
+
+## All styles
+
+<TextStyles />
+
+## Rules
+
+- Pick a style by its job. Do not change the size or weight by hand.
+- Three levels on one card are enough: title, text and caption.
+- A line of text is at most about 40 Chinese characters or 75 English letters.
+- Leave room for English. It is often one and a half times as long as Chinese.
+- Cut long names with an ellipsis and show the full name in a Tooltip.
+- Put a space between Chinese and English or numbers: 共 3 筆, not 共3筆.

@@ -1,0 +1,13 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentPage } from "../../component-page";
+import * as stories from "../../../stories/menus.stories";
+
+<Meta title="Navigation/Breadcrumb" />
+
+<ComponentPage
+  name="Breadcrumb"
+  api={["Breadcrumb"]}
+  examples={{
+    "With a hidden middle": stories.BreadcrumbStory,
+  }}
+/>

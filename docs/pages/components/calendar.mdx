@@ -1,0 +1,13 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentPage } from "../../component-page";
+import * as stories from "../../../stories/pickers.stories";
+
+<Meta title="Menus & Pickers/Calendar" />
+
+<ComponentPage
+  name="Calendar"
+  api={["Calendar"]}
+  examples={{
+    "One day, a range and several days": stories.CalendarStory,
+  }}
+/>

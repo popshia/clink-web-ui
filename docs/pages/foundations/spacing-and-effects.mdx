@@ -1,0 +1,96 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { TextTable } from "../../blocks";
+import { Shadows, Sizes } from "../../foundations";
+
+<Meta title="Foundations/Spacing and effects" />
+
+# Spacing and effects
+
+Space, corners, sizes, shadows and focus. Everything is built on a 4 px grid.
+
+## Spacing
+
+Tailwind's own numbers match the library. Use them for padding (`p-4`), gaps (`gap-4`) and margins (`mt-4`).
+
+<Sizes
+  preview="bar"
+  rows={[
+    { name: "gap-0.5", px: "2", use: "Icon to text in tight labels" },
+    { name: "gap-1", px: "4", use: "Label to field" },
+    { name: "gap-1.5", px: "6", use: "Inside small controls" },
+    { name: "gap-2", px: "8", use: "Icon to text, buttons in a row" },
+    { name: "gap-3", px: "12", use: "Items in a list" },
+    { name: "gap-4", px: "16", use: "Inside cards and between fields" },
+    { name: "gap-5", px: "20", use: "Between blocks in a card" },
+    { name: "gap-6", px: "24", use: "Between cards, inside dialogs" },
+    { name: "gap-8", px: "32", use: "Page side padding" },
+    { name: "gap-10", px: "40", use: "Between sections of a page" },
+    { name: "gap-12", px: "48", use: "Between large sections" },
+    { name: "gap-16", px: "64", use: "Top and bottom of empty pages" },
+  ]}
+/>
+
+## Corners
+
+A child inside a rounded parent uses a smaller radius than the parent.
+
+<Sizes
+  preview="corner"
+  rows={[
+    { name: "rounded-none", px: "0", use: "Tables and full-width areas" },
+    { name: "rounded-xs", px: "4", use: "Checkboxes and small keys" },
+    { name: "rounded-sm", px: "6", use: "Small buttons and menu items" },
+    { name: "rounded-md", px: "8", use: "Buttons and fields" },
+    { name: "rounded-lg", px: "12", use: "Cards and panels" },
+    { name: "rounded-xl", px: "16", use: "Dialogs" },
+    { name: "rounded-2xl", px: "24", use: "Large pictures" },
+    { name: "rounded-full", px: "999", use: "Avatars, badges and switches" },
+  ]}
+/>
+
+## Sizes
+
+Heights of controls and icons.
+
+<Sizes
+  preview="height"
+  rows={[
+    { name: "size-icon-sm", px: "16", use: "Icons in small controls and text" },
+    { name: "size-icon-md", px: "20", use: "Default icon size" },
+    { name: "size-icon-lg", px: "24", use: "Icons on their own" },
+    { name: "h-control-sm", px: "28", use: "Small buttons and fields" },
+    { name: "h-control-md", px: "36", use: "Default height of buttons and fields" },
+    { name: "h-control-lg", px: "44", use: "Touch screens and main actions on phones" },
+    { name: "h-topbar", px: "56", use: "Topbar height" },
+  ]}
+/>
+
+The Sidebar is 240 px wide (`w-sidebar`), or 64 px when it is collapsed (`w-sidebar-collapsed`).
+
+## Border width
+
+<Sizes
+  preview="line"
+  rows={[
+    { name: "border", px: "1", use: "All outlines" },
+    { name: "border-2", px: "2", use: "Focus and selected outlines" },
+  ]}
+/>
+
+## Shadows
+
+Shadows show what is on top. In dark mode the surface also gets lighter.
+
+<Shadows />
+
+## Focus
+
+The same 2 px ring everywhere, for people who use the keyboard. The components have it already. For your own controls:
+
+<TextTable
+  head={["Class", "Use it for"]}
+  rows={[
+    ["`focus-visible:shadow-focus-ring outline-hidden`", "Fields, cards and links: outside the edge"],
+    ["`focus-visible:inset-shadow-focus-ring outline-hidden`", "Buttons: inside the edge, so it is never cut off"],
+  ]}
+/>

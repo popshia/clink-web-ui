@@ -1,0 +1,13 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentPage } from "../../component-page";
+import * as stories from "../../../stories/actions.stories";
+
+<Meta title="Forms/Input Group" />
+
+<ComponentPage
+  name="Input Group"
+  api={["InputGroup"]}
+  examples={{
+    "Prefix, suffix, button and shortcut": stories.InputGroupStory,
+  }}
+/>

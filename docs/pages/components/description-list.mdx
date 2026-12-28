@@ -1,0 +1,13 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentPage } from "../../component-page";
+import * as stories from "../../../stories/content.stories";
+
+<Meta title="Data Display/Description List" />
+
+<ComponentPage
+  name="Description List"
+  api={["DescriptionList"]}
+  examples={{
+    "Rows and columns": stories.DescriptionListStory,
+  }}
+/>

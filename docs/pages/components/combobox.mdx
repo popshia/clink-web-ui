@@ -1,0 +1,13 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentPage } from "../../component-page";
+import * as stories from "../../../stories/pickers.stories";
+
+<Meta title="Forms/Combobox" />
+
+<ComponentPage
+  name="Combobox"
+  api={["Combobox"]}
+  examples={{
+    "One, several, error and disabled": stories.ComboboxStory,
+  }}
+/>

@@ -1,0 +1,13 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentPage } from "../../component-page";
+import * as stories from "../../../stories/chat.stories";
+
+<Meta title="Chat & AI/Message Scroller" />
+
+<ComponentPage
+  name="Message Scroller"
+  api={["MessageScroller", "MessageScrollerEmpty", "MessageScrollerHandle"]}
+  examples={{
+    "A long chat that loads older messages": stories.MessageScrollerStory,
+  }}
+/>

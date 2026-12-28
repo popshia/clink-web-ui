@@ -1,10 +1,56 @@
+import path from "node:path";
 import tailwindcss from "@tailwindcss/vite";
 import type { StorybookConfig } from "@storybook/react-vite";
+import { mergeConfig } from "vite";
+import { propsPlugin } from "../docs/props.js";
+
+const root = path.resolve(import.meta.dirname, "..");
 
 export default {
-  stories: ["../stories/**/*.mdx", "../stories/**/*.stories.tsx"],
+  stories: ["../docs/**/*.mdx", "../docs/**/*.stories.tsx", "../stories/**/*.stories.tsx"],
   addons: ["@storybook/addon-docs", "@storybook/addon-a11y", "@storybook/addon-vitest"],
   framework: "@storybook/react-vite",
   core: { disableTelemetry: true, disableWhatsNewNotifications: true },
-  viteFinal: (config) => ({ ...config, plugins: [...(config.plugins ?? []), tailwindcss()] }),
+  // Tools for testing single components, which this site doesn't need.
+  features: {
+    backgrounds: false,
+    measure: false,
+    outline: false,
+    sidebarOnboardingChecklist: false,
+    menuOnboardingChecklist: false,
+  },
+  storySorts: [
+    {
+      method: "alphabetical",
+      order: [
+        "Getting started",
+        ["Overview", "Install", "Colors and brands", "Languages", "Patterns", "Components", "What changed"],
+        "Foundations",
+        ["Color", "Brand palettes", "Typography", "Spacing and effects", "Icons"],
+        // The order of the Figma library.
+        "Actions",
+        "Forms",
+        "Menus & Pickers",
+        "Navigation",
+        "Data Display",
+        "Feedback",
+        "Overlays",
+        "Layout",
+        "Chat & AI",
+        "Examples",
+        "Components",
+      ],
+    },
+  ],
+  viteFinal: (config) =>
+    mergeConfig(config, {
+      plugins: [tailwindcss(), propsPlugin()],
+      // The code on the pages imports the package by name, as an app does.
+      resolve: {
+        alias: [
+          { find: /^@c-link\/webui$/, replacement: path.join(root, "src/index.ts") },
+          { find: /^@c-link\/webui\/icons$/, replacement: path.join(root, "src/icons.ts") },
+        ],
+      },
+    }),
 } satisfies StorybookConfig;

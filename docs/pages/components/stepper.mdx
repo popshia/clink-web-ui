@@ -1,0 +1,13 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentPage } from "../../component-page";
+import * as stories from "../../../stories/display.stories";
+
+<Meta title="Feedback/Stepper" />
+
+<ComponentPage
+  name="Stepper"
+  api={["Stepper"]}
+  examples={{
+    "Horizontal, vertical and failed": stories.StepperStory,
+  }}
+/>

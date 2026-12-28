@@ -1,0 +1,13 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentPage } from "../../component-page";
+import * as stories from "../../../stories/chat.stories";
+
+<Meta title="Chat & AI/Attachment" />
+
+<ComponentPage
+  name="Attachment"
+  api={["Attachment"]}
+  examples={{
+    "All states, as rows and tiles": stories.AttachmentStory,
+  }}
+/>

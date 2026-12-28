@@ -11,7 +11,12 @@
     "noUnusedParameters": true,
     "skipLibCheck": true,
     "noEmit": true,
-    "types": ["vite/client", "node"]
+    "resolveJsonModule": true,
+    "types": ["vite/client", "node"],
+    "paths": {
+      "@c-link/webui": ["./src/index.ts"],
+      "@c-link/webui/icons": ["./src/icons.ts"]
+    }
   },
-  "include": ["src", "stories", "preview", ".storybook", "*.ts"]
+  "include": ["src", "stories", "preview", "docs", ".storybook", "*.ts"]
 }

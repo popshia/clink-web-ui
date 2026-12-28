@@ -1,0 +1,13 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentPage } from "../../component-page";
+import * as stories from "../../../stories/overlay.stories";
+
+<Meta title="Overlays/Dialog" />
+
+<ComponentPage
+  name="Dialog"
+  api={["Dialog", "DialogTrigger", "DialogContent", "DialogClose"]}
+  examples={{
+    "With required fields": stories.DialogStory,
+  }}
+/>

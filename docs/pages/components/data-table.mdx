@@ -1,0 +1,15 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentPage } from "../../component-page";
+import * as stories from "../../../stories/tables-and-charts.stories";
+
+<Meta title="Data Display/Data Table" />
+
+<ComponentPage
+  name="Data Table"
+  api={["DataTable", "BulkActionBar"]}
+  examples={{
+    "Search, filter, row selection and row menu": stories.DataTableStory,
+    "Data from a server": stories.DataTableServer,
+    "Loading, empty and fixed header": stories.DataTableStates,
+  }}
+/>
