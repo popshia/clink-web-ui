@@ -46,9 +46,12 @@ function text(node: React.ReactNode): string {
   return node === null || node === undefined || typeof node === "boolean" ? "" : String(node);
 }
 
+/** The address of a heading. Chinese has no letters that `slug` keeps, so its own text is used. */
+const anchor = (heading: string) => (/^[\x20-\x7e]*$/.test(heading) ? slug(heading) : heading.replace(/\s+/g, "-"));
+
 export function Heading({ className, children, ...props }: React.ComponentProps<"h2">) {
   return (
-    <h2 id={slug(text(children))} className={cn(plain, "mt-12 mb-4 type-heading-h2 text-text-primary", className)} {...props}>
+    <h2 id={anchor(text(children))} className={cn(plain, "mt-12 mb-4 type-heading-h2 text-text-primary", className)} {...props}>
       {children}
     </h2>
   );
@@ -87,7 +90,7 @@ export function Code({ code, language = "tsx", className }: { code: string; lang
   return (
     <div
       className={cn(
-        "sb-unstyled docs-code my-4 overflow-hidden rounded-lg border border-border-default bg-bg-surface",
+        "sb-unstyled docs-code my-4 overflow-hidden rounded-lg border border-border-default",
         className,
       )}
     >

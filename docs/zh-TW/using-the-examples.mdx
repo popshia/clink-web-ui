@@ -1,0 +1,80 @@
+# 使用範例
+
+每個元件頁面都有可以複製到應用程式的範例。範例是完整的：已經包含 import，貼上就能執行。
+
+## 1. 先完成一次設定
+
+依照[安裝](?path=/docs/getting-started-install--docs)加入套件、樣式和 `WebUIProvider`。沒有樣式時，元件不會有正確的外觀。
+
+## 2. 複製程式碼
+
+- 第一個範例的程式碼就在範例下方。
+- 其他範例請按下方的「顯示程式碼」。
+- 按程式碼右下角的 **Copy** 複製。
+
+貼到新的檔案，例如 `src/DeleteProject.tsx`，並為函式取一個自己的名稱。以下是改名後的 Alert Dialog 範例：
+
+```tsx
+import { AlertDialog, Button, toast } from "@c-link/webui";
+import { Trash2 } from "@c-link/webui/icons";
+
+export function DeleteProject() {
+  return (
+    <AlertDialog
+      trigger={
+        <Button variant="danger-soft" icon={<Trash2 />}>
+          刪除專案
+        </Button>
+      }
+      title="刪除專案「官網改版」？"
+      description="刪除後無法復原。專案裡的檔案也會一起刪除。"
+      confirmLabel="永久刪除"
+      onConfirm={async () => {
+        // Delete it on the server here. The button shows a spinner until this ends.
+        toast.success("專案已刪除");
+      }}
+    />
+  );
+}
+```
+
+接著就能像其他元件一樣在頁面中使用：`<DeleteProject />`。
+
+## 3. 換成自己的資料
+
+- **文字和清單**：範例中的姓名、專案和數字都是虛構的。請換成自己的資料，或用屬性傳入。
+- **動作**：註解或 `console.log` 是放自己程式碼的地方，例如呼叫伺服器。
+- **不需要的部分**：直接刪除。頁面上的屬性表格說明了每個部分的作用。
+
+同一個範例，換成真正的資料：
+
+```tsx
+import { AlertDialog, Button, toast } from "@c-link/webui";
+import { Trash2 } from "@c-link/webui/icons";
+import { deleteProject } from "./api";
+
+export function DeleteProject({ id, name }: { id: string; name: string }) {
+  return (
+    <AlertDialog
+      trigger={
+        <Button variant="danger-soft" icon={<Trash2 />}>
+          刪除專案
+        </Button>
+      }
+      title={`刪除專案「${name}」？`}
+      description="刪除後無法復原。專案裡的檔案也會一起刪除。"
+      confirmLabel="永久刪除"
+      onConfirm={async () => {
+        await deleteProject(id);
+        toast.success("專案已刪除");
+      }}
+    />
+  );
+}
+```
+
+## 外觀和範例不同時
+
+- **沒有顏色或間距**：缺少樣式，請看[安裝](?path=/docs/getting-started-install--docs)的步驟 2。
+- **元件太寬或靠得太近**：範例在元件外使用了 Tailwind 的 class，例如 `flex gap-3`。沒有使用 Tailwind 時，請自己寫這部分的 CSS。
+- **Toast 沒有出現，或語言不正確**：請把 `WebUIProvider` 放在整個應用程式的外層。

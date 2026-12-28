@@ -1,0 +1,5 @@
+<script>
+  // Before the page loads: the colors people chose last time, or dark. Without this, the page starts white.
+  document.documentElement.dataset.theme =
+    /theme:(light|dark)/.exec(decodeURIComponent(location.search))?.[1] ?? localStorage.getItem("webui-docs-theme") ?? "dark";
+</script>

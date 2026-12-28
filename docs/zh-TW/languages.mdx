@@ -1,0 +1,49 @@
+import { BuiltInTexts } from "../built-in-texts";
+
+# 語言
+
+元件本身有一些文字，例如「關閉」、「下一頁」和月份名稱。`WebUIProvider` 設定它們的語言，其他文字都由你提供。
+
+```tsx
+<WebUIProvider locale="en">
+  <App />
+</WebUIProvider>
+```
+
+`locale` 可以是 `zh-TW` 或 `en`，預設為繁體中文。也要在 `<html>` 元素設定 `lang`，瀏覽器和螢幕報讀軟體才會使用正確的語言。
+
+## 修改內建文字
+
+只要傳入想修改的文字：
+
+```tsx
+<WebUIProvider locale="zh-TW" messages={{ noNotifications: "目前沒有新消息" }}>
+  <App />
+</WebUIProvider>
+```
+
+所有名稱都在本頁最後的表格中。包含數字或名稱的文字是函式，例如 ``page: (page) => `第 ${page} 頁` ``。
+
+## 由右至左
+
+阿拉伯文和希伯來文等語言，請在 `<html>` 和 Provider 上設定方向。版面、選單和方向鍵都會左右相反。
+
+```html
+<html lang="ar" dir="rtl">
+```
+
+```tsx
+<WebUIProvider direction="rtl" locale="en">
+  <App />
+</WebUIProvider>
+```
+
+內建文字只有繁體中文和英文，其他語言請在 `messages` 中傳入。
+
+## 為英文保留空間
+
+英文的長度常常是中文的一倍半。每個頁面都用兩種語言試過，按鈕和標籤不要設定固定寬度。
+
+## 所有內建文字
+
+<BuiltInTexts />

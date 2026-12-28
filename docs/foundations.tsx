@@ -7,6 +7,7 @@ import { copyText } from "../src/lib/clipboard.js";
 import { cn } from "../src/lib/cn.js";
 import { useToolbar } from "../.storybook/globals.js";
 import { DocsTable, Paragraph, Subheading, Td, Th } from "./blocks.js";
+import { useText } from "./language.js";
 
 /** Follows a token in theme.css down to its color, for one theme and brand. */
 function value(token: string, colors: "light" | "dark", brand: string): string {
@@ -163,25 +164,26 @@ function Swatch({ color }: { color: string }) {
 }
 
 export function Colors() {
+  const t = useText();
   const { brand } = useToolbar();
   return groups.map(({ title, about, tokens }) => (
     <React.Fragment key={title}>
-      <Subheading>{title}</Subheading>
-      <Paragraph className="type-body-default">{about}</Paragraph>
+      <Subheading>{t(title)}</Subheading>
+      <Paragraph className="type-body-default">{t(about)}</Paragraph>
       <DocsTable>
         <thead>
           <tr>
-            <Th>Class</Th>
-            <Th>Use it for</Th>
-            <Th>Light</Th>
-            <Th>Dark</Th>
+            <Th>{t("Class")}</Th>
+            <Th>{t("Use it for")}</Th>
+            <Th>{t("Light")}</Th>
+            <Th>{t("Dark")}</Th>
           </tr>
         </thead>
         <tbody>
           {Object.entries(tokens).map(([token, use]) => (
             <tr key={token}>
               <Td className="font-mono whitespace-nowrap">{classFor(token)}</Td>
-              <Td className="min-w-50 text-text-secondary">{use}</Td>
+              <Td className="min-w-50 text-text-secondary">{t(use)}</Td>
               <Td>
                 <Swatch color={value(token, "light", brand)} />
               </Td>
@@ -200,15 +202,16 @@ const accents = Object.entries(groups.find(({ title }) => title === "Accent")!.t
 const navigation = Object.entries(groups.find(({ title }) => title === "Navigation")!.tokens);
 
 export function Brands() {
+  const t = useText();
   return (
     <DocsTable>
       <thead>
         <tr>
-          <Th>Token</Th>
-          <Th>C-LINK, light</Th>
-          <Th>C-LINK, dark</Th>
-          <Th>Grobest, light</Th>
-          <Th>Grobest, dark</Th>
+          <Th>{t("Token")}</Th>
+          <Th>{t("C-LINK, light")}</Th>
+          <Th>{t("C-LINK, dark")}</Th>
+          <Th>{t("Grobest, light")}</Th>
+          <Th>{t("Grobest, dark")}</Th>
         </tr>
       </thead>
       <tbody>
@@ -245,14 +248,15 @@ const samples: Record<string, string> = {
 };
 
 export function TextStyles() {
+  const t = useText();
   return (
     <DocsTable>
       <thead>
         <tr>
-          <Th>Sample</Th>
-          <Th>Class</Th>
-          <Th>Size, weight</Th>
-          <Th>Use it for</Th>
+          <Th>{t("Sample")}</Th>
+          <Th>{t("Class")}</Th>
+          <Th>{t("Size, weight")}</Th>
+          <Th>{t("Use it for")}</Th>
         </tr>
       </thead>
       <tbody>
@@ -265,7 +269,7 @@ export function TextStyles() {
             <Td className="align-middle whitespace-nowrap text-text-secondary">
               {style.size}, {style.weight}
             </Td>
-            <Td className="min-w-40 align-middle text-text-secondary">{style.use}</Td>
+            <Td className="min-w-40 align-middle text-text-secondary">{t(style.use!)}</Td>
           </tr>
         ))}
       </tbody>
@@ -280,14 +284,15 @@ interface Size {
 }
 
 export function Sizes({ rows, preview }: { rows: Size[]; preview: "bar" | "corner" | "line" | "height" }) {
+  const t = useText();
   return (
     <DocsTable>
       <thead>
         <tr>
-          <Th>Class</Th>
-          <Th>Size</Th>
-          <Th>Use it for</Th>
-          <Th>Preview</Th>
+          <Th>{t("Class")}</Th>
+          <Th>{t("Size")}</Th>
+          <Th>{t("Use it for")}</Th>
+          <Th>{t("Preview")}</Th>
         </tr>
       </thead>
       <tbody>
@@ -319,6 +324,7 @@ export function Sizes({ rows, preview }: { rows: Size[]; preview: "bar" | "corne
 }
 
 export function Shadows() {
+  const t = useText();
   const rows = [
     ["shadow-raised", "Buttons, cards"],
     ["shadow-card", "Hovered cards"],
@@ -339,7 +345,7 @@ export function Shadows() {
           )}
         >
           <span className="block font-mono type-mono-code text-text-primary">{name}</span>
-          <span className="type-caption text-text-secondary">{use}</span>
+          <span className="type-caption text-text-secondary">{t(use)}</span>
         </div>
       ))}
     </div>
@@ -353,6 +359,8 @@ const figmaName = (name: string) =>
     .toLowerCase();
 
 export function Icons() {
+  const t = useText();
+  const inChinese = useToolbar().locale === "zh-TW";
   const [query, setQuery] = React.useState("");
   const all = Object.entries(icons) as [string, React.ComponentType<{ className?: string }>][];
   const words = query.trim().toLowerCase();
@@ -362,13 +370,17 @@ export function Icons() {
       <Input
         className="max-w-80"
         icon={<icons.Search />}
-        aria-label="Search icons"
-        placeholder={`Search ${all.length} icons`}
+        aria-label={t("Search icons")}
+        placeholder={inChinese ? `搜尋 ${all.length} 個圖示` : `Search ${all.length} icons`}
         value={query}
         onChange={(event) => setQuery(event.currentTarget.value)}
       />
       <p role="status" className="sb-unstyled mt-3 type-body-small text-text-secondary">
-        {found.length ? "Click an icon to copy its import." : `No icon matches “${query}”. Try a shorter word.`}
+        {found.length
+          ? t("Click an icon to copy its import.")
+          : inChinese
+            ? `沒有符合「${query}」的圖示，請試試較短的英文字詞。`
+            : `No icon matches “${query}”. Try a shorter word.`}
       </p>
       <div className="sb-unstyled mt-3 grid grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))] gap-2">
         {found.map(([name, Icon]) => (
@@ -377,7 +389,7 @@ export function Icons() {
             type="button"
             onClick={async () => {
               const line = `import { ${name} } from "@c-link/webui/icons";`;
-              if (await copyText(line)) toast.success(`Copied ${name}`);
+              if (await copyText(line)) toast.success(inChinese ? `已複製 ${name}` : `Copied ${name}`);
             }}
             className="flex cursor-pointer flex-col items-center gap-2 rounded-md border border-border-default bg-bg-surface px-2 py-4 text-icon-primary hover:border-border-strong hover:bg-bg-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus"
           >
@@ -388,7 +400,7 @@ export function Icons() {
       </div>
       {!found.length && (
         <Button variant="secondary" onClick={() => setQuery("")}>
-          Show all icons
+          {t("Show all icons")}
         </Button>
       )}
     </div>

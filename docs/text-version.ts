@@ -68,6 +68,8 @@ function componentPage(component: Guidance, page: string, example: string, all: 
 /** A page written in MDX, without the parts that only the site can show. The code on it stays as it is. */
 const guide = (page: string) =>
   page
+    // Links to pages of the site become links to these files.
+    .replace(/\?path=\/docs\/getting-started-([\w-]+)--docs/g, `${site}/llms/$1.md`)
     .split(/(^```[\s\S]*?^```$)/m)
     .map((part) =>
       part.startsWith("```")
@@ -78,6 +80,7 @@ const guide = (page: string) =>
             )
             .replace("<BuiltInTexts />", `They are in [messages.tsx](${source}/src/lib/messages.tsx).`)
             .replace(/^import .*\n/gm, "")
+            .replace(/^<\/?Translated.*\n/gm, "")
             .replace(/^<[A-Z][\s\S]*?\/>\n/gm, "")
             .replace(/\n{3,}/g, "\n\n"),
     )
@@ -85,6 +88,7 @@ const guide = (page: string) =>
 
 const guides = [
   ["install", "Install", "The package, the styles, the provider, and what your app needs."],
+  ["using-the-examples", "Using the examples", "How to copy an example into an app and put in real data."],
   ["your-own-styles", "Your own styles", "Change the look of one component, and build your own parts."],
   ["colors-and-brands", "Colors and brands", "Light, dark and brand colors."],
   ["languages", "Languages", "Built-in texts and right to left."],

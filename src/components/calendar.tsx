@@ -109,7 +109,7 @@ interface MultipleProps extends SharedProps {
 
 interface RangeProps extends SharedProps {
   type: "range";
-  /** `to` is empty after the first click. */
+  /** What is picked, `null` for nothing. Keep it in your state. With `range`, `to` is empty after the first click. */
   value: { from: Date; to?: Date } | null;
   onValueChange: (value: { from: Date; to?: Date }) => void;
 }

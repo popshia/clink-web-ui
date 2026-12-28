@@ -2,6 +2,7 @@ import * as React from "react";
 import { GLOBALS_UPDATED, SET_GLOBALS } from "storybook/internal/core-events";
 import { addons } from "storybook/preview-api";
 import type { Locale } from "../src/index.js";
+import { savedChoice, saveChoice } from "./choices.js";
 
 /** What the toolbar sets. */
 export interface Globals {
@@ -10,11 +11,18 @@ export interface Globals {
   locale: Locale;
 }
 
+const inTests = import.meta.env.MODE === "test";
+
+/** The language of the browser, for people who haven't chosen one. The tests always use Chinese. */
+function firstLocale(): Locale {
+  return inTests || navigator.language.toLowerCase().startsWith("zh") ? "zh-TW" : "en";
+}
+
 // The environment variables let the tests run in the other colors.
 let current: Globals = {
-  theme: import.meta.env.STORYBOOK_THEME ?? "light",
+  theme: import.meta.env.STORYBOOK_THEME ?? (inTests ? "light" : (savedChoice("theme") ?? "dark")),
   brand: import.meta.env.STORYBOOK_BRAND ?? "c-link",
-  locale: "zh-TW",
+  locale: (!inTests && savedChoice("locale")) || firstLocale(),
 };
 export const initialGlobals = current;
 
@@ -26,7 +34,12 @@ void addons.ready().then((channel) => {
     listeners.forEach((listener) => listener());
   };
   channel.on(SET_GLOBALS, update);
-  channel.on(GLOBALS_UPDATED, update);
+  channel.on(GLOBALS_UPDATED, (event: { globals: Partial<Globals> }) => {
+    const before = current;
+    update(event);
+    if (current.theme !== before.theme) saveChoice("theme", current.theme);
+    if (current.locale !== before.locale) saveChoice("locale", current.locale);
+  });
 });
 
 export function useToolbar() {

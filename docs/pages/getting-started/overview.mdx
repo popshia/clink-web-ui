@@ -1,7 +1,11 @@
 import { Meta } from "@storybook/addon-docs/blocks";
 import { StartLinks } from "../../component-page";
+import { Translated } from "../../language";
+import Chinese from "../../zh-TW/overview.mdx";
 
 <Meta title="Getting started/Overview" />
+
+<Translated page={Chinese}>
 
 # C-LINK WebUI for React
 
@@ -16,7 +20,7 @@ The components of the C-LINK WebUI Figma library, ready to use in a React app. T
 
 ## See it in other colors
 
-Use **Theme**, **Brand** and **Language** in the bar at the top of the page. They change every example on this site.
+Use **Theme**, **Brand** and **Language** in the bar at the top of the page. Theme and brand change every example. Language changes this whole site and the built-in texts of the components. The site starts in dark mode and remembers what you choose.
 
 ## What it is built on
 
@@ -29,3 +33,5 @@ The same documentation is there as plain text. Give your tool [llms.txt](./llms.
 ## Something is wrong or missing
 
 [Open an issue](https://github.com/popshia/clink-web-ui/issues) on GitHub, or use **Report a problem** at the top of a component's page. The repository is public, so leave out customer data and internal addresses.
+
+</Translated>

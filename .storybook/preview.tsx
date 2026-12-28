@@ -26,8 +26,16 @@ export default {
       toolbar: { title: "Brand", icon: "paintbrush", items: ["c-link", "grobest"], dynamicTitle: true },
     },
     locale: {
-      description: "Built-in texts",
-      toolbar: { title: "Language", icon: "globe", items: ["zh-TW", "en"], dynamicTitle: true },
+      description: "Language of this site and of the built-in texts",
+      toolbar: {
+        title: "Language",
+        icon: "globe",
+        items: [
+          { value: "zh-TW", title: "繁體中文" },
+          { value: "en", title: "English" },
+        ],
+        dynamicTitle: true,
+      },
     },
   },
   initialGlobals,

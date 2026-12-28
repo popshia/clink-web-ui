@@ -2,6 +2,7 @@
 import { MessagesProvider, useMessages } from "../src/lib/messages.js";
 import type { Locale, Messages } from "../src/index.js";
 import { DocsTable, Td, Th } from "./blocks.js";
+import { useText } from "./language.js";
 
 // Texts with a word in them. All others get numbers.
 const words: Partial<Record<keyof Messages, string>> = {
@@ -28,15 +29,16 @@ function Column({ locale, name }: { locale: Locale; name: keyof Messages }) {
 const Text = ({ name }: { name: keyof Messages }) => show(useMessages(), name);
 
 export function BuiltInTexts() {
+  const t = useText();
   const messages = useMessages();
   const names = Object.keys(messages) as (keyof Messages)[];
   return (
     <DocsTable>
       <thead>
         <tr>
-          <Th>Name</Th>
-          <Th>Traditional Chinese</Th>
-          <Th>English</Th>
+          <Th>{t("Name")}</Th>
+          <Th>{t("Traditional Chinese")}</Th>
+          <Th>{t("English")}</Th>
         </tr>
       </thead>
       <tbody>

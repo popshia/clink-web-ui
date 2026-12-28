@@ -1,0 +1,24 @@
+import { Colors } from "../foundations";
+
+# 顏色
+
+請使用這些 class，不要直接寫色碼。每個顏色都有亮色和暗色的數值，頁面會自動跟著主題切換。顏色和 [Figma](https://www.figma.com/design/1mk6ubFCkYeOqdbr4Wzq8x/C-LINK-WebUI?node-id=4-3) 中的相同。
+
+## 規則
+
+- 依用途選顏色，不要依外觀選。
+- 有底色的文字使用對應的顏色：`accent` 搭配 `text-on-accent`，`danger` 搭配 `text-on-danger`，每種狀態搭配自己的文字顏色。
+- 不能只靠顏色傳達意義，請加上圖示或文字。
+- 標籤顏色用在分類，狀態顏色用在狀態，圖表顏色用在資料，不要混用。
+
+## 名稱
+
+Class 是用途加上 Figma 中的名稱。把 `bg/surface` 當作背景是 `bg-bg-surface`，把 `text/primary` 當作文字顏色是 `text-text-primary`。自己寫 CSS 時使用變數：`var(--bg-surface)`。
+
+每個表格列出最常用的 class，其他的也能使用，例如 `border-accent-default`。
+
+## 所有顏色
+
+數值會依頁面上方選擇的品牌顯示。
+
+<Colors />

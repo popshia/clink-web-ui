@@ -21,7 +21,7 @@ interface SharedProps {
 }
 
 interface SegmentedProps<Value extends string> extends SharedProps {
-  /** Switches between views. One option is always on. */
+  /** `segmented`: switches between views. One option is always on. */
   type?: "segmented";
   /** What is on: one value, or a list with `outline`. Set it to control the group yourself. */
   value?: Value;
@@ -32,7 +32,7 @@ interface SegmentedProps<Value extends string> extends SharedProps {
 }
 
 interface OutlineProps<Value extends string> extends SharedProps {
-  /** Tools that can be on together, such as bold and italic. */
+  /** `outline`: tools that can be on together, such as bold and italic. */
   type: "outline";
   value?: readonly Value[];
   defaultValue?: readonly Value[];

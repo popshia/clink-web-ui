@@ -9,7 +9,7 @@ import { textVersionPlugin } from "../docs/text-version.js";
 const root = path.resolve(import.meta.dirname, "..");
 
 export default {
-  stories: ["../docs/**/*.mdx", "../docs/**/*.stories.tsx", "../stories/**/*.stories.tsx"],
+  stories: ["../docs/pages/**/*.mdx", "../docs/*.stories.tsx", "../stories/**/*.stories.tsx"],
   addons: ["@storybook/addon-docs", "@storybook/addon-a11y", "@storybook/addon-vitest"],
   framework: "@storybook/react-vite",
   core: { disableTelemetry: true, disableWhatsNewNotifications: true },
@@ -26,7 +26,7 @@ export default {
       method: "alphabetical",
       order: [
         "Getting started",
-        ["Overview", "Install", "Your own styles", "Colors and brands", "Languages", "Patterns", "Components", "What changed"],
+        ["Overview", "Install", "Using the examples", "Your own styles", "Colors and brands", "Languages", "Patterns", "Components", "What changed"],
         "Foundations",
         ["Color", "Brand palettes", "Typography", "Spacing and effects", "Icons"],
         // The order of the Figma library.
