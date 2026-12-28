@@ -35,7 +35,7 @@ export function Input({
       {icon && (
         <span
           aria-hidden
-          className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-icon-secondary [&>svg]:size-icon-sm"
+          className="pointer-events-none absolute inset-y-0 inset-s-3 flex items-center text-icon-secondary [&>svg]:size-icon-sm"
         >
           {icon}
         </span>
@@ -49,13 +49,13 @@ export function Input({
           controlHover,
           "placeholder:text-text-secondary placeholder:opacity-100 disabled:placeholder:text-text-disabled",
           "data-readonly:border-border-subtle data-readonly:bg-bg-subtle",
-          icon && "pl-9",
-          trailing && "pr-9",
+          icon && "ps-9",
+          trailing && "pe-9",
           inputClassName,
         )}
         {...props}
       />
-      {trailing && <span className="absolute inset-y-0 right-1 flex items-center">{trailing}</span>}
+      {trailing && <span className="absolute inset-y-0 inset-e-1 flex items-center">{trailing}</span>}
     </div>
   );
 }

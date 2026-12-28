@@ -95,13 +95,13 @@ export function Combobox<Value extends string = string>(props: ComboboxProps<Val
         ref={boxRef}
         {...(invalid && { "data-invalid": "" })}
         className={cn(
-          "flex h-fit min-h-control-md w-full cursor-text items-center gap-1.5 rounded-md border border-border-input bg-bg-surface py-1.25 pr-2 pl-3 transition-colors duration-100",
+          "flex h-fit min-h-control-md w-full cursor-text items-center gap-1.5 rounded-md border border-border-input bg-bg-surface py-1.25 pe-2 ps-3 transition-colors duration-100",
           controlHover,
           "has-[input:focus]:outline-2 has-[input:focus]:-outline-offset-2 has-[input:focus]:outline-border-focus",
           "data-invalid:border-status-danger-default",
           "data-disabled:cursor-not-allowed data-disabled:border-border-default data-disabled:bg-bg-disabled",
           "data-readonly:border-border-subtle data-readonly:bg-bg-subtle",
-          pickedOptions.length > 0 && props.multiple && "pl-1.5",
+          pickedOptions.length > 0 && props.multiple && "ps-1.5",
           className,
         )}
       >
@@ -114,7 +114,7 @@ export function Combobox<Value extends string = string>(props: ComboboxProps<Val
               <BaseCombobox.Chip
                 key={option.value}
                 aria-label={option.label}
-                className="flex h-5.5 max-w-full items-center gap-1 rounded-sm bg-accent-subtle pr-1 pl-2 type-caption-strong text-accent-text outline-hidden focus-visible:inset-shadow-focus-ring in-data-disabled:bg-bg-pressed in-data-disabled:text-text-disabled"
+                className="flex h-5.5 max-w-full items-center gap-1 rounded-sm bg-accent-subtle pe-1 ps-2 type-caption-strong text-accent-text outline-hidden focus-visible:inset-shadow-focus-ring in-data-disabled:bg-bg-pressed in-data-disabled:text-text-disabled"
               >
                 <span className="truncate">{option.label}</span>
                 {!readOnly && (

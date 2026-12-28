@@ -51,7 +51,7 @@ export function Pagination({
   if (type === "simple") {
     return (
       <nav aria-label={messages.pagination} className={cn("flex gap-2", className)} {...props}>
-        <Button variant="secondary" icon={<ArrowLeft />} disabled={atStart} onClick={() => onPageChange(page - 1)}>
+        <Button variant="secondary" icon={<ArrowLeft className="rtl:rotate-180" />} disabled={atStart} onClick={() => onPageChange(page - 1)}>
           {messages.previousPage}
         </Button>
         <Button variant="secondary" disabled={atEnd} onClick={() => onPageChange(page + 1)}>
@@ -69,7 +69,7 @@ export function Pagination({
       disabled={atStart}
       onClick={() => onPageChange(page - 1)}
     >
-      <ChevronLeft />
+      <ChevronLeft className="rtl:rotate-180" />
     </IconButton>
   );
   const next = (
@@ -80,7 +80,7 @@ export function Pagination({
       disabled={atEnd}
       onClick={() => onPageChange(page + 1)}
     >
-      <ChevronRight />
+      <ChevronRight className="rtl:rotate-180" />
     </IconButton>
   );
 

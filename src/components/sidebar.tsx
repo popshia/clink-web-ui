@@ -54,16 +54,16 @@ export function Sidebar({
       <aside
         data-collapsed={collapsed || undefined}
         className={cn(
-          "flex h-full shrink-0 flex-col border-r border-nav-border bg-nav-bg text-nav-text",
+          "flex h-full shrink-0 flex-col border-e border-nav-border bg-nav-bg text-nav-text",
           collapsed ? "w-sidebar-collapsed" : "w-sidebar",
           className,
         )}
         {...props}
       >
-        <div className={cn("flex h-topbar shrink-0 items-center", collapsed ? "justify-center" : "gap-3 pr-2 pl-4")}>
+        <div className={cn("flex h-topbar shrink-0 items-center", collapsed ? "justify-center" : "gap-3 pe-2 ps-4")}>
           {collapsed ? (
             // The logo turns into the expand button under the pointer or focus.
-            <Tooltip content={messages.expandSidebar} side="right">
+            <Tooltip content={messages.expandSidebar} side="inline-end">
               <button
                 type="button"
                 aria-label={messages.expandSidebar}
@@ -86,7 +86,7 @@ export function Sidebar({
                 <span className="truncate type-body-default-strong text-nav-text-active">{product}</span>
                 {version && <span className="shrink-0 type-caption text-nav-section-label">{version}</span>}
               </span>
-              <Tooltip content={messages.collapseSidebar} side="right">
+              <Tooltip content={messages.collapseSidebar} side="inline-end">
                 <button
                   type="button"
                   aria-label={messages.collapseSidebar}
@@ -182,7 +182,10 @@ export function SidebarItem({ icon, label, active, count, render, className, ...
             {!collapsed && <span className="min-w-0 flex-1 truncate">{label}</span>}
             {countText &&
               (collapsed ? (
-                <span aria-hidden className="absolute top-1.5 right-1.5 size-2 rounded-full bg-status-danger-default" />
+                <span
+                  aria-hidden
+                  className="absolute top-1.5 inset-e-1.5 size-2 rounded-full bg-status-danger-default"
+                />
               ) : (
                 <span className="shrink-0 rounded-full bg-status-danger-default px-1.5 type-caption-strong text-text-on-danger">
                   {countText}
@@ -196,7 +199,7 @@ export function SidebarItem({ icon, label, active, count, render, className, ...
   });
   // Always the same tree, so the link keeps its focus when the Sidebar collapses.
   return (
-    <Tooltip content={label} side="right" disabled={!collapsed}>
+    <Tooltip content={label} side="inline-end" disabled={!collapsed}>
       {element}
     </Tooltip>
   );
@@ -219,7 +222,7 @@ export function SidebarAccount({ name, role, meta, children }: SidebarAccountPro
     <DropdownMenu>
       <DropdownMenuTrigger
         className={cn(
-          "flex w-full cursor-pointer items-center text-left hover:bg-nav-item-hover",
+          "flex w-full cursor-pointer items-center text-start hover:bg-nav-item-hover",
           navFocus,
           collapsed ? "justify-center py-3" : "gap-3 p-3",
         )}
@@ -239,7 +242,7 @@ export function SidebarAccount({ name, role, meta, children }: SidebarAccountPro
         <span className="sr-only">{messages.accountMenu}</span>
       </DropdownMenuTrigger>
       <DropdownMenuContent
-        side={collapsed ? "right" : "top"}
+        side={collapsed ? "inline-end" : "top"}
         align={collapsed ? "end" : "start"}
         alignOffset={collapsed ? 8 : 12}
         sideOffset={8}
@@ -271,7 +274,7 @@ export function SkipLink({ className, children, ...props }: SkipLinkProps) {
   return (
     <a
       className={cn(
-        "sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-bg-surface focus:px-4 focus:py-2 focus:type-body-default-strong focus:text-text-link focus:shadow-popover",
+        "sr-only focus:not-sr-only focus:fixed focus:top-2 focus:inset-s-2 focus:z-50 focus:rounded-md focus:bg-bg-surface focus:px-4 focus:py-2 focus:type-body-default-strong focus:text-text-link focus:shadow-popover",
         "focus:outline-2 focus:outline-border-focus",
         className,
       )}

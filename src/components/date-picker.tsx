@@ -84,13 +84,13 @@ function PickerField({ text, onType, open, onOpenChange, className, children, ..
               onOpenChange(true);
             }
           }}
-          inputClassName="pl-9 type-numeric-data"
+          inputClassName="ps-9 type-numeric-data"
           {...props}
         />
         <BasePopover.Trigger
           aria-label={messages.openCalendar}
           disabled={props.disabled || props.readOnly}
-          className="absolute inset-y-0 left-1.5 my-auto flex size-7 cursor-pointer items-center justify-center rounded-sm text-icon-secondary outline-hidden hover:bg-accent-subtle focus-visible:inset-shadow-focus-ring disabled:cursor-not-allowed disabled:bg-transparent"
+          className="absolute inset-y-0 inset-s-1.5 my-auto flex size-7 cursor-pointer items-center justify-center rounded-sm text-icon-secondary outline-hidden hover:bg-accent-subtle focus-visible:inset-shadow-focus-ring disabled:cursor-not-allowed disabled:bg-transparent"
         >
           <CalendarIcon className="size-icon-sm" />
         </BasePopover.Trigger>

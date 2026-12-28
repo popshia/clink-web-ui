@@ -75,6 +75,8 @@ import { Plus } from "@c-link/webui/icons";
 <Button icon={<Plus />} onClick={() => toast.success("已新增")}>新增</Button>
 ```
 
+For languages that run from right to left, set `direction="rtl"` on `WebUIProvider` and `dir="rtl"` on `<html>`.
+
 For links, pass your router's link in `render`:
 
 ```tsx
@@ -88,11 +90,15 @@ Run `npm run dev` for the preview site, with every component, its options and a 
 | Figma page | React |
 | --- | --- |
 | Button | `Button`, `IconButton`, `TextLink` |
-| Input, Password Field | `Input`, `PasswordInput` |
+| Button Group | `ButtonGroup`, `ButtonGroupItem` |
+| Input, Password Field, Password Rule | `Input`, `PasswordInput`, `PasswordRule` |
+| Input Group | `InputGroup` |
+| Input OTP | `InputOTP` |
 | Textarea | `Textarea` |
 | Number Field | `NumberField` |
-| Field, Label | `Field` |
+| Field, Label | `Field`, `Label` |
 | Select | `Select` |
+| Native Select | `NativeSelect` |
 | Combobox | `Combobox` |
 | Calendar | `Calendar` |
 | Date Picker | `DatePicker`, `DateRangePicker` |
@@ -104,24 +110,42 @@ Run `npm run dev` for the preview site, with every component, its options and a 
 | Slider | `Slider` |
 | File Picker | `FilePicker` |
 | Toggle Group | `ToggleGroup`, `ToggleGroupItem` |
+| Toggle | `Toggle` |
 | Badge | `Badge`, `Status`, `CountBadge` |
 | Table | `Table`, `TableHeader`, `TableBody`, `TableRow`, `TableHead`, `TableCell` |
+| Data Table, Bulk Action Bar | `DataTable`, `BulkActionBar` |
 | Pagination | `Pagination` |
 | Stat Card | `StatCard`, `UsageCard`, `Stat` |
+| Chart | `BarChart`, `LineChart`, `DonutChart`, `HorizontalBarChart` |
+| Card | `Card` |
+| Item, List Row | `Item`, `ItemGroup`, `ListRow`, `ListCard` |
+| Description List | `DescriptionList` |
+| Accordion, Collapsible | `Accordion`, `AccordionItem`, `Collapsible` |
+| Empty | `Empty` |
+| Skeleton | `Skeleton`, `SkeletonGroup` |
+| Kbd | `Kbd` |
 | Progress | `Progress` |
 | Stepper | `Stepper` |
 | Code Block | `CodeBlock` |
 | Tabs | `Tabs`, `TabsList`, `Tab`, `TabPanel` |
+| Breadcrumb | `Breadcrumb` |
+| Navigation Menu | `NavigationMenu`, `NavigationMenuItem`, `NavigationMenuLink` |
+| Menubar | `Menubar`, `MenubarMenu` |
+| Command | `Command` |
 | Sidebar | `Sidebar`, `SidebarSection`, `SidebarItem`, `SidebarAccount`, `SkipLink` |
 | Page Header, Topbar | `PageHeader`, `Topbar`, `SystemHealth`, `LanguageSwitch` |
 | Dialog | `Dialog`, `DialogTrigger`, `DialogContent`, `DialogClose` |
 | Alert Dialog | `AlertDialog` |
 | Sheet | `Sheet`, `SheetTrigger`, `SheetContent`, `SheetClose` |
+| Drawer | `Drawer`, `DrawerTrigger`, `DrawerContent`, `DrawerClose` |
 | Popover | `Popover`, `PopoverTrigger`, `PopoverContent`, `PopoverClose` |
+| Hover Card | `HoverCard` |
 | Alert | `Alert`, `InlineNote` |
 | Toast | `toast` |
 | Notification Panel | `NotificationPanel` |
-| Dropdown Menu | `DropdownMenu` and its parts |
+| Dropdown Menu | `DropdownMenu` and its parts, `FilterMenu` (several options with 全部), `SearchMenu` (one option with a search field) |
+| Context Menu | `ContextMenu` and its parts |
+| Separator, Scroll Area, Resizable, Aspect Ratio | `Separator`, `ScrollArea`, `Resizable`, `AspectRatio` |
 | Used by the ones above | `Tooltip`, `Avatar`, `Spinner` |
 
 Different from Figma on purpose:
@@ -129,6 +153,7 @@ Different from Figma on purpose:
 - Input and Select have no label or help text of their own. Put them in a `Field`, which connects the texts for screen readers.
 - Figma names such as Style=Danger Soft and Size=M are `variant="danger-soft"` and `size="md"`.
 - `Select` has no search. For more than eight options, use `Combobox`.
+- Focus and selected lines never change the size of a component. In Figma some of them make it 2px larger.
 - People can also type a date in `DatePicker` and `DateRangePicker`, such as 2026-12-11. The panel opens with the calendar button or the down arrow key.
 
 ## Work on the library

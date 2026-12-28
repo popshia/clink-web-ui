@@ -1,3 +1,4 @@
+import { useDirection } from "@base-ui/react/direction-provider";
 import { Toast as BaseToast } from "@base-ui/react/toast";
 import { CircleAlert, CircleCheck, Info, X } from "lucide-react";
 import { cn } from "../lib/cn.js";
@@ -62,7 +63,7 @@ export function Toaster() {
       <BaseToast.Portal>
         <BaseToast.Viewport
           aria-label={messages.notifications}
-          className="fixed top-[calc(var(--size-topbar)+1rem)] right-6 z-60 flex max-w-[calc(100vw-3rem)] flex-col items-end outline-hidden"
+          className="fixed top-[calc(var(--size-topbar)+1rem)] inset-e-6 z-60 flex max-w-[calc(100vw-3rem)] flex-col items-end outline-hidden"
         >
           <ToastList />
         </BaseToast.Viewport>
@@ -72,6 +73,7 @@ export function Toaster() {
 }
 
 function ToastList() {
+  const direction = useDirection();
   const messages = useMessages();
   const { toasts } = BaseToast.useToastManager<ToastData>();
   return toasts.map((item) => {
@@ -82,9 +84,9 @@ function ToastList() {
       <BaseToast.Root
         key={item.id}
         toast={item}
-        swipeDirection="right"
+        swipeDirection={direction === "rtl" ? "left" : "right"}
         className={cn(
-          "absolute top-0 right-0 flex w-max max-w-[min(30rem,calc(100vw-3rem))] items-center gap-2 rounded-lg border border-border-default bg-bg-surface px-3 py-2 shadow-popover",
+          "absolute top-0 inset-e-0 flex w-max max-w-[min(30rem,calc(100vw-3rem))] items-center gap-2 rounded-lg border border-border-default bg-bg-surface px-3 py-2 shadow-popover",
           "translate-x-(--toast-swipe-movement-x) transition-[opacity,translate] duration-200 data-ending-style:opacity-0 data-starting-style:-translate-y-2 data-starting-style:opacity-0",
           "focus-visible:outline-2 focus-visible:outline-border-focus",
         )}

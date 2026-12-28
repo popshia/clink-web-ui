@@ -32,7 +32,7 @@ export function Switch({ label, disabled, className, ...props }: SwitchProps) {
         )}
         {...props}
       >
-        <BaseSwitch.Thumb className="size-4 rounded-full bg-bg-surface shadow-raised transition-transform duration-150 data-checked:translate-x-4" />
+        <BaseSwitch.Thumb className="size-4 rounded-full bg-bg-surface shadow-raised transition-transform duration-150 data-checked:translate-x-4 rtl:data-checked:-translate-x-4" />
       </BaseSwitch.Root>
       {label}
     </label>

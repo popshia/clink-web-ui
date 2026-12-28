@@ -52,7 +52,7 @@ interface ItemContentProps {
   icon?: React.ReactNode;
   /** A color dot before the label, for lists and tags. */
   dot?: TagColor;
-  /** A short gray note at the end, such as a count. */
+  /** A short gray note at the end, such as a count or `Ctrl+S`. */
   meta?: React.ReactNode;
   className?: string;
 }
@@ -95,6 +95,23 @@ export function DropdownMenuItem({ icon, dot, meta, danger, className, children,
         {children}
       </ItemContent>
     </Menu.Item>
+  );
+}
+
+export interface DropdownMenuLinkItemProps extends Omit<Menu.LinkItem.Props, "className">, ItemContentProps {}
+
+/** Opens a page. For your router's link, pass it in `render`. */
+export function DropdownMenuLinkItem({ icon, dot, meta, className, children, ...props }: DropdownMenuLinkItemProps) {
+  return (
+    <Menu.LinkItem
+      closeOnClick
+      className={cn(popupItem, "[&>span[aria-hidden]>svg]:text-icon-secondary", className)}
+      {...props}
+    >
+      <ItemContent icon={icon} dot={dot} meta={meta}>
+        {children}
+      </ItemContent>
+    </Menu.LinkItem>
   );
 }
 

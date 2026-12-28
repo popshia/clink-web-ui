@@ -57,13 +57,13 @@ export function NotificationPanel({ notifications, onSelect, onMarkAllAsRead, fo
             {unread > 0 && (
               <span
                 aria-hidden
-                className="absolute top-1.5 right-1.5 size-2 rounded-full bg-status-danger-default ring-2 ring-bg-surface"
+                className="absolute top-1.5 inset-e-1.5 size-2 rounded-full bg-status-danger-default ring-2 ring-bg-surface"
               />
             )}
           </IconButton>
         }
       />
-      <PopoverContent align="end" className="max-h-(--available-height) w-100 gap-0 overflow-hidden p-0">
+      <PopoverContent align="end" className="max-h-(--available-height) w-100 gap-0 overflow-hidden bg-bg-surface p-0">
         <div className="flex shrink-0 items-center gap-2 border-b border-border-subtle p-4">
           <BasePopover.Title className="type-heading-h3 text-text-primary">{messages.notifications}</BasePopover.Title>
           {unread > 0 && (
@@ -75,7 +75,7 @@ export function NotificationPanel({ notifications, onSelect, onMarkAllAsRead, fo
             <button
               type="button"
               onClick={onMarkAllAsRead}
-              className="ml-auto cursor-pointer rounded-xs type-body-small text-text-link outline-hidden hover:underline focus-visible:shadow-focus-ring"
+              className="ms-auto cursor-pointer rounded-xs type-body-small text-text-link outline-hidden hover:underline focus-visible:shadow-focus-ring"
             >
               {messages.markAllAsRead}
             </button>
@@ -100,7 +100,7 @@ export function NotificationPanel({ notifications, onSelect, onMarkAllAsRead, fo
                       onSelect(notification);
                     }}
                     className={cn(
-                      "flex w-full cursor-pointer items-start gap-3 px-4 py-3 text-left transition-colors duration-100 hover:bg-bg-hover",
+                      "flex w-full cursor-pointer items-start gap-3 px-4 py-3 text-start transition-colors duration-100 hover:bg-bg-hover",
                       focusInset,
                     )}
                   >

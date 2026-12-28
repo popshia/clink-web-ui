@@ -93,7 +93,7 @@ export function CheckboxGroup({
         {label}
       </span>
       {selectAll && <Checkbox parent label={selectAll} />}
-      <div className={cn("flex flex-col items-start gap-2", selectAll && "pl-6")}>
+      <div className={cn("flex flex-col items-start gap-2", selectAll && "ps-6")}>
         {options.map((option) => (
           <Checkbox key={option.value} value={option.value} label={option.label} disabled={option.disabled} />
         ))}

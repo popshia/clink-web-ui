@@ -57,8 +57,9 @@ export function SheetContent({ title, subtitle, footer, note, onSubmit, classNam
       <BaseDialog.Popup
         initialFocus={() => bodyRef.current?.querySelector<HTMLElement>(firstField) ?? true}
         className={cn(
-          "fixed inset-y-0 right-0 z-50 flex w-140 max-w-full flex-col bg-bg-surface-raised shadow-modal outline-hidden transition-transform duration-200 ease-out",
+          "fixed inset-y-0 inset-e-0 z-50 flex w-140 max-w-full flex-col bg-bg-surface-raised shadow-modal outline-hidden transition-transform duration-200 ease-out",
           "data-ending-style:translate-x-full data-starting-style:translate-x-full motion-reduce:transition-none",
+          "rtl:data-ending-style:-translate-x-full rtl:data-starting-style:-translate-x-full",
           "max-sm:w-full",
           className,
         )}
