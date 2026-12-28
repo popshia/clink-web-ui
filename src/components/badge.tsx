@@ -2,7 +2,7 @@ import * as React from "react";
 import { cva } from "class-variance-authority";
 import { cn } from "../lib/cn.js";
 
-const badge = cva("inline-flex items-center gap-1 rounded-full px-2 py-0.5 type-caption-strong whitespace-nowrap", {
+const badge = cva("inline-flex w-fit items-center gap-1 rounded-full px-2 py-0.5 type-caption-strong whitespace-nowrap", {
   variants: {
     color: {
       red: "bg-tag-red-bg text-tag-red-fg",
@@ -59,7 +59,7 @@ export interface StatusProps extends React.ComponentProps<"span"> {
 export function Status({ type, className, children, ...props }: StatusProps) {
   return (
     <span
-      className={cn("inline-flex items-center gap-1.5 type-body-small whitespace-nowrap text-text-secondary", className)}
+      className={cn("inline-flex w-fit items-center gap-1.5 type-body-small whitespace-nowrap text-text-secondary", className)}
       {...props}
     >
       <span aria-hidden className={cn("size-2 shrink-0 rounded-full", statusDot[type])} />
@@ -80,7 +80,7 @@ export function CountBadge({ count, label, className, ...props }: CountBadgeProp
   return (
     <span
       className={cn(
-        "inline-flex items-center justify-center rounded-full bg-status-danger-default text-text-on-danger",
+        "inline-flex w-fit items-center justify-center rounded-full bg-status-danger-default text-text-on-danger",
         count === undefined ? "size-2" : "h-5 min-w-5 px-1.5 type-caption-strong",
         className,
       )}

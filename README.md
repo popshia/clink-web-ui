@@ -24,6 +24,8 @@ allow-git=root
 
 npm builds the package while it installs, so the first time takes a little longer. Your `package-lock.json` keeps the exact version. Run the same command again to update.
 
+To choose a version from the [releases](https://github.com/popshia/clink-web-ui/releases), add its tag: `npm install github:popshia/clink-web-ui#v0.2.0`. Until version 1.0.0, a new release can change how a component is used. The release notes say so when it does.
+
 ## Set up
 
 **1. CSS.** With Tailwind v4, in your main CSS file:
@@ -87,20 +89,38 @@ Run `npm run dev` for the preview site, with every component, its options and a 
 | --- | --- |
 | Button | `Button`, `IconButton`, `TextLink` |
 | Input, Password Field | `Input`, `PasswordInput` |
+| Textarea | `Textarea` |
+| Number Field | `NumberField` |
 | Field, Label | `Field` |
 | Select | `Select` |
+| Combobox | `Combobox` |
+| Calendar | `Calendar` |
+| Date Picker | `DatePicker`, `DateRangePicker` |
 | Checkbox | `Checkbox`, `CheckboxGroup` |
+| Radio Group | `RadioGroup` |
+| Choice Card | `ChoiceCardGroup` |
+| Color Choice | `ColorChoiceGroup` |
 | Switch | `Switch` |
+| Slider | `Slider` |
+| File Picker | `FilePicker` |
 | Toggle Group | `ToggleGroup`, `ToggleGroupItem` |
 | Badge | `Badge`, `Status`, `CountBadge` |
 | Table | `Table`, `TableHeader`, `TableBody`, `TableRow`, `TableHead`, `TableCell` |
 | Pagination | `Pagination` |
+| Stat Card | `StatCard`, `UsageCard`, `Stat` |
+| Progress | `Progress` |
+| Stepper | `Stepper` |
+| Code Block | `CodeBlock` |
+| Tabs | `Tabs`, `TabsList`, `Tab`, `TabPanel` |
 | Sidebar | `Sidebar`, `SidebarSection`, `SidebarItem`, `SidebarAccount`, `SkipLink` |
 | Page Header, Topbar | `PageHeader`, `Topbar`, `SystemHealth`, `LanguageSwitch` |
 | Dialog | `Dialog`, `DialogTrigger`, `DialogContent`, `DialogClose` |
 | Alert Dialog | `AlertDialog` |
+| Sheet | `Sheet`, `SheetTrigger`, `SheetContent`, `SheetClose` |
+| Popover | `Popover`, `PopoverTrigger`, `PopoverContent`, `PopoverClose` |
 | Alert | `Alert`, `InlineNote` |
 | Toast | `toast` |
+| Notification Panel | `NotificationPanel` |
 | Dropdown Menu | `DropdownMenu` and its parts |
 | Used by the ones above | `Tooltip`, `Avatar`, `Spinner` |
 
@@ -108,7 +128,8 @@ Different from Figma on purpose:
 
 - Input and Select have no label or help text of their own. Put them in a `Field`, which connects the texts for screen readers.
 - Figma names such as Style=Danger Soft and Size=M are `variant="danger-soft"` and `size="md"`.
-- `Select` has no search. Combobox, for more than eight options, is not built yet.
+- `Select` has no search. For more than eight options, use `Combobox`.
+- People can also type a date in `DatePicker` and `DateRangePicker`, such as 2026-12-11. The panel opens with the calendar button or the down arrow key.
 
 ## Work on the library
 

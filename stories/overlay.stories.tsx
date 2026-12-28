@@ -1,6 +1,6 @@
 import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, fn, screen, userEvent, waitFor } from "storybook/test";
+import { expect, fn, screen, userEvent, waitFor, within } from "storybook/test";
 import {
   Alert,
   AlertDialog,
@@ -20,8 +20,16 @@ import {
   Field,
   IconButton,
   InlineNote,
+  Popover,
+  PopoverClose,
+  PopoverContent,
+  PopoverTrigger,
   Input,
   Select,
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetTrigger,
   TextLink,
   toast,
 } from "../src/index.js";
@@ -325,5 +333,118 @@ export const FilterMenus: Story = {
     // Picking several keeps the menu open.
     await expect(screen.getByRole("menuitemcheckbox", { name: "停車場" })).toBeChecked();
     await expect(canvas.getByText("攝影機（3）")).toBeInTheDocument();
+  },
+};
+
+export const PopoverStory: Story = {
+  name: "Popover",
+  render: () => (
+    <div>
+      <Popover>
+        <PopoverTrigger render={<Button variant="secondary">快速編輯</Button>} />
+        <PopoverContent
+          title="快速編輯"
+          description="按下「套用」後才會生效。"
+          actions={
+            <>
+              <PopoverClose
+                render={
+                  <Button variant="ghost" size="sm">
+                    取消
+                  </Button>
+                }
+              />
+              <PopoverClose render={<Button size="sm">套用</Button>} />
+            </>
+          }
+        >
+          <Field label="名稱">
+            <Input defaultValue="大門" />
+          </Field>
+        </PopoverContent>
+      </Popover>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const button = canvas.getByRole("button", { name: "快速編輯" });
+    await userEvent.click(button);
+    const popover = await screen.findByRole("dialog", { name: "快速編輯" });
+    await expect(popover).toHaveAccessibleDescription("按下「套用」後才會生效。");
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(button).toHaveFocus());
+    await userEvent.click(button);
+    await waitFor(async () => expect(await screen.findByRole("dialog")).toBeVisible());
+    await expect(screen.getByRole("dialog").offsetWidth).toBe(280);
+  },
+};
+
+export const SheetStory: Story = {
+  name: "Sheet",
+  render: () => {
+    const [open, setOpen] = React.useState(false);
+    const [asking, setAsking] = React.useState(false);
+    const [name, setName] = React.useState("");
+    const close = () => {
+      setAsking(false);
+      setOpen(false);
+      setName("");
+    };
+    return (
+      <>
+        <Sheet open={open} onOpenChange={(next) => (!next && name ? setAsking(true) : setOpen(next))}>
+          <SheetTrigger render={<Button>新增人員</Button>} />
+          <SheetContent
+            title="新增人員"
+            subtitle="儲存後立即生效"
+            note={name ? undefined : "還有必填欄位未填寫"}
+            onSubmit={(event) => {
+              event.preventDefault();
+              close();
+            }}
+            footer={
+              <>
+                <SheetClose render={<Button variant="secondary">取消</Button>} />
+                <Button type="submit" disabled={!name}>
+                  儲存
+                </Button>
+              </>
+            }
+          >
+            <Field label="姓名" required>
+              <Input value={name} onChange={(event) => setName(event.currentTarget.value)} required />
+            </Field>
+            {["編號", "部門", "職稱", "電子郵件", "電話", "分機", "備註"].map((label) => (
+              <Field key={label} label={label} optional>
+                <Input />
+              </Field>
+            ))}
+          </SheetContent>
+        </Sheet>
+        <AlertDialog
+          open={asking}
+          onOpenChange={setAsking}
+          title="要放棄變更嗎？"
+          description="你輸入的內容還沒有儲存。"
+          confirmLabel="放棄變更"
+          onConfirm={close}
+        />
+      </>
+    );
+  },
+  play: async ({ canvas }) => {
+    const button = canvas.getByRole("button", { name: "新增人員" });
+    await userEvent.click(button);
+    const sheet = await screen.findByRole("dialog", { name: "新增人員" });
+    const name = within(sheet).getByRole("textbox", { name: /姓名/ });
+    await waitFor(() => expect(name).toHaveFocus());
+    await userEvent.type(name, "王小明");
+    await userEvent.keyboard("{Escape}");
+    const question = await screen.findByRole("alertdialog", { name: "要放棄變更嗎？" });
+    await userEvent.click(within(question).getByRole("button", { name: "取消" }));
+    await waitFor(() => expect(screen.queryByRole("alertdialog")).toBeNull());
+    await expect(name).toHaveValue("王小明");
+    await userEvent.click(within(sheet).getByRole("button", { name: "儲存" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    await waitFor(() => expect(button).toHaveFocus());
   },
 };

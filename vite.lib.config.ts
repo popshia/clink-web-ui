@@ -14,7 +14,8 @@ export default defineConfig({
         copyFileSync("src/styles/fonts.css", "dist/fonts.css");
         // Tailwind skips node_modules, so the theme points it to the components.
         const theme = readFileSync("src/styles/theme.css", "utf8");
-        writeFileSync("dist/theme.css", `${theme}\n/* Lets Tailwind find the classes that the components use. */\n@source ".";\n`);
+        const animation = readFileSync("src/styles/animation.css", "utf8");
+        writeFileSync("dist/theme.css", `${theme}\n${animation}\n/* Lets Tailwind find the classes that the components use. */\n@source ".";\n`);
       },
     },
   ],

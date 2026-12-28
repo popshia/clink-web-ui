@@ -1,0 +1,13 @@
+/* Movement that Figma cannot show. Added to dist/theme.css by the build. */
+@theme {
+  --animate-indeterminate: indeterminate 1.6s ease-in-out infinite;
+
+  @keyframes indeterminate {
+    from {
+      left: -40%;
+    }
+    to {
+      left: 100%;
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
   "name": "@c-link/webui",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "C-LINK WebUI components for React, built from the C-LINK WebUI Figma library",
   "repository": {
@@ -48,6 +48,7 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^1.96.0",
+    "react-day-picker": "^10.0.3",
     "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {

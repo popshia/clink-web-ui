@@ -7,15 +7,25 @@ import { createRoot } from "react-dom/client";
 import { composeStories } from "@storybook/react-vite";
 import { Select, TextLink, ToggleGroup, ToggleGroupItem, WebUIProvider } from "../src/index.js";
 import * as button from "../stories/button.stories.js";
+import * as choices from "../stories/choices.stories.js";
 import * as data from "../stories/data.stories.js";
+import * as display from "../stories/display.stories.js";
 import * as example from "../stories/example.stories.js";
 import * as form from "../stories/form.stories.js";
 import * as navigation from "../stories/navigation.stories.js";
 import * as overlay from "../stories/overlay.stories.js";
+import * as pickers from "../stories/pickers.stories.js";
 import "./preview.css";
 
 // Examples that open something by themselves, or repeat another one.
-const hidden = ["Dialog, long content", "Dropdown Menu, filters", "Select, open", "Sidebar, account menu", "Primary"];
+const hidden = [
+  "Dialog, long content",
+  "Dropdown Menu, filters",
+  "Select, open",
+  "Combobox, open",
+  "Sidebar, account menu",
+  "Primary",
+];
 
 // composeStories reports the export key as the name, so read the written name from the module.
 function examples(module: Parameters<typeof composeStories>[0]) {
@@ -31,7 +41,10 @@ function examples(module: Parameters<typeof composeStories>[0]) {
 const groups = [
   { id: "buttons", title: "Button", stories: examples(button) },
   { id: "forms", title: "Forms", stories: examples(form) },
+  { id: "choices", title: "More form controls", stories: examples(choices) },
+  { id: "pickers", title: "Search and dates", stories: examples(pickers) },
   { id: "data", title: "Badge, Table and Pagination", stories: examples(data) },
+  { id: "display", title: "Numbers, progress and views", stories: examples(display) },
   { id: "navigation", title: "Navigation", stories: examples(navigation) },
   { id: "overlays", title: "Dialogs, messages and menus", stories: examples(overlay) },
 ];
