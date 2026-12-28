@@ -9,7 +9,9 @@ import { dialogBackdrop, dialogPopup } from "./dialog.js";
 export interface AlertDialogProps {
   /** The button that opens it, usually a `danger-soft` Button. Leave it out when you control `open`. */
   trigger?: React.ReactElement;
+  /** Set it to control the dialog yourself, together with `onOpenChange`. */
   open?: boolean;
+  /** Called when the dialog opens or closes. */
   onOpenChange?: (open: boolean) => void;
   /** `danger` for deleting or anything that affects other people. */
   tone?: "danger" | "default";
@@ -21,6 +23,7 @@ export interface AlertDialogProps {
   icon?: React.ReactNode;
   /** Repeats the verb, such as 永久刪除. */
   confirmLabel?: string;
+  /** The button that changes nothing. Left out, it says 取消 or Cancel. */
   cancelLabel?: string;
   /**
    * Runs the action. If it returns a promise, the button shows a spinner until

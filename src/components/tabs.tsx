@@ -9,6 +9,7 @@ const VariantContext = React.createContext<Variant>("line");
 export interface TabsProps extends Omit<BaseTabs.Root.Props, "className" | "onValueChange" | "orientation"> {
   /** `pill` is for tabs inside a card or panel. */
   variant?: Variant;
+  /** Called with the value of the tab people open. */
   onValueChange?: (value: string) => void;
   className?: string;
 }
@@ -32,6 +33,7 @@ export interface TabsListProps extends Omit<BaseTabs.List.Props, "className"> {
   className?: string;
 }
 
+/** The row of tabs. Holds the Tabs. */
 export function TabsList({ className, ...props }: TabsListProps) {
   const variant = React.useContext(VariantContext);
   return (
@@ -81,6 +83,7 @@ export function Tab({ className, ...props }: TabProps) {
 }
 
 export interface TabPanelProps extends Omit<BaseTabs.Panel.Props, "className" | "value"> {
+  /** The `value` of the Tab it belongs to. */
   value: string;
   className?: string;
 }

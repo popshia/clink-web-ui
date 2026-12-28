@@ -6,7 +6,9 @@ import { useMessages } from "../lib/messages.js";
 
 export interface InputOTPProps
   extends Omit<OTPField.Root.Props, "className" | "children" | "length" | "onValueChange" | "onValueComplete" | "render"> {
+  /** How many characters the code has. */
   length?: number;
+  /** Called after every change, with the characters typed so far. */
   onValueChange?: (value: string) => void;
   /** Called when every box is filled, also after pasting. Check the code here. */
   onValueComplete?: (value: string) => void;

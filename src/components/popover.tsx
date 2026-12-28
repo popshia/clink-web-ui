@@ -15,18 +15,24 @@ export const PopoverTrigger = BasePopover.Trigger;
 export const PopoverClose = BasePopover.Close;
 
 export interface PopoverContentProps extends Omit<BasePopover.Popup.Props, "className" | "title"> {
+  /** The heading of the panel. */
   title?: React.ReactNode;
+  /** One or two lines below the title. */
   description?: React.ReactNode;
   /** One or two small buttons at the bottom, on the right. */
   actions?: React.ReactNode;
   /** 280px or 360px wide. */
   size?: "sm" | "md";
+  /** The side of the button where the panel opens. It moves when there is no room. */
   side?: BasePopover.Positioner.Props["side"];
+  /** Which edge of the button the panel lines up with. */
   align?: BasePopover.Positioner.Props["align"];
+  /** The space between the button and the panel, in px. */
   sideOffset?: number;
   className?: string;
 }
 
+/** The panel that opens, with a title, a body and actions. */
 export function PopoverContent({
   title,
   description,

@@ -10,15 +10,21 @@ import { checkboxBox } from "./checkbox.js";
 import type { SelectOption } from "./select.js";
 
 interface SharedProps<Value extends string> {
+  /** The list to pick from. Typing filters it by label. */
   options: readonly SelectOption<Value>[];
+  /** Shown while the field is empty. */
   placeholder?: string;
+  /** Turns the field off. */
   disabled?: boolean;
+  /** Shows the value, but people cannot change it. */
   readOnly?: boolean;
+  /** Something must be picked before the form can be sent. */
   required?: boolean;
   /** Shows the error border. Inside a Field, set `error` on the Field instead. */
   invalid?: boolean;
   /** The name used when a form is submitted. */
   name?: string;
+  /** The id of the field. A Field sets it for you. */
   id?: string;
   /** Needed when the Combobox is not inside a Field. */
   "aria-label"?: string;
@@ -28,7 +34,9 @@ interface SharedProps<Value extends string> {
 
 interface SingleProps<Value extends string> extends SharedProps<Value> {
   multiple?: false;
+  /** The value picked. Set it to control the field yourself. */
   value?: Value | null;
+  /** The value picked at the start. */
   defaultValue?: Value | null;
   /** `null` when people empty the field. */
   onValueChange?: (value: Value | null) => void;

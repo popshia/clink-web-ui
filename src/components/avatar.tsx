@@ -8,7 +8,9 @@ const sizes = {
 };
 
 export interface AvatarProps extends Omit<React.ComponentProps<"span">, "children"> {
+  /** The person's name. Its first character is shown. */
   name: string;
+  /** 24, 32 or 40px. */
   size?: keyof typeof sizes;
 }
 

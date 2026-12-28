@@ -1,0 +1,65 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { TextTable } from "../../blocks";
+
+<Meta title="Getting started/Your own styles" />
+
+# Your own styles
+
+Most pages need only the components and some layout around them. When you need more, start with a prop, then `className`, then a part of your own.
+
+## Change one component
+
+`className` adds classes to a component. It is for width, spacing and place on the page:
+
+```tsx
+<Button className="w-full">儲存</Button>
+<Input className="max-w-80" />
+```
+
+With Tailwind, your class replaces the one inside the component that sets the same thing. Leave colors, heights and text styles as they are, so the same button looks the same everywhere. If a component needs another look in more than one place, change it in Figma first.
+
+## Change the element
+
+Many components take `render`, the element they should become. Use it for your router's link, or to open a menu from your own button:
+
+```tsx
+<TextLink render={<Link to="/orders" />}>查看訂單</TextLink>
+
+<DropdownMenuTrigger render={<Button variant="secondary">匯出</Button>} />
+```
+
+## Build your own part
+
+Use the classes of the library. They follow the theme and the brand:
+
+<TextTable
+  head={["For", "Classes", "Where to find them"]}
+  rows={[
+    ["Colors", "`bg-bg-surface`, `text-text-secondary`, `border-border-default`", "Foundations, Color"],
+    ["Text", "`type-heading-h2`, `type-body-default`", "Foundations, Typography"],
+    ["Corners and shadows", "`rounded-lg`, `shadow-card`", "Foundations, Spacing and effects"],
+  ]}
+/>
+
+`cn` joins classes and lets the last one win. It knows the classes of the library, which other tools of this kind don't:
+
+```tsx
+import * as React from "react";
+import { cn } from "@c-link/webui";
+
+export function Panel({ className, ...props }: React.ComponentProps<"section">) {
+  return <section className={cn("rounded-lg bg-bg-surface p-5 shadow-card", className)} {...props} />;
+}
+```
+
+## Wrap a component
+
+The types of the props are exported, such as `ButtonProps` and `SelectOption`:
+
+```tsx
+import { Button, type ButtonProps } from "@c-link/webui";
+
+export function SaveButton(props: Omit<ButtonProps, "children">) {
+  return <Button {...props}>儲存</Button>;
+}
+```

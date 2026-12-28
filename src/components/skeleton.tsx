@@ -23,6 +23,7 @@ export function SkeletonGroup({ label, children, ...props }: SkeletonGroupProps)
 const bar = "block bg-bg-pressed animate-pulse motion-reduce:animate-none";
 
 export interface SkeletonProps extends Omit<React.ComponentProps<"div">, "children"> {
+  /** The shape of the content that loads. */
   type?: "text" | "avatar" | "image" | "table-row" | "card";
 }
 

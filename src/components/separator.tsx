@@ -2,6 +2,7 @@ import * as React from "react";
 import { cn } from "../lib/cn.js";
 
 export interface SeparatorProps extends Omit<React.ComponentProps<"div">, "children"> {
+  /** A line across, or a line from top to bottom. */
   direction?: "horizontal" | "vertical";
   /** A word in the middle of a horizontal line, such as 或. */
   label?: React.ReactNode;

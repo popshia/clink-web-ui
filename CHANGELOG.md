@@ -2,6 +2,12 @@
 
 Until version 1.0.0, a new release can change how a component is used. This page says so when it does.
 
+## Next release
+
+**Changed**
+
+- Your editor now explains every prop when you point at it. How the components look and work stays the same.
+
 ## 0.4.0
 
 The last 9 components. Every component of the Figma library now has a React version.

@@ -7,6 +7,7 @@ import { Spinner } from "./spinner.js";
 export interface MarkerProps extends React.ComponentProps<"div"> {
   /** `working`: a short task that is still going on. `separator`: a new day or topic. */
   type?: "status" | "working" | "separator" | "bordered";
+  /** Replaces the icon of `status` and `bordered`. */
   icon?: React.ReactNode;
   /** One short line. */
   children: React.ReactNode;

@@ -15,11 +15,15 @@ const navFocus = "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-
 export interface SidebarProps extends Omit<React.ComponentProps<"aside">, "children"> {
   /** The product icon, such as `<ScanFace />`. */
   logo: React.ReactNode;
+  /** The name of the product. */
   product: React.ReactNode;
   /** A dim note after the product name, such as v1.0.0. */
   version?: React.ReactNode;
+  /** Shows only the icons. Set it to control it yourself, together with `onCollapsedChange`. */
   collapsed?: boolean;
+  /** Shows only the icons at the start. */
   defaultCollapsed?: boolean;
+  /** Called when people press the button that collapses it. */
   onCollapsedChange?: (collapsed: boolean) => void;
   /** The account at the bottom, usually a SidebarAccount. */
   account?: React.ReactNode;
@@ -121,9 +125,11 @@ export function Sidebar({
 export interface SidebarSectionProps {
   /** The name of this group of pages. Leave it out for a group without a name. */
   label?: string;
+  /** SidebarItems. */
   children: React.ReactNode;
 }
 
+/** A group of pages in the Sidebar, with an optional name. */
 export function SidebarSection({ label, children }: SidebarSectionProps) {
   const collapsed = React.useContext(CollapsedContext);
   const labelId = React.useId();
@@ -145,6 +151,7 @@ export function SidebarSection({ label, children }: SidebarSectionProps) {
 }
 
 export interface SidebarItemProps extends Omit<useRender.ComponentProps<"a">, "children"> {
+  /** The icon of the page. When the Sidebar is collapsed, only this shows. */
   icon: React.ReactNode;
   /** The name of the page. It matches the title in the Page Header. */
   label: string;
@@ -206,7 +213,9 @@ export function SidebarItem({ icon, label, active, count, render, className, ...
 }
 
 export interface SidebarAccountProps {
+  /** The person's name. */
   name: string;
+  /** A line below the name, such as 管理員. */
   role?: string;
   /** A second line in the menu, such as the last sign-in time. */
   meta?: React.ReactNode;

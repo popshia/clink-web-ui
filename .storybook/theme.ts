@@ -1,4 +1,5 @@
 import { create } from "storybook/theming/create";
+import { version } from "../package.json";
 
 const fonts = {
   fontBase: '"Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif',
@@ -10,7 +11,7 @@ export const themes = {
   light: create({
     base: "light",
     ...fonts,
-    brandTitle: "C-LINK WebUI",
+    brandTitle: `C-LINK WebUI ${version}`,
     brandUrl: "./",
     brandTarget: "_self",
     colorPrimary: "#4e727e",
@@ -30,7 +31,7 @@ export const themes = {
   dark: create({
     base: "dark",
     ...fonts,
-    brandTitle: "C-LINK WebUI",
+    brandTitle: `C-LINK WebUI ${version}`,
     brandUrl: "./",
     brandTarget: "_self",
     colorPrimary: "#87abb7",

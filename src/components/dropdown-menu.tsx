@@ -13,13 +13,18 @@ export const DropdownMenu = Menu.Root;
 export const DropdownMenuTrigger = Menu.Trigger;
 
 export interface DropdownMenuContentProps extends Omit<Menu.Popup.Props, "className"> {
+  /** The side of the button where the menu opens. It moves when there is no room. */
   side?: Menu.Positioner.Props["side"];
+  /** Which edge of the button the menu lines up with. */
   align?: Menu.Positioner.Props["align"];
+  /** The space between the button and the menu, in px. */
   sideOffset?: number;
+  /** Moves the menu along the edge of the button, in px. */
   alignOffset?: number;
   className?: string;
 }
 
+/** The menu that opens. Holds the items. */
 export function DropdownMenuContent({
   side = "bottom",
   align = "start",

@@ -9,6 +9,7 @@ export interface CollapsibleProps extends Omit<BaseCollapsible.Root.Props, "clas
   title: string;
   /** What stays visible while it is closed, such as the newest version. */
   preview?: React.ReactNode;
+  /** Called when it opens or closes. */
   onOpenChange?: (open: boolean) => void;
   className?: string;
 }

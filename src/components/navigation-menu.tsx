@@ -14,6 +14,7 @@ export interface NavigationMenuProps {
   /** Says which navigation it is, such as 主要導覽. */
   "aria-label": string;
   className?: string;
+  /** NavigationMenuItems. */
   children: React.ReactNode;
 }
 
@@ -34,6 +35,7 @@ export function NavigationMenu({ className, children, ...props }: NavigationMenu
 }
 
 export interface NavigationMenuItemProps {
+  /** The name of the page or group. */
   label: string;
   /** Opens a page. Leave it out for an item with a panel. */
   href?: string;
@@ -45,6 +47,7 @@ export interface NavigationMenuItemProps {
   children?: React.ReactNode;
 }
 
+/** One entry in the bar: a link, or a button that opens a panel with links. */
 export function NavigationMenuItem({ label, href, render, current, children }: NavigationMenuItemProps) {
   return (
     <BaseNavigationMenu.Item>
@@ -79,12 +82,17 @@ export function NavigationMenuItem({ label, href, render, current, children }: N
 }
 
 export interface NavigationMenuLinkProps {
+  /** The name of the page. */
   title: string;
+  /** One line about the page. */
   description?: string;
+  /** An icon at the start. */
   icon?: React.ReactNode;
+  /** Where the link goes. */
   href?: string;
   /** Your router's link. */
   render?: React.ReactElement<Record<string, unknown>>;
+  /** Marks the page people are on. */
   current?: boolean;
 }
 

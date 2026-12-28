@@ -11,6 +11,7 @@ const tones = {
 export interface ProgressProps {
   /** 0 to 100, or `null` when nobody knows how long it takes. */
   value: number | null;
+  /** The color of the bar. */
   tone?: keyof typeof tones;
   /** Read by screen readers, such as "匯出進度". */
   label: string;

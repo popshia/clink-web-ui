@@ -15,7 +15,9 @@ export const DrawerTrigger = BaseDrawer.Trigger;
 export const DrawerClose = BaseDrawer.Close;
 
 export interface DrawerContentProps {
+  /** Says the task, such as 篩選. */
   title: React.ReactNode;
+  /** One line below the title. */
   description?: React.ReactNode;
   /** `tall` is for a form or a list. */
   size?: "compact" | "tall";
@@ -25,9 +27,11 @@ export interface DrawerContentProps {
    */
   footer: React.ReactNode;
   className?: string;
+  /** The body. It scrolls when it is too high. */
   children?: React.ReactNode;
 }
 
+/** The panel at the bottom, with a title, a body and a footer. */
 export function DrawerContent({
   title,
   description,

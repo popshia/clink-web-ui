@@ -2,7 +2,9 @@ import * as React from "react";
 import { cn } from "../lib/cn.js";
 import { useMessages } from "../lib/messages.js";
 
+/** One name and value in `items` of the DescriptionList. */
 export interface DescriptionListItem {
+  /** The name of the value. */
   label: string;
   /** An empty value shows a dash. */
   value?: React.ReactNode;
@@ -11,6 +13,7 @@ export interface DescriptionListItem {
 }
 
 export interface DescriptionListProps extends Omit<React.ComponentProps<"dl">, "children"> {
+  /** The names and values, in order. */
   items: readonly DescriptionListItem[];
   /** `columns` is for pages with room and more than six values. */
   layout?: "rows" | "columns";

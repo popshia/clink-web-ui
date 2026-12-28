@@ -5,8 +5,11 @@ import { useMessages } from "../lib/messages.js";
 import { Button } from "./button.js";
 import { Textarea } from "./textarea.js";
 
+/** One question in `questions` of the Questionnaire. */
 export interface Question {
+  /** A unique name. The answers use it as their key. */
   id: string;
+  /** The question itself. */
   title: string;
   /** One line of help, such as 選一個最接近的答案。 */
   hint?: string;
@@ -26,7 +29,9 @@ export interface Question {
 export type Answers = Record<string, string | string[]>;
 
 export interface QuestionnaireProps {
+  /** The questions, in order. */
   questions: readonly Question[];
+  /** Answers that are already there, by question id. */
   defaultAnswers?: Answers;
   /** Called after the last question. */
   onComplete: (answers: Answers) => void;

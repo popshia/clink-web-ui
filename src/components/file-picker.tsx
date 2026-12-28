@@ -26,6 +26,7 @@ export interface FilePickerProps {
   hint?: React.ReactNode;
   /** An icon for the chosen file, such as `<FileSpreadsheet />`. */
   icon?: React.ReactNode;
+  /** Turns the area off. */
   disabled?: boolean;
   /** Needed when the File Picker is not inside a Field. */
   "aria-label"?: string;

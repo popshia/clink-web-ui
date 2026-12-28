@@ -4,6 +4,7 @@ import { cn } from "../lib/cn.js";
 export interface KbdProps extends Omit<React.ComponentProps<"span">, "children"> {
   /** One key, such as `Esc`, or keys joined with a plus, such as `Ctrl+K`. */
   keys: string;
+  /** 20 or 24px high. */
   size?: "sm" | "md";
 }
 

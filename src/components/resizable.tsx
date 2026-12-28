@@ -5,6 +5,7 @@ import { cn } from "../lib/cn.js";
 import { useMessages } from "../lib/messages.js";
 
 export interface ResizableProps extends Omit<React.ComponentProps<"div">, "children"> {
+  /** Side by side, or below each other. */
   direction?: "horizontal" | "vertical";
   /** The size of the first panel, in percent. A double click on the handle goes back to it. */
   defaultSize?: number;
@@ -14,6 +15,7 @@ export interface ResizableProps extends Omit<React.ComponentProps<"div">, "child
   max?: number;
   /** Remembers the size in this browser under this name. */
   storageKey?: string;
+  /** Called with the new size of the first panel, in percent. */
   onSizeChange?: (size: number) => void;
   /** Says what the handle changes, such as 清單寬度. */
   label?: string;

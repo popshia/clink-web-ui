@@ -5,6 +5,7 @@ import { cn } from "../lib/cn.js";
 export interface ScrollAreaProps extends Omit<React.ComponentProps<"div">, "ref"> {
   /** Says what scrolls. Needed, because keyboards can move the focus to it. */
   "aria-label": string;
+  /** The direction in which the content scrolls. */
   scrollbar?: "vertical" | "horizontal";
   /** The box around it. Leave it out inside something that already has one. */
   frame?: boolean;

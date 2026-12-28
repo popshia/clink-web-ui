@@ -3,6 +3,8 @@ import tailwindcss from "@tailwindcss/vite";
 import type { StorybookConfig } from "@storybook/react-vite";
 import { mergeConfig } from "vite";
 import { propsPlugin } from "../docs/props.js";
+import { storyCodePlugin } from "../docs/story-code.js";
+import { textVersionPlugin } from "../docs/text-version.js";
 
 const root = path.resolve(import.meta.dirname, "..");
 
@@ -24,7 +26,7 @@ export default {
       method: "alphabetical",
       order: [
         "Getting started",
-        ["Overview", "Install", "Colors and brands", "Languages", "Patterns", "Components", "What changed"],
+        ["Overview", "Install", "Your own styles", "Colors and brands", "Languages", "Patterns", "Components", "What changed"],
         "Foundations",
         ["Color", "Brand palettes", "Typography", "Spacing and effects", "Icons"],
         // The order of the Figma library.
@@ -44,7 +46,7 @@ export default {
   ],
   viteFinal: (config) =>
     mergeConfig(config, {
-      plugins: [tailwindcss(), propsPlugin()],
+      plugins: [tailwindcss(), propsPlugin(), storyCodePlugin(), textVersionPlugin()],
       // The code on the pages imports the package by name, as an app does.
       resolve: {
         alias: [

@@ -8,6 +8,7 @@ import { useMessages } from "../lib/messages.js";
 export const FieldDisabledContext = React.createContext(false);
 
 export interface FieldProps extends Omit<BaseField.Root.Props, "className" | "invalid" | "children"> {
+  /** The name of the control. Clicking it moves the focus there. */
   label: React.ReactNode;
   /** One sentence of help. Leave it out when the label says enough. */
   description?: React.ReactNode;

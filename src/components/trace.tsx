@@ -72,6 +72,7 @@ export interface TraceLineProps {
   title: string;
   /** What came out of it, such as 3 個結果. For a failed step, say what happened. */
   detail?: string;
+  /** How this step went. */
   state?: "done" | "running" | "waiting" | "failed";
   /** Stands for the kind of step, such as `<Search />`. */
   icon?: React.ReactNode;

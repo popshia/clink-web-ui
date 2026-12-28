@@ -82,6 +82,7 @@ export interface ButtonProps extends BaseButtonProps {
    * confirmation. `danger`: the final delete button inside it.
    */
   variant?: "primary" | "secondary" | "ghost" | "danger" | "danger-soft";
+  /** 28, 36 or 44px high. */
   size?: "sm" | "md" | "lg";
   /** An icon before the label, such as `<Plus />`. It is sized for you. */
   icon?: React.ReactNode;
@@ -161,12 +162,15 @@ const iconButton = cva(
 export interface IconButtonProps extends Omit<BaseButtonProps, "aria-label" | "children"> {
   /** Says what the button does. Read by screen readers and shown in the tooltip. */
   label: string;
+  /** `secondary` has a border. */
   variant?: "ghost" | "secondary";
+  /** 28, 36 or 44px wide and high. */
   size?: "sm" | "md" | "lg";
   /** For a button that stays on, such as a view that is open. */
   selected?: boolean;
   /** Set to false only when the same words are already visible beside the button. */
   tooltip?: boolean;
+  /** The side of the button where the tooltip opens. */
   tooltipSide?: TooltipProps["side"];
   /** The icon, such as `<Pencil />`. */
   children: React.ReactNode;
@@ -202,6 +206,7 @@ export function IconButton({
 }
 
 export interface TextLinkProps extends useRender.ComponentProps<"a"> {
+  /** `sm` has a smaller icon with `external`. The text stays the same. */
   size?: "sm" | "md";
   /** Shows the "opens in a new tab" icon and opens the link in a new tab. */
   external?: boolean;

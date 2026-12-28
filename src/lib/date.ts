@@ -1,7 +1,9 @@
 /** Dates in the browser's time zone, written the way C-LINK screens write them: 2026-12-11 09:00. */
 
 export interface DateRange {
+  /** The first day. */
   from: Date;
+  /** The last day. */
   to: Date;
 }
 

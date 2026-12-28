@@ -7,8 +7,11 @@ import { IconButton } from "./button.js";
 import { Tooltip } from "./tooltip.js";
 
 export interface PromptInputProps {
+  /** The text. Set it to control the field yourself. */
   value?: string;
+  /** The text at the start. */
   defaultValue?: string;
+  /** Called after every change. */
   onValueChange?: (value: string) => void;
   /**
    * Sends the text. Return a promise that ends once the message is accepted:
@@ -17,6 +20,7 @@ export interface PromptInputProps {
   onSend: (text: string) => void | boolean | Promise<void | boolean>;
   /** The assistant is answering: Send becomes Stop. People can keep typing. */
   answering?: boolean;
+  /** Stops the answer. People press it while `answering` is on. */
   onStop?: () => void;
   /** Attachments, above the text. With files, people can send without text. */
   files?: React.ReactNode;
@@ -28,8 +32,11 @@ export interface PromptInputProps {
   tools?: React.ReactNode;
   /** Replaces the reminder to check important facts. `null` hides it. */
   note?: React.ReactNode;
+  /** Shown while the field is empty. */
   placeholder?: string;
+  /** Turns the field and its buttons off. */
   disabled?: boolean;
+  /** Moves the focus here when the page opens. Only on a page made for the chat. */
   autoFocus?: boolean;
   className?: string;
 }

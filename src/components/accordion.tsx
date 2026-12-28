@@ -38,10 +38,12 @@ export function Accordion({ variant = "plain", multiple = true, onValueChange, c
 export interface AccordionItemProps extends Omit<BaseAccordion.Item.Props, "className" | "title"> {
   /** Used in `value` and `defaultValue` of the Accordion. */
   value: string;
+  /** The question or the name of the block. It stays visible. */
   title: React.ReactNode;
   className?: string;
 }
 
+/** One block with a title that opens and closes. */
 export function AccordionItem({ title, className, children, ...props }: AccordionItemProps) {
   const bordered = React.useContext(BorderedContext);
   return (

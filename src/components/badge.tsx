@@ -31,6 +31,7 @@ export type TagColor = keyof typeof tagDot;
 export interface BadgeProps extends Omit<React.ComponentProps<"span">, "color"> {
   /** Give each category one color and keep it everywhere. */
   color?: TagColor;
+  /** The colored dot before the text. */
   dot?: boolean;
 }
 
@@ -52,6 +53,7 @@ const statusDot = {
 };
 
 export interface StatusProps extends React.ComponentProps<"span"> {
+  /** The color of the dot. Say the same in the text. */
   type: keyof typeof statusDot;
 }
 

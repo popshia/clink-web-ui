@@ -33,11 +33,15 @@ interface SharedProps {
   max?: Date;
   /** Shown while the field is empty. It says the format, because people can also type. */
   placeholder?: string;
+  /** Turns the field off. */
   disabled?: boolean;
+  /** Shows the value, but people cannot change it. */
   readOnly?: boolean;
+  /** A date must be picked before the form can be sent. */
   required?: boolean;
   /** Shows the error border. Inside a Field, set `error` on the Field instead. */
   invalid?: boolean;
+  /** The id of the field. A Field sets it for you. */
   id?: string;
   /** Needed when the picker is not inside a Field. */
   "aria-label"?: string;
@@ -144,7 +148,9 @@ const inside = (date: Date, min: Date | undefined, max: Date | undefined) =>
   (!min || startOfDay(date) >= startOfDay(min)) && (!max || startOfDay(date) <= startOfDay(max));
 
 export interface DatePickerProps extends SharedProps {
+  /** The date picked. Set it to control the field yourself. */
   value?: Date | null;
+  /** The date picked at the start. */
   defaultValue?: Date | null;
   /** Called when people press Apply or Clear, or finish typing. Without `showTime` the time is 00:00. */
   onValueChange?: (value: Date | null) => void;
@@ -232,7 +238,9 @@ export function DatePicker({
 }
 
 export interface DateRangePickerProps extends SharedProps {
+  /** The first and last day picked. Set it to control the field yourself. */
   value?: DateRange | null;
+  /** The range picked at the start. */
   defaultValue?: DateRange | null;
   /**
    * Called when people press Apply or finish typing. With `showTime`, `to` is

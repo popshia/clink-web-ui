@@ -93,8 +93,11 @@ interface SharedProps {
 }
 
 interface SingleProps extends SharedProps {
+  /** How many days people pick: one, several, or a first and last day. */
   type?: "single";
+  /** What is picked, `null` for nothing. Keep it in your state. */
   value: Date | null;
+  /** Called when people pick a day. */
   onValueChange: (value: Date) => void;
 }
 

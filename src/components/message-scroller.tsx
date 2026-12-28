@@ -6,6 +6,7 @@ import { useMessages } from "../lib/messages.js";
 import { Button } from "./button.js";
 import { Spinner } from "./spinner.js";
 
+/** What `ref` of the MessageScroller gives you. */
 export interface MessageScrollerHandle {
   /** Call it after the person sends a message. */
   scrollToNewest: () => void;
@@ -149,9 +150,11 @@ export function MessageScroller({
 export interface MessageScrollerEmptyProps {
   /** A greeting, such as 想知道什麼？ */
   title: React.ReactNode;
+  /** Replaces the icon above the greeting. */
   icon?: React.ReactNode;
   /** A few questions to start with. */
   suggestions?: readonly string[];
+  /** Called with the question people click. Send it, or put it in the PromptInput. */
   onSuggestionClick?: (suggestion: string) => void;
 }
 

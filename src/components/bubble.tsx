@@ -46,7 +46,9 @@ export function Bubble({ variant = "neutral", side = "start", reactions, classNa
 export type Reaction = "up" | "down" | null;
 
 export interface BubbleReactionsProps extends Omit<React.ComponentProps<"div">, "children" | "defaultValue"> {
+  /** The answer picked: `up`, `down` or `null` for none. Set it to control it yourself. */
   value?: Reaction;
+  /** The answer picked at the start. */
   defaultValue?: Reaction;
   /** Gets `null` when people take their answer back. */
   onValueChange?: (value: Reaction) => void;

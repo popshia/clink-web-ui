@@ -7,7 +7,9 @@ export interface LabelProps extends React.ComponentProps<"label"> {
   required?: boolean;
   /** Shows "(optional)". Mark whichever is rarer in the form, not both. */
   optional?: boolean;
+  /** Shows the color of a control that is off. */
   disabled?: boolean;
+  /** Shows the error color. */
   invalid?: boolean;
 }
 

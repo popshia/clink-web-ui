@@ -2,13 +2,26 @@
 import * as React from "react";
 import { Story, type Of } from "@storybook/addon-docs/blocks";
 import allProps from "virtual:props";
+import storyCode from "virtual:story-code";
 import { Button } from "../src/index.js";
-import { Check, ExternalLink, X } from "../src/icons.js";
+import { Check, ChevronDown, ExternalLink, X } from "../src/icons.js";
 import { Code, DocsTable, Heading, InlineCode, Link, Paragraph, Rich, Subheading, Td, Th, Title } from "./blocks.js";
 import { componentLink, figmaLink, guidance, hasPage, pageLink, slug } from "./guidance.js";
+import { usedTypes } from "./used-types.js";
 
 const examples = import.meta.glob<{ default: React.ComponentType }>("./examples/*.tsx", { eager: true });
 const code = import.meta.glob<string>("./examples/*.tsx", { eager: true, query: "?raw", import: "default" });
+
+const stories = import.meta.glob<Record<string, unknown>>("../stories/*.stories.tsx", { eager: true });
+
+/** The code of a story, found by the story itself. */
+function codeOf(story: Of) {
+  for (const [file, exports] of Object.entries(stories)) {
+    const name = Object.keys(exports).find((key) => exports[key] === story);
+    if (name) return storyCode[`${file.slice("../stories/".length, -".stories.tsx".length)}/${name}`];
+  }
+  return undefined;
+}
 
 const linked = guidance.filter((component) => hasPage(component.name));
 // Names without a page count too, so that "Prompt Input" doesn't become a link to Input.
@@ -58,6 +71,29 @@ function Preview({ children }: { children: React.ReactNode }) {
   return <div className="sb-unstyled overflow-x-auto bg-bg-canvas p-6">{children}</div>;
 }
 
+/** The code of a variant, closed at first so that the variants stay easy to compare. */
+function MoreCode({ title, code }: { title: string; code: string }) {
+  const [open, setOpen] = React.useState(false);
+  const id = React.useId();
+  return (
+    <div className="border-t border-border-default bg-bg-surface">
+      <Button
+        size="sm"
+        variant="ghost"
+        className="m-1.5"
+        icon={<ChevronDown className={open ? "rotate-180" : undefined} />}
+        aria-expanded={open}
+        aria-controls={id}
+        aria-label={`${open ? "Hide" : "Show"} code: ${title}`}
+        onClick={() => setOpen(!open)}
+      >
+        {open ? "Hide code" : "Show code"}
+      </Button>
+      <div id={id}>{open && <Code code={code} className="my-0 rounded-none border-0 border-t" />}</div>
+    </div>
+  );
+}
+
 function PropsTable({ name }: { name: string }) {
   const { description, props } = allProps[name]!;
   return (
@@ -99,14 +135,6 @@ function PropsTable({ name }: { name: string }) {
   );
 }
 
-/** Types that the options use and that have fields of their own, such as SelectOption. Messages is too long to list. */
-function usedTypes(api: string[]) {
-  const text = api.flatMap((name) => allProps[name]!.props.map((prop) => prop.type)).join(" ");
-  return Object.keys(allProps).filter(
-    (name) => name !== "Messages" && !api.includes(name) && allProps[name]!.props.length > 0 && new RegExp(`\\b${name}\\b`).test(text),
-  );
-}
-
 export interface ComponentPageProps {
   /** The name of the page in Figma. */
   name: string;
@@ -135,6 +163,8 @@ export function ComponentPage({ name, api, examples: more = {} }: ComponentPageP
         {[
           ["Design in Figma", figmaLink(component.figma)],
           ["Source code", `https://github.com/popshia/clink-web-ui/blob/main/${allProps[api[0]!]!.file}`],
+          ["Markdown", `./llms/${slug(name)}.md`],
+          ["Report a problem", `https://github.com/popshia/clink-web-ui/issues/new?title=${encodeURIComponent(`${name}: `)}`],
         ].map(([label, href]) => (
           <Button
             key={label}
@@ -174,16 +204,20 @@ export function ComponentPage({ name, api, examples: more = {} }: ComponentPageP
       </div>
 
       {Object.keys(more).length > 0 && <Heading>Variants and states</Heading>}
-      {Object.entries(more).map(([title, story]) => (
-        <figure key={title} className="sb-unstyled my-4 overflow-hidden rounded-lg border border-border-default">
-          <figcaption className="border-b border-border-default bg-bg-surface px-4 py-2.5 type-body-small-strong text-text-secondary">
-            {title}
-          </figcaption>
-          <Preview>
-            <Story of={story} />
-          </Preview>
-        </figure>
-      ))}
+      {Object.entries(more).map(([title, story]) => {
+        const text = codeOf(story);
+        return (
+          <figure key={title} className="sb-unstyled my-4 overflow-hidden rounded-lg border border-border-default">
+            <figcaption className="border-b border-border-default bg-bg-surface px-4 py-2.5 type-body-small-strong text-text-secondary">
+              {title}
+            </figcaption>
+            <Preview>
+              <Story of={story} />
+            </Preview>
+            {text && <MoreCode title={title} code={text} />}
+          </figure>
+        );
+      })}
 
       <Heading>Props</Heading>
       <Paragraph className="type-body-default">
@@ -191,7 +225,7 @@ export function ComponentPage({ name, api, examples: more = {} }: ComponentPageP
         <InlineCode>id</InlineCode> and <InlineCode>onClick</InlineCode>, also work where they make sense. They are not
         in the tables.
       </Paragraph>
-      {[...api, ...usedTypes(api)].map((entry) => (
+      {[...api, ...usedTypes(allProps, api)].map((entry) => (
         <PropsTable key={entry} name={entry} />
       ))}
 

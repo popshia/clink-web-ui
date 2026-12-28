@@ -7,31 +7,44 @@ import { useMessages } from "../lib/messages.js";
 import { popupItem, popupSurface } from "../lib/popup.js";
 import { tagDot, type TagColor } from "./badge.js";
 
+/** One option in `options` of Select, Combobox, FilterMenu and SearchMenu. */
 export interface SelectOption<Value extends string = string> {
+  /** The value in `onValueChange`. */
   value: Value;
+  /** The text people see. */
   label: string;
   /** A color dot before the label, for lists and tags. */
   dot?: TagColor;
   /** A short gray note at the end, such as a city or a count. */
   meta?: React.ReactNode;
+  /** Turns this option off. */
   disabled?: boolean;
 }
 
 export interface SelectProps<Value extends string = string> {
+  /** The list to pick from. */
   options: readonly SelectOption<Value>[];
+  /** The value picked, `null` for none. Set it to control the field yourself. */
   value?: Value | null;
+  /** The value picked at the start. */
   defaultValue?: Value | null;
+  /** Called when people pick an option. */
   onValueChange?: (value: Value) => void;
+  /** Shown while nothing is picked. */
   placeholder?: string;
   /** An icon at the start, such as `<Filter />`. */
   icon?: React.ReactNode;
+  /** Turns the field off. */
   disabled?: boolean;
+  /** Shows the value, but people cannot change it. */
   readOnly?: boolean;
+  /** Something must be picked before the form can be sent. */
   required?: boolean;
   /** Shows the error border. Inside a Field, set `error` on the Field instead. */
   invalid?: boolean;
   /** The name used when a form is submitted. */
   name?: string;
+  /** The id of the field. A Field sets it for you. */
   id?: string;
   /** Needed when the Select is not inside a Field, such as a table filter. */
   "aria-label"?: string;

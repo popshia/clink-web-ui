@@ -7,11 +7,15 @@ import { useMessages } from "../lib/messages.js";
 import { IconButton } from "./button.js";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuLinkItem, DropdownMenuTrigger } from "./dropdown-menu.js";
 
+/** One level in `items` of the Breadcrumb. */
 export interface BreadcrumbItem {
+  /** The name of the page. */
   label: string;
+  /** Where the link goes. The current page needs none. */
   href?: string;
   /** Your router's link, such as `<Link to="/members" />`. */
   render?: React.ReactElement;
+  /** An icon before the name. */
   icon?: React.ReactNode;
 }
 
