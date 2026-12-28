@@ -19,6 +19,12 @@ The package is not on the npm registry. Install it from this repository:
 npm install github:popshia/clink-web-ui
 ```
 
+npm 12 and later block packages from git until the app allows them. If you see `EALLOWGIT`, add this line to the `.npmrc` file next to your app's `package.json`, and install again:
+
+```ini
+allow-git=root
+```
+
 npm builds the package while it installs, so the first time takes a little longer. Your `package-lock.json` keeps the exact version. Run the same command again to update.
 
 ## Set up
