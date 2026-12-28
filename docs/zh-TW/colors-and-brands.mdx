@@ -1,0 +1,35 @@
+# 顏色與品牌
+
+兩者都設定在 `<html>` 元素上。預設為亮色和 C-LINK。
+
+```html
+<html lang="zh-Hant-TW" data-theme="dark" data-brand="grobest">
+```
+
+選單和對話框會在頁面的最後開啟。如果把屬性設定在更下層的元素，它們的顏色會不正確。
+
+## 讓使用者切換暗色模式
+
+```ts
+function setTheme(theme: "light" | "dark") {
+  document.documentElement.dataset.theme = theme;
+  localStorage.setItem("theme", theme);
+}
+```
+
+為了避免一開始閃過錯誤的顏色，請在應用程式啟動前，用 `<head>` 中的一小段程式讀取儲存的值。
+
+## 跟隨系統設定
+
+```ts
+const dark = matchMedia("(prefers-color-scheme: dark)");
+const update = () => {
+  document.documentElement.dataset.theme = dark.matches ? "dark" : "light";
+};
+update();
+dark.addEventListener("change", update);
+```
+
+## 頁面中自己的部分
+
+使用顏色的 class，例如 `bg-bg-surface` 和 `text-text-secondary`。它們會跟著主題和品牌改變，所以不需要另外寫暗色版本。「設計基礎」的「顏色」頁面列出了全部。

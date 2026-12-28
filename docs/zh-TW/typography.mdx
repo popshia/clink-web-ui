@@ -1,0 +1,23 @@
+import { TextStyles } from "../foundations";
+
+# 文字樣式
+
+共十五種文字樣式。中文和英文使用 Noto Sans TC，數字使用 Inter，程式碼使用 JetBrains Mono。一個 class 就會設定字型、大小、行高和粗細。
+
+```tsx
+<h1 className="type-heading-h1">訂單</h1>
+<p className="type-body-default text-text-secondary">查看與處理所有訂單</p>
+```
+
+## 所有樣式
+
+<TextStyles />
+
+## 規則
+
+- 依用途選擇樣式，不要自己修改大小或粗細。
+- 一張卡片最多三個層級：標題、內文和附註。
+- 一行文字最多大約 40 個中文字或 75 個英文字母。
+- 為英文保留空間，英文的長度常常是中文的一倍半。
+- 太長的名稱以「…」截斷，並在 Tooltip 中顯示完整名稱。
+- 中文和英文或數字之間加上空格：寫「共 3 筆」，不要寫「共3筆」。

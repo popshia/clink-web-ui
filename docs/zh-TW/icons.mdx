@@ -1,0 +1,24 @@
+import { Icons } from "../foundations";
+
+# 圖示
+
+來自 [Lucide](https://lucide.dev) 的線條圖示，和 Figma 使用的相同。Figma 的 Icon/trash-2 在程式碼中是 `Trash2`。圖示會成為應用程式的一部分，不會從網際網路載入。
+
+```tsx
+import { Button } from "@c-link/webui";
+import { Plus } from "@c-link/webui/icons";
+
+<Button icon={<Plus />}>新增</Button>;
+```
+
+## 所有圖示
+
+<Icons />
+
+## 規則
+
+- 一個意義用一個圖示。垃圾桶一定代表刪除。
+- 只有圖示的按鈕使用 `IconButton`，它的 `label` 就是提示和給螢幕報讀軟體的文字。
+- 元件會設定圖示的大小。單獨使用時，請用 `size-icon-sm`、`size-icon-md` 或 `size-icon-lg`。
+- 使用 `text-icon-primary` 或 `text-icon-secondary`，或所在按鈕的文字顏色。
+- 介面中不使用表情符號。

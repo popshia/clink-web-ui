@@ -34,13 +34,26 @@ The rest follows by itself: the sidebar, the list of components, links from othe
 
 `llms.txt` and the Markdown version of each page, for AI tools, are also made from these files (`text-version.ts`). A new page under Getting started needs a line in `guides` there.
 
+## Traditional Chinese
+
+English is the source, and every text has a Traditional Chinese version in `zh-TW/`. Language in the toolbar switches between them.
+
+- **Short texts** are in three files that list the English text with its translation: `rules.json` for `guidance.json`, `props.json` for the comments in the source, and `site.json` for titles of variants and names of pages. After a change of the English text, change it there too.
+- **Pages** under Getting started and Foundations have a file of the same name, such as `zh-TW/install.mdx`. The English page shows it with `<Translated page={Chinese}>`.
+- **`what-changed.md`** is the Chinese version of `CHANGELOG.md`.
+
+A text without a translation shows in English. The build warns about props without one. Look at a new page in Chinese to find the others.
+
+Use the words that people use in Taiwan, keep the names of components in English, and put the colon after bold text: `**文字**：`.
+
 ## Release a version
 
-Add the changes to `CHANGELOG.md`. The page "What changed" shows that file. Also change the example tag on the page Install.
+Add the changes to `CHANGELOG.md` and to `zh-TW/what-changed.md`. The page "What changed" shows these files. Also change the example tag on the page Install, in both languages.
 
 ## Good to know
 
 - Markdown tables don't work in `.mdx` files. Use `<TextTable>` from `blocks.tsx`.
+- The code uses the Nord colors, light or dark like the page (`.storybook/preview.css`). The site starts in dark mode and remembers the choice of theme and language.
 - Colors on the foundation pages are read from `src/styles/theme.css`. Names and uses are in `foundations.tsx`.
 - The site is public. Use made-up names, and `example.com` for addresses.
 - `cover.png` is the picture in the main README.

@@ -3,10 +3,12 @@ import * as React from "react";
 import { Story, type Of } from "@storybook/addon-docs/blocks";
 import allProps from "virtual:props";
 import storyCode from "virtual:story-code";
+import { useToolbar } from "../.storybook/globals.js";
 import { Button } from "../src/index.js";
 import { Check, ChevronDown, ExternalLink, X } from "../src/icons.js";
-import { Code, DocsTable, Heading, InlineCode, Link, Paragraph, Rich, Subheading, Td, Th, Title } from "./blocks.js";
+import { Code, DocsTable, Heading, Link, Paragraph, Rich, Subheading, Td, Th, Title } from "./blocks.js";
 import { componentLink, figmaLink, guidance, hasPage, pageLink, slug } from "./guidance.js";
+import { useText } from "./language.js";
 import { usedTypes } from "./used-types.js";
 
 const examples = import.meta.glob<{ default: React.ComponentType }>("./examples/*.tsx", { eager: true });
@@ -34,7 +36,8 @@ const names = new RegExp(
 
 /** A rule from Figma, with a link on each component it names. */
 function Rule({ children, self }: { children: string; self: string }) {
-  return children.split(names).map((part, index) => {
+  const t = useText();
+  return t(children).split(names).map((part, index) => {
     const component = index % 2 ? linked.find(({ name }) => name === part && name !== self) : undefined;
     return component ? (
       <Link key={index} href={componentLink(component)}>
@@ -74,6 +77,7 @@ function Preview({ children }: { children: React.ReactNode }) {
 /** The code of a variant, closed at first so that the variants stay easy to compare. */
 function MoreCode({ title, code }: { title: string; code: string }) {
   const [open, setOpen] = React.useState(false);
+  const label = useText()(open ? "Hide code" : "Show code");
   const id = React.useId();
   return (
     <div className="border-t border-border-default bg-bg-surface">
@@ -84,10 +88,10 @@ function MoreCode({ title, code }: { title: string; code: string }) {
         icon={<ChevronDown className={open ? "rotate-180" : undefined} />}
         aria-expanded={open}
         aria-controls={id}
-        aria-label={`${open ? "Hide" : "Show"} code: ${title}`}
+        aria-label={`${label}: ${title}`}
         onClick={() => setOpen(!open)}
       >
-        {open ? "Hide code" : "Show code"}
+        {label}
       </Button>
       <div id={id}>{open && <Code code={code} className="my-0 rounded-none border-0 border-t" />}</div>
     </div>
@@ -95,23 +99,24 @@ function MoreCode({ title, code }: { title: string; code: string }) {
 }
 
 function PropsTable({ name }: { name: string }) {
+  const t = useText();
   const { description, props } = allProps[name]!;
   return (
     <>
       <Subheading id={slug(`props-${name}`)}>{name}</Subheading>
       {description && (
         <Paragraph className="type-body-default">
-          <Rich>{description}</Rich>
+          <Rich>{t(description)}</Rich>
         </Paragraph>
       )}
       {props.length > 0 && (
         <DocsTable>
           <thead>
             <tr>
-              <Th>Prop</Th>
-              <Th>Type</Th>
-              <Th>Default</Th>
-              <Th>What it does</Th>
+              <Th>{t("Prop")}</Th>
+              <Th>{t("Type")}</Th>
+              <Th>{t("Default")}</Th>
+              <Th>{t("What it does")}</Th>
             </tr>
           </thead>
           <tbody>
@@ -119,12 +124,12 @@ function PropsTable({ name }: { name: string }) {
               <tr key={prop.name}>
                 <Td className="whitespace-nowrap">
                   <code className="sb-unstyled font-mono text-text-primary">{prop.name}</code>
-                  {prop.required && <span className="block type-caption text-text-tertiary">required</span>}
+                  {prop.required && <span className="block type-caption text-text-tertiary">{t("required")}</span>}
                 </Td>
                 <Td className="min-w-50 font-mono wrap-break-word text-text-secondary">{prop.type}</Td>
                 <Td className="font-mono whitespace-nowrap text-text-secondary">{prop.defaultValue ?? "–"}</Td>
                 <Td className="min-w-60 text-text-secondary">
-                  <Rich>{prop.description}</Rich>
+                  <Rich>{t(prop.description)}</Rich>
                 </Td>
               </tr>
             ))}
@@ -145,6 +150,7 @@ export interface ComponentPageProps {
 }
 
 export function ComponentPage({ name, api, examples: more = {} }: ComponentPageProps) {
+  const t = useText();
   const component = guidance.find((entry) => entry.name === name);
   const file = `./examples/${slug(name)}.tsx`;
   const Example = examples[file]?.default;
@@ -156,9 +162,9 @@ export function ComponentPage({ name, api, examples: more = {} }: ComponentPageP
 
   return (
     <>
-      <p className="sb-unstyled mb-2 type-body-small-strong text-text-tertiary">{component.category}</p>
+      <p className="sb-unstyled mb-2 type-body-small-strong text-text-tertiary">{t(component.category)}</p>
       <Title>{name}</Title>
-      <Paragraph className="mt-0">{component.summary}</Paragraph>
+      <Paragraph className="mt-0">{t(component.summary)}</Paragraph>
       <div className="sb-unstyled mt-5 flex flex-wrap gap-2">
         {[
           ["Design in Figma", figmaLink(component.figma)],
@@ -174,12 +180,12 @@ export function ComponentPage({ name, api, examples: more = {} }: ComponentPageP
             nativeButton={false}
             render={<a href={href} target="_blank" rel="noreferrer" className="sb-unstyled" />}
           >
-            {label}
+            {t(label!)}
           </Button>
         ))}
       </div>
 
-      <Heading>Example</Heading>
+      <Heading id="example">{t("Example")}</Heading>
       <div className="overflow-hidden rounded-lg border border-border-default">
         <Preview>
           <Example />
@@ -187,27 +193,32 @@ export function ComponentPage({ name, api, examples: more = {} }: ComponentPageP
         <Code code={code[file]!} className="my-0 rounded-none border-0 border-t" />
       </div>
 
-      <Heading>When to use</Heading>
+      <p className="sb-unstyled mt-3 type-body-small">
+        <Link href={pageLink("Getting started/Using the examples")}>{t("How to use this code")}</Link>
+      </p>
+
+      <Heading id="when-to-use">{t("When to use")}</Heading>
       <div className="grid gap-4 md:grid-cols-2">
         <Rules
-          title="Use it for"
+          title={t("Use it for")}
           icon={<Check className="text-status-success-default" />}
           rules={component.use}
           self={name}
         />
         <Rules
-          title="Use something else for"
+          title={t("Use something else for")}
           icon={<X className="text-status-danger-default" />}
           rules={component.avoid}
           self={name}
         />
       </div>
 
-      {Object.keys(more).length > 0 && <Heading>Variants and states</Heading>}
-      {Object.entries(more).map(([title, story]) => {
+      {Object.keys(more).length > 0 && <Heading id="variants-and-states">{t("Variants and states")}</Heading>}
+      {Object.entries(more).map(([english, story]) => {
+        const title = t(english);
         const text = codeOf(story);
         return (
-          <figure key={title} className="sb-unstyled my-4 overflow-hidden rounded-lg border border-border-default">
+          <figure key={english} className="sb-unstyled my-4 overflow-hidden rounded-lg border border-border-default">
             <figcaption className="border-b border-border-default bg-bg-surface px-4 py-2.5 type-body-small-strong text-text-secondary">
               {title}
             </figcaption>
@@ -219,20 +230,23 @@ export function ComponentPage({ name, api, examples: more = {} }: ComponentPageP
         );
       })}
 
-      <Heading>Props</Heading>
+      <Heading id="props">{t("Props")}</Heading>
       <Paragraph className="type-body-default">
-        <InlineCode>className</InlineCode> and the usual attributes of the element, such as{" "}
-        <InlineCode>id</InlineCode> and <InlineCode>onClick</InlineCode>, also work where they make sense. They are not
-        in the tables.
+        <Rich>
+          {t(
+            "`className` and the usual attributes of the element, such as `id` and `onClick`, also work where they make sense. They are not in the tables.",
+          )}
+        </Rich>
       </Paragraph>
       {[...api, ...usedTypes(allProps, api)].map((entry) => (
         <PropsTable key={entry} name={entry} />
       ))}
 
-      <Heading>Accessibility and behavior</Heading>
+      <Heading id="accessibility-and-behavior">{t("Accessibility and behavior")}</Heading>
       <Paragraph className="type-body-default">
-        The design rules from Figma. The component takes care of the keyboard and the screen reader roles. Texts, order
-        and timing are up to you.
+        {t(
+          "The design rules from Figma. The component takes care of the keyboard and the screen reader roles. Texts, order and timing are up to you.",
+        )}
       </Paragraph>
       <ul className="sb-unstyled grid max-w-180 list-disc gap-2 pl-5 type-body-default text-text-secondary">
         {component.notes.map((note) => (
@@ -244,7 +258,7 @@ export function ComponentPage({ name, api, examples: more = {} }: ComponentPageP
 
       {related.length > 0 && (
         <>
-          <Heading>Related</Heading>
+          <Heading id="related">{t("Related")}</Heading>
           <p className="sb-unstyled flex flex-wrap gap-x-4 gap-y-2 type-body-default">
             {related.map((entry) => (
               <Link key={entry} href={componentLink(guidance.find((other) => other.name === entry)!)}>
@@ -260,17 +274,24 @@ export function ComponentPage({ name, api, examples: more = {} }: ComponentPageP
 
 /** All components of the Figma library, and which of them React has already. */
 export function ComponentList() {
+  const t = useText();
+  const inChinese = useToolbar().locale === "zh-TW";
+  const [all, ready] = [guidance.length, linked.length];
   const categories = [...new Set(guidance.map((component) => component.category))];
   return (
     <>
       <Paragraph>
-        {linked.length === guidance.length
-          ? `All ${guidance.length} components of the Figma library are ready in React.`
-          : `The Figma library has ${guidance.length} components. ${linked.length} of them have a page here. The others are designed but not ready in React yet.`}
+        {all === ready
+          ? inChinese
+            ? `Figma 元件庫的 ${all} 個元件都已經可以在 React 中使用。`
+            : `All ${all} components of the Figma library are ready in React.`
+          : inChinese
+            ? `Figma 元件庫有 ${all} 個元件，其中 ${ready} 個在這裡有頁面，其他的已完成設計，但還沒有 React 版本。`
+            : `The Figma library has ${all} components. ${ready} of them have a page here. The others are designed but not ready in React yet.`}
       </Paragraph>
       {categories.map((category) => (
         <React.Fragment key={category}>
-          <Heading>{category}</Heading>
+          <Heading id={slug(category)}>{t(category)}</Heading>
           <DocsTable className="table-fixed">
             <tbody>
               {guidance
@@ -283,11 +304,11 @@ export function ComponentList() {
                       ) : (
                         <>
                           {component.name}
-                          <span className="block type-caption text-text-tertiary">Only in Figma</span>
+                          <span className="block type-caption text-text-tertiary">{t("Only in Figma")}</span>
                         </>
                       )}
                     </Td>
-                    <Td className="text-text-secondary">{component.summary}</Td>
+                    <Td className="text-text-secondary">{t(component.summary)}</Td>
                   </tr>
                 ))}
             </tbody>
@@ -299,6 +320,7 @@ export function ComponentList() {
 }
 
 export function StartLinks() {
+  const t = useText();
   const links = [
     ["Install", "Add the package, the styles and the provider.", "Getting started/Install"],
     ["Components", "Everything in the library, by category.", "Getting started/Components"],
@@ -313,8 +335,8 @@ export function StartLinks() {
           href={pageLink(page)}
           className="rounded-lg border border-border-default bg-bg-surface p-5 no-underline hover:border-border-strong hover:shadow-card"
         >
-          <span className="block type-heading-h3 text-text-primary">{title}</span>
-          <span className="type-body-default text-text-secondary">{about}</span>
+          <span className="block type-heading-h3 text-text-primary">{t(title)}</span>
+          <span className="type-body-default text-text-secondary">{t(about)}</span>
         </Link>
       ))}
     </div>

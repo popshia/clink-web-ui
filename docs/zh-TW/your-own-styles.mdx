@@ -1,0 +1,62 @@
+import { TextTable } from "../blocks";
+
+# 自訂樣式
+
+大部分的頁面只需要元件，加上元件之間的排列。需要更多時，先看有沒有屬性可以用，再用 `className`，最後才自己製作。
+
+## 改變一個元件
+
+`className` 會在元件上加入 class，用來設定寬度、間距和在頁面上的位置：
+
+```tsx
+<Button className="w-full">儲存</Button>
+<Input className="max-w-80" />
+```
+
+使用 Tailwind 時，你的 class 會取代元件中設定相同項目的 class。顏色、高度和文字樣式請保持不變，同樣的按鈕在每個地方才會一樣。如果元件在好幾個地方都需要另一種外觀，請先在 Figma 修改。
+
+## 改變元素
+
+許多元件可以傳入 `render`，也就是要變成的元素。用在路由的連結，或用自己的按鈕開啟選單：
+
+```tsx
+<TextLink render={<Link to="/orders" />}>查看訂單</TextLink>
+
+<DropdownMenuTrigger render={<Button variant="secondary">匯出</Button>} />
+```
+
+## 製作自己的部分
+
+使用元件庫的 class，它們會跟著主題和品牌改變：
+
+<TextTable
+  head={["用途", "Class", "在哪裡查看"]}
+  rows={[
+    ["顏色", "`bg-bg-surface`、`text-text-secondary`、`border-border-default`", "設計基礎，顏色"],
+    ["文字", "`type-heading-h2`、`type-body-default`", "設計基礎，文字樣式"],
+    ["圓角和陰影", "`rounded-lg`、`shadow-card`", "設計基礎，間距與效果"],
+  ]}
+/>
+
+`cn` 會合併 class，重複時以最後一個為準。它認得元件庫的 class，其他類似的工具則不認得：
+
+```tsx
+import * as React from "react";
+import { cn } from "@c-link/webui";
+
+export function Panel({ className, ...props }: React.ComponentProps<"section">) {
+  return <section className={cn("rounded-lg bg-bg-surface p-5 shadow-card", className)} {...props} />;
+}
+```
+
+## 包裝元件
+
+屬性的型別都可以匯入，例如 `ButtonProps` 和 `SelectOption`：
+
+```tsx
+import { Button, type ButtonProps } from "@c-link/webui";
+
+export function SaveButton(props: Omit<ButtonProps, "children">) {
+  return <Button {...props}>儲存</Button>;
+}
+```

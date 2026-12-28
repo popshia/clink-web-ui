@@ -5,6 +5,7 @@
 import path from "node:path";
 import { API, isStringLiteralType, isUnionType, type Checker, type Symbol, type Type } from "typescript/sync";
 import type { Plugin } from "vite";
+import { hasChinese } from "./chinese.js";
 
 export interface Prop {
   name: string;
@@ -137,14 +138,15 @@ export function readProps(): AllProps {
           const written = own ? (symbol.valueDeclaration?.resolve(project)?.getText() ?? "") : "";
           const text = typeText(checker, checker.getTypeOfSymbol(symbol), written);
           if (text === "never" || text === "undefined") continue;
-          const description = checker.getDocumentationCommentOfSymbol(symbol).trim();
+          // Links in the comments of Base UI become plain text.
+          const description = checker.getDocumentationCommentOfSymbol(symbol).trim().replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
           const isRequired = !(symbol.flags & optional) && !values.has(symbol.name);
           const known = found.get(symbol.name);
           if (known) {
             // The same prop in another member of a union, such as a picker for one and for several.
             if (text !== known.type) known.type = join([...split(known.type), ...split(text)]);
             known.required &&= isRequired;
-            if (!known.description.includes(description)) known.description += ` ${description}`;
+            if (!known.description.includes(description)) known.description = `${known.description} ${description}`.trim();
             continue;
           }
           found.set(symbol.name, {
@@ -185,6 +187,16 @@ export function propsPlugin(): Plugin {
   return {
     name: "webui-props",
     resolveId: (source) => (source === id ? `\0${id}` : undefined),
-    load: (loaded) => (loaded === `\0${id}` ? `export default ${JSON.stringify(readProps())}` : undefined),
+    load(loaded) {
+      if (loaded !== `\0${id}`) return undefined;
+      const all = readProps();
+      const missing = Object.entries(all).flatMap(([name, { description, props }]) =>
+        name === "Messages" ? [] : [description, ...props.map((prop) => prop.description)].filter((text) => !hasChinese(text)),
+      );
+      if (missing.length > 0) {
+        this.warn(`No Chinese translation in docs/zh-TW/props.json for:\n${[...new Set(missing)].join("\n")}`);
+      }
+      return `export default ${JSON.stringify(all)}`;
+    },
   };
 }

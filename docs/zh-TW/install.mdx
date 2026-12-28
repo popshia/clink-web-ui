@@ -1,0 +1,119 @@
+import { TextTable } from "../blocks";
+
+# 安裝
+
+## 需要什麼
+
+<TextTable
+  head={["項目", "版本", "說明"]}
+  rows={[
+    ["React", "19", "React DOM 也需要 19。"],
+    ["Node.js", "20.19，或 22.12 以上", "從 GitHub 安裝時用來建置套件。版本中的 `.tgz` 檔案已經建置完成。"],
+    ["TypeScript", "5.9 以上", "非必要。所有範例都用 5.9 和 7.1 檢查過。"],
+    ["Tailwind CSS", "4", "非必要。沒有使用 Tailwind 的應用程式可以用現成的 CSS 檔案。"],
+    ["瀏覽器", "Chrome 和 Edge 111、Firefox 128、Safari 16.4 以上", "這是 Tailwind CSS v4 的需求。自動測試在 Chrome 中執行。"],
+  ]}
+/>
+
+## 1. 加入套件
+
+這個套件不在 npm 上，請從 GitHub 安裝：
+
+```sh
+npm install github:popshia/clink-web-ui
+```
+
+npm 12 以上預設會阻擋來自 git 的套件。如果看到 `EALLOWGIT`，請在應用程式 `package.json` 旁的 `.npmrc` 檔案加入這一行，再重新安裝：
+
+```ini
+allow-git=root
+```
+
+npm 會在安裝時建置套件，所以第一次需要久一點。`package-lock.json` 會記錄確切的版本。要更新時，再執行一次同樣的指令。
+
+要指定[版本](https://github.com/popshia/clink-web-ui/releases)時，在最後加上標籤，例如 `#v0.4.0`。無法連到 GitHub 的環境，請下載版本中的 `.tgz` 檔案，再用檔案路徑執行 `npm install`。
+
+## 2. 加入樣式
+
+使用 Tailwind v4 時，在主要的 CSS 檔案中加入：
+
+```css
+@import "tailwindcss";
+@import "@c-link/webui/theme.css";
+@import "@c-link/webui/fonts.css";
+```
+
+`theme.css` 會移除 Tailwind 自己的顏色、文字大小、圓角和陰影，只能使用 Figma 中的數值。「設計基礎」的頁面列出了所有 class。
+
+沒有使用 Tailwind 時，在主要的程式檔中使用現成的 CSS。它包含 Tailwind 對標題、按鈕和其他元素的重設：
+
+```ts
+import "@c-link/webui/styles.css";
+import "@c-link/webui/fonts.css";
+```
+
+這個檔案只包含元件的樣式。這裡的範例在元件外使用的 class，例如 `flex gap-3` 或 `w-80`，來自 Tailwind。沒有使用 Tailwind 時，請自己寫這部分的 CSS。
+
+## 3. 包住應用程式
+
+在整個應用程式的外層做一次。它會設定內建文字的語言，並顯示 Toast。
+
+```tsx
+import { WebUIProvider } from "@c-link/webui";
+
+<WebUIProvider locale="zh-TW">
+  <App />
+</WebUIProvider>;
+```
+
+## 4. 使用元件
+
+```tsx
+import { Button, toast } from "@c-link/webui";
+import { Plus } from "@c-link/webui/icons";
+
+export function AddButton() {
+  return (
+    <Button icon={<Plus />} onClick={() => toast.success("已新增")}>
+      新增
+    </Button>
+  );
+}
+```
+
+## 搭配 Next.js
+
+可以在 App Router 中使用。在 `app/layout.tsx` 匯入 CSS，並把 `WebUIProvider` 放在 `<body>` 裡：
+
+```tsx
+import "./globals.css";
+import { WebUIProvider } from "@c-link/webui";
+
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="zh-Hant-TW">
+      <body>
+        <WebUIProvider locale="zh-TW">{children}</WebUIProvider>
+      </body>
+    </html>
+  );
+}
+```
+
+頁面可以維持 server component。會傳入函式的部分，例如 `onClick`，需要在檔案最上方加上 `"use client"`。
+
+## Figma 和程式碼中的名稱
+
+大部分的名稱相同。選項用小寫，尺寸用兩個字母：
+
+<TextTable
+  head={["Figma", "React"]}
+  rows={[
+    ["Style=Danger Soft", '`variant="danger-soft"`'],
+    ["Size=S、M、L", '`size="sm"`、`"md"`、`"lg"`'],
+    ["State=Disabled、Loading", "`disabled`、`loading`"],
+    ["Icon/trash-2", "`@c-link/webui/icons` 的 `Trash2`"],
+  ]}
+/>
+
+滑鼠移上去、按下和焦點不需要設定，元件會自動顯示。

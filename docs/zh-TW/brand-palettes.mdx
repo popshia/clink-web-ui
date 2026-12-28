@@ -1,0 +1,23 @@
+import { Brands } from "../foundations";
+
+# 品牌色盤
+
+所有專案共用一個元件庫，每個專案有自己的色盤。色盤會改變 17 個品牌顏色，元件本身不變。在 `<html>` 元素上用 `data-brand` 設定。
+
+## 哪些不會改變
+
+- 狀態顏色。紅色、黃色和綠色在每個產品中的意義都相同。
+- 標籤和圖表顏色，以及文字、表面和線條的灰色。
+- 字型、間距、圓角，以及每個元件的大小。
+
+## 兩種色盤
+
+<Brands />
+
+## 為專案新增色盤
+
+1. 先加到 [Figma](https://www.figma.com/design/1mk6ubFCkYeOqdbr4Wzq8x/C-LINK-WebUI?node-id=2023-175) 的 Brand Palettes 頁面，並在那裡檢查對比。
+2. 在 `src/styles/theme.css` 複製 `[data-brand="grobest"]` 區塊，改成專案的名稱，並修改 17 個亮色和 17 個暗色的數值。
+3. 在應用程式中把 `data-brand` 設為該名稱。
+
+紅色的品牌顏色看起來會像 Danger 按鈕。請選擇明顯不同的色調，或使用中性的主色。

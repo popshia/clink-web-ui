@@ -1,7 +1,11 @@
 import { Meta } from "@storybook/addon-docs/blocks";
 import { TextTable } from "../../blocks";
+import { Translated } from "../../language";
+import Chinese from "../../zh-TW/your-own-styles.mdx";
 
 <Meta title="Getting started/Your own styles" />
+
+<Translated page={Chinese}>
 
 # Your own styles
 
@@ -63,3 +67,5 @@ export function SaveButton(props: Omit<ButtonProps, "children">) {
   return <Button {...props}>儲存</Button>;
 }
 ```
+
+</Translated>

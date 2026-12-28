@@ -1,0 +1,90 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Translated } from "../../language";
+import Chinese from "../../zh-TW/using-the-examples.mdx";
+
+<Meta title="Getting started/Using the examples" />
+
+<Translated page={Chinese}>
+
+# Using the examples
+
+Every component page has examples that you can copy into your app. They are complete: the imports are included, and each one runs as it is.
+
+## 1. Set up your app once
+
+Follow [Install](?path=/docs/getting-started-install--docs): add the package, the styles and `WebUIProvider`. Without the styles, the components show up without their look.
+
+## 2. Copy the code
+
+- The code of the first example is right below it.
+- For the other examples, press **Show code** below the example.
+- Press **Copy** at the bottom right of the code.
+
+Paste it into a new file, such as `src/DeleteProject.tsx`, and give the function a name of its own. Here is the example of Alert Dialog, renamed:
+
+```tsx
+import { AlertDialog, Button, toast } from "@c-link/webui";
+import { Trash2 } from "@c-link/webui/icons";
+
+export function DeleteProject() {
+  return (
+    <AlertDialog
+      trigger={
+        <Button variant="danger-soft" icon={<Trash2 />}>
+          刪除專案
+        </Button>
+      }
+      title="刪除專案「官網改版」？"
+      description="刪除後無法復原。專案裡的檔案也會一起刪除。"
+      confirmLabel="永久刪除"
+      onConfirm={async () => {
+        // Delete it on the server here. The button shows a spinner until this ends.
+        toast.success("專案已刪除");
+      }}
+    />
+  );
+}
+```
+
+Then use it on a page like any other component: `<DeleteProject />`.
+
+## 3. Put in your own data
+
+- **Texts and lists:** the names, projects and numbers are made up. Replace them, or pass them in as props.
+- **Actions:** a comment or `console.log` marks the place for your own code, such as a call to your server.
+- **What you don't need:** remove it. The table of props on the page says what each part does.
+
+The same example with real data:
+
+```tsx
+import { AlertDialog, Button, toast } from "@c-link/webui";
+import { Trash2 } from "@c-link/webui/icons";
+import { deleteProject } from "./api";
+
+export function DeleteProject({ id, name }: { id: string; name: string }) {
+  return (
+    <AlertDialog
+      trigger={
+        <Button variant="danger-soft" icon={<Trash2 />}>
+          刪除專案
+        </Button>
+      }
+      title={`刪除專案「${name}」？`}
+      description="刪除後無法復原。專案裡的檔案也會一起刪除。"
+      confirmLabel="永久刪除"
+      onConfirm={async () => {
+        await deleteProject(id);
+        toast.success("專案已刪除");
+      }}
+    />
+  );
+}
+```
+
+## If it looks different
+
+- **No colors or spacing:** the styles are missing. See step 2 of [Install](?path=/docs/getting-started-install--docs).
+- **The parts are too wide or too close together:** the example uses Tailwind classes around the components, such as `flex gap-3`. Without Tailwind, write those in your own CSS.
+- **A toast doesn't show, or the language is wrong:** put `WebUIProvider` around the whole app.
+
+</Translated>

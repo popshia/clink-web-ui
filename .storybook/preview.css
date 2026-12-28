@@ -23,6 +23,35 @@ body {
   max-width: 60rem;
 }
 
+/* Code in the Nord colors (nordtheme.com), light or dark like the page. Where a Nord color is too pale
+   to read on its background, the same hue is darker (light) or lighter (dark), for a contrast of at least 4.5:1. */
+.docs-code {
+  --code-bg: #eceff4;
+  --code-line: #d8dee9;
+  --code-button: #e5e9f0;
+  --code-text: #2e3440;
+  --code-comment: #5b6780;
+  --code-keyword: #48678c;
+  --code-type: #416c6b;
+  --code-function: #326d7e;
+  --code-string: #536c3d;
+  --code-number: #83577b;
+  background-color: var(--code-bg);
+}
+
+[data-theme="dark"] .docs-code {
+  --code-bg: #2e3440;
+  --code-line: #434c5e;
+  --code-button: #3b4252;
+  --code-text: #d8dee9;
+  --code-comment: #96a0b4;
+  --code-keyword: #81a1c1;
+  --code-type: #8fbcbb;
+  --code-function: #88c0d0;
+  --code-string: #a3be8c;
+  --code-number: #b894b1;
+}
+
 /* The box around the code is drawn by the page, with its own copy button. */
 .docs-code .sbdocs-source,
 .docs-code .docblock-source {
@@ -31,4 +60,58 @@ body {
   border-radius: inherit;
   background: transparent;
   box-shadow: none;
+}
+
+/* No ligatures: "=>" and "/>" look the way people type them. */
+.docs-code pre.prismjs {
+  color: var(--code-text);
+  font-variant-ligatures: none;
+}
+
+/* All with the same weight, so a later rule wins: code inside a tag has the class of the tag too. */
+.docs-code pre.prismjs .token {
+  color: inherit;
+}
+
+.docs-code pre.prismjs .token:where(.tag) {
+  color: var(--code-keyword);
+}
+
+.docs-code pre.prismjs .token:where(.punctuation, .script, .plain-text, .spread) {
+  color: var(--code-text);
+}
+
+.docs-code pre.prismjs .token:where(.keyword, .operator, .rule, .attr-equals, .interpolation-punctuation) {
+  color: var(--code-keyword);
+}
+
+.docs-code pre.prismjs .token:where(.class-name, .builtin, .attr-name) {
+  color: var(--code-type);
+}
+
+.docs-code pre.prismjs .token:where(.function) {
+  color: var(--code-function);
+}
+
+.docs-code pre.prismjs .token:where(.string, .attr-value:not(.attr-equals)) {
+  color: var(--code-string);
+}
+
+.docs-code pre.prismjs .token:where(.number, .boolean) {
+  color: var(--code-number);
+}
+
+.docs-code pre.prismjs .token:where(.comment) {
+  color: var(--code-comment);
+}
+
+.docs-code .docblock-source button {
+  border-color: var(--code-line);
+  background-color: var(--code-button);
+  color: var(--code-text);
+}
+
+/* Storybook draws the line of "On this page" in one light color, which is too bright in dark mode. */
+#storybook-docs .toc-wrapper .toc-list {
+  border-color: var(--border-default);
 }

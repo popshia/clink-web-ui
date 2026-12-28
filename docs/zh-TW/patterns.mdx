@@ -1,0 +1,70 @@
+# 常見做法
+
+大部分的頁面都會用到的四件事。
+
+## 會檢查內容的表單
+
+把每個控制項放在 `Field` 裡，它會為螢幕報讀軟體連接標籤、說明和錯誤訊息。為 `Field` 設定 `name`，表單資料中就會有它的值。
+
+```tsx
+const [error, setError] = React.useState<string>();
+
+<form
+  noValidate
+  onSubmit={(event) => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    if (!data.get("name")) {
+      setError("請填寫名稱");
+      return;
+    }
+    setError(undefined);
+    save(Object.fromEntries(data));
+  }}
+>
+  <Field label="名稱" name="name" error={error} required>
+    <Input />
+  </Field>
+  <Field label="部門" name="team">
+    <Select options={teams} defaultValue="sales" />
+  </Field>
+  <Button type="submit">儲存</Button>
+</form>;
+```
+
+## 使用路由的連結
+
+把路由的連結傳入 `render`。`TextLink`、`SidebarItem`、`StatCard` 和其他會開啟頁面的元件都適用。
+
+```tsx
+<SidebarItem render={<Link to="/orders" />} icon={<List />} label="訂單" active />
+```
+
+## 刪除
+
+用淺紅色按鈕開啟確認，實心的紅色按鈕只放在確認裡。`AlertDialog` 會處理第二部分，並讓按鈕顯示載入中，直到 promise 結束。
+
+```tsx
+<AlertDialog
+  trigger={<Button variant="danger-soft">刪除訂單</Button>}
+  title="刪除訂單「A-1024」？"
+  description="刪除後無法復原。"
+  confirmLabel="永久刪除"
+  onConfirm={() => deleteOrder("A-1024")}
+/>
+```
+
+可以復原的動作不需要詢問。直接執行，並在 Toast 中提供「復原」。
+
+## 告知已經完成
+
+`toast` 在任何地方都能使用，包括元件以外的程式碼。
+
+```ts
+try {
+  await save(order);
+  toast.success("已儲存");
+} catch {
+  toast.error("無法儲存，請再試一次");
+}
+```

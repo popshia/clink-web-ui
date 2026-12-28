@@ -1,7 +1,13 @@
 import { Markdown, Meta } from "@storybook/addon-docs/blocks";
-import changelog from "../../../CHANGELOG.md?raw";
+import english from "../../../CHANGELOG.md?raw";
+import { useToolbar } from "../../../.storybook/globals";
+import chinese from "../../zh-TW/what-changed.md?raw";
 import { markdownOptions } from "../../blocks";
 
 <Meta title="Getting started/What changed" />
 
-<Markdown options={markdownOptions}>{changelog}</Markdown>
+export const Changes = () => (
+  <Markdown options={markdownOptions}>{useToolbar().locale === "zh-TW" ? chinese : english}</Markdown>
+);
+
+<Changes />
