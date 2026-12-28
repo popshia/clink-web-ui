@@ -60,7 +60,9 @@ function App() {
     document.documentElement.dataset.brand = brand;
   }, [theme, brand]);
 
-  React.useEffect(() => window.scrollTo(0, 0), [page]);
+  React.useEffect(() => {
+    window.scrollTo(0, 0); // returns a promise in newer browsers, so it must not be the effect's result
+  }, [page]);
 
   return (
     <WebUIProvider>
