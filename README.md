@@ -26,7 +26,7 @@ allow-git=root
 
 npm builds the package while it installs, so the first time takes a little longer. Your `package-lock.json` keeps the exact version. Run the same command again to update.
 
-To choose a version from the [releases](https://github.com/popshia/clink-web-ui/releases), add its tag: `npm install github:popshia/clink-web-ui#v0.2.0`. Until version 1.0.0, a new release can change how a component is used. The release notes say so when it does.
+To choose a version from the [releases](https://github.com/popshia/clink-web-ui/releases), add its tag: `npm install github:popshia/clink-web-ui#v0.4.0`. Until version 1.0.0, a new release can change how a component is used. The release notes say so when it does.
 
 ## Set up
 
