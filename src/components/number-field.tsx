@@ -40,7 +40,7 @@ export function NumberField({
       <BaseNumberField.Group
         {...(invalid && { "data-invalid": "" })}
         className={cn(
-          "flex h-control-md w-full items-center gap-1 rounded-md border border-border-input bg-bg-surface pe-1 ps-3 text-text-primary transition-colors duration-100",
+          "flex h-control-md w-full items-center gap-1 rounded-md border border-border-input bg-bg-surface pe-1 ps-3 text-text-primary transition-colors duration-fast",
           "not-data-invalid:not-data-disabled:not-data-readonly:hover:border-text-secondary data-invalid:border-status-danger-default",
           "has-[input:focus-visible]:outline-2 has-[input:focus-visible]:-outline-offset-2 has-[input:focus-visible]:outline-border-focus",
           "data-disabled:border-border-default data-disabled:bg-bg-disabled data-disabled:text-text-disabled",

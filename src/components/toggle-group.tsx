@@ -99,7 +99,7 @@ export function ToggleGroupItem({ className, ...props }: ToggleGroupItemProps) {
   return (
     <BaseToggle
       className={cn(
-        "inline-flex h-full cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap transition-colors duration-100 select-none [&>svg]:size-icon-sm",
+        "inline-flex h-full cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap transition-colors duration-fast select-none [&>svg]:size-icon-sm",
         "data-disabled:cursor-not-allowed data-disabled:text-text-disabled",
         type === "segmented"
           ? [

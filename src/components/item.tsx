@@ -50,7 +50,7 @@ export function Item({
         variant === "plain" && "rounded-md",
         variant === "outline" && "rounded-lg border border-border-default bg-bg-surface",
         variant === "muted" && "rounded-lg bg-bg-subtle",
-        opens && ["transition-colors duration-100 hover:bg-bg-hover", coverFocus, aboveCover],
+        opens && ["transition-colors duration-fast hover:bg-bg-hover", coverFocus, aboveCover],
         className,
       )}
       {...props}
@@ -144,7 +144,7 @@ export function ListRow({
         "aria-current": selected || undefined,
         "aria-expanded": expanded,
         className: cn(
-          "relative flex w-full cursor-pointer items-center gap-3 rounded-md px-3 py-2 text-start transition-colors duration-100",
+          "relative flex w-full cursor-pointer items-center gap-3 rounded-md px-3 py-2 text-start transition-colors duration-fast",
           nested && "ps-16",
           selected
             ? "bg-accent-subtle before:absolute before:top-1/2 before:inset-s-0 before:h-5.5 before:w-0.75 before:-translate-y-1/2 before:rounded-full before:bg-border-focus"
@@ -158,7 +158,7 @@ export function ListRow({
               <ChevronRight
                 aria-hidden
                 className={cn(
-                  "size-icon-sm shrink-0 text-icon-secondary transition-transform duration-150 motion-reduce:transition-none",
+                  "size-icon-sm shrink-0 text-icon-secondary transition-transform duration-base",
                   expanded ? "rotate-90" : "rtl:rotate-180",
                 )}
               />
@@ -220,7 +220,7 @@ export function ListCard({
       className={cn(
         "relative flex w-full flex-col gap-2 rounded-lg border p-4",
         selected ? "border-accent-border bg-accent-subtle" : "border-border-default bg-bg-surface",
-        opens && ["transition-colors duration-100", !selected && "hover:bg-bg-hover", coverFocus, aboveCover],
+        opens && ["transition-colors duration-fast", !selected && "hover:bg-bg-hover", coverFocus, aboveCover],
         className,
       )}
       {...props}

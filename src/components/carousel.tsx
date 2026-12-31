@@ -116,7 +116,7 @@ export function Carousel({
               onClick={() => goTo(at)}
               className={cn(
                 // The area that reacts is larger than the dot.
-                "relative h-2 cursor-pointer rounded-full transition-[width,background-color] duration-150 before:absolute before:-inset-x-0.75 before:-inset-y-2",
+                "relative h-2 cursor-pointer rounded-full transition-[width,background-color] duration-base before:absolute before:-inset-x-0.75 before:-inset-y-2",
                 at === index ? "w-5 bg-accent-default" : "w-2 bg-border-strong hover:bg-icon-secondary",
                 focusOuter,
               )}

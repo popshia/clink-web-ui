@@ -88,7 +88,7 @@ export function FilePicker({
           else onFileReject?.(next);
         }}
         className={cn(
-          "relative flex min-h-32 w-full flex-col items-center justify-center gap-2 rounded-lg border border-dashed px-4 py-5 text-center transition-colors duration-100",
+          "relative flex min-h-32 w-full flex-col items-center justify-center gap-2 rounded-lg border border-dashed px-4 py-5 text-center transition-colors duration-fast",
           "has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-border-focus",
           disabled
             ? "cursor-not-allowed border-border-default bg-bg-disabled text-text-disabled"
@@ -103,7 +103,7 @@ export function FilePicker({
           aria-hidden
           className={cn("size-icon-lg", !disabled && (over ? "text-accent-text" : "text-icon-secondary"))}
         />
-        <span className="type-body-small-strong">{over ? messages.releaseFile : messages.dropFile}</span>
+        <span className="type-body-small-strong">{messages.dropFile}</span>
         {hint && <span className={cn("type-caption", !disabled && "text-text-secondary")}>{hint}</span>}
       </label>
     );
@@ -115,7 +115,7 @@ export function FilePicker({
     (status === "uploading"
       ? messages.uploading
       : status === "ready"
-        ? [size, messages.uploaded].filter(Boolean).join("・")
+        ? [size, messages.uploaded].filter(Boolean).join(messages.separator)
         : undefined);
 
   return (

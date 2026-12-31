@@ -38,7 +38,7 @@ export function InputGroup({
   return (
     <div
       className={cn(
-        "group/box flex h-control-md w-full items-center overflow-hidden rounded-md border border-border-input bg-bg-surface transition-colors duration-100",
+        "group/box flex h-control-md w-full items-center overflow-hidden rounded-md border border-border-input bg-bg-surface transition-colors duration-fast",
         "not-has-[input:disabled]:not-has-[[data-invalid]]:not-has-[input:read-only]:hover:border-text-secondary has-[[data-invalid]]:border-status-danger-default",
         "has-[input:focus-visible]:outline-2 has-[input:focus-visible]:-outline-offset-2 has-[input:focus-visible]:outline-border-focus",
         "has-[input:disabled]:border-border-default has-[input:disabled]:bg-bg-disabled",

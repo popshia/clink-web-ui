@@ -1,4 +1,5 @@
 import { Meta } from "@storybook/addon-docs/blocks";
+import { TextTable } from "../../blocks";
 import { Colors } from "../../foundations";
 import { Translated } from "../../language";
 import Chinese from "../../zh-TW/color.mdx";
@@ -23,6 +24,28 @@ Use these classes, never a hex value. Each one has a light and a dark value, so 
 A class is what it does plus the name in Figma. `bg/surface` as a background is `bg-bg-surface`, and `text/primary` as a text color is `text-text-primary`. In handwritten CSS, use the variable: `var(--bg-surface)`.
 
 Each table shows the class people need most. The others work too, such as `border-accent-default`.
+
+## Allowed pairs
+
+The lowest contrast across light and dark and both brands. Text needs 4.5:1, shapes and icons need 3:1. A pair that is not listed here has not been checked.
+
+<TextTable
+  head={["Color", "Use on", "Not on", "Lowest contrast"]}
+  rows={[
+    ["`text-primary`, `text-secondary`", "Every background", "None", "5.17:1"],
+    ["`text-tertiary`", "`bg-canvas`, `bg-surface`, `bg-surface-raised`, `bg-subtle`, `bg-hover`, `accent-subtle`, `accent-subtle-hover`", "`bg-pressed`", "4.54:1"],
+    ["`text-link`", "`bg-canvas`, `bg-surface`, `bg-surface-raised`, `bg-subtle`, `bg-hover`, `accent-subtle`, `accent-subtle-hover`", "`bg-pressed`", "4.59:1"],
+    ["`accent-text`", "Every background", "None", "6.14:1"],
+    ["`text-on-accent`", "`accent-default`, `accent-hover`, `accent-pressed`", "Any other color", "4.51:1"],
+    ["`text-on-danger`", "`status-danger-default`, `status-danger-hover`, `status-danger-pressed`", "Any other color", "5.76:1"],
+    ["Text color of a status, such as `status-info-text`", "The subtle color of the same status, `bg-surface`, `bg-subtle`", "The color of another status", "6.01:1"],
+    ["`status-danger-text` on a Danger Soft button", "`status-danger-soft`, `status-danger-soft-hover`", "`status-danger-soft-pressed`, except while the button is pressed", "5.70:1"],
+    ["Text color of a tag, such as `tag-blue-fg`", "The background of the same tag", "The background of another tag", "6.08:1"],
+    ["`accent-default` as a shape", "`bg-canvas`, `bg-surface`, `bg-surface-raised`, `bg-subtle`, `accent-subtle`", "`bg-hover`, `bg-pressed`, `accent-subtle-hover`", "3.00:1"],
+    ["`icon-secondary`, `border-input`, `border-focus`", "`bg-canvas`, `bg-surface`, `bg-surface-raised`, `bg-subtle`, `bg-hover`, `accent-subtle`", "`bg-pressed`, `accent-subtle-hover`", "3.05:1"],
+    ["Chart colors", "`bg-canvas`, `bg-surface`, `bg-surface-raised`", "`bg-subtle` and every other background", "3.24:1"],
+  ]}
+/>
 
 ## All colors
 

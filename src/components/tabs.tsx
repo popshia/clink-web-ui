@@ -61,7 +61,7 @@ export function Tab({ className, ...props }: TabProps) {
   return (
     <BaseTabs.Tab
       className={cn(
-        "inline-flex cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap transition-colors duration-100 select-none data-disabled:cursor-not-allowed data-disabled:text-text-disabled",
+        "inline-flex cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap transition-colors duration-fast select-none data-disabled:cursor-not-allowed data-disabled:text-text-disabled",
         focusInset,
         variant === "line"
           ? [

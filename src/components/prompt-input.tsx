@@ -42,7 +42,7 @@ export interface PromptInputProps {
 }
 
 const round =
-  "flex size-9 shrink-0 items-center justify-center rounded-full transition-colors duration-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus";
+  "flex size-9 shrink-0 items-center justify-center rounded-full transition-colors duration-fast focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus";
 
 /** Where people write to the assistant, add files and send. */
 export function PromptInput({
@@ -111,7 +111,7 @@ export function PromptInput({
           if (event.target === event.currentTarget) area.current?.focus();
         }}
         className={cn(
-          "flex cursor-text flex-col gap-3 rounded-xl border p-3 transition-colors duration-100",
+          "flex cursor-text flex-col gap-3 rounded-xl border p-3 transition-colors duration-fast",
           disabled
             ? "cursor-not-allowed border-border-default bg-bg-disabled"
             : "border-border-input bg-bg-surface hover:border-text-secondary has-[textarea:focus]:outline-2 has-[textarea:focus]:-outline-offset-2 has-[textarea:focus]:outline-border-focus",

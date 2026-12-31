@@ -3,7 +3,7 @@ import { Shadows, Sizes } from "../foundations";
 
 # 間距與效果
 
-間距、圓角、大小、陰影和焦點。全部以 4 px 為單位。
+間距、圓角、大小、陰影、焦點和動態效果。全部以 4 px 為單位。
 
 ## 間距
 
@@ -16,6 +16,7 @@ Tailwind 本身的數字就和元件庫相同，可以用在內距（`p-4`）、
     { name: "gap-1", px: "4", use: "標籤到欄位" },
     { name: "gap-1.5", px: "6", use: "小型控制項內部" },
     { name: "gap-2", px: "8", use: "圖示到文字、一排按鈕" },
+    { name: "gap-2.5", px: "10", use: "8 px 太擠、12 px 太鬆的地方" },
     { name: "gap-3", px: "12", use: "清單中的項目" },
     { name: "gap-4", px: "16", use: "卡片內部和欄位之間" },
     { name: "gap-5", px: "20", use: "卡片中的區塊之間" },
@@ -91,3 +92,18 @@ Sidebar 寬 240 px（`w-sidebar`），收合時為 64 px（`w-sidebar-collapsed`
     ["`focus-visible:inset-shadow-focus-ring outline-hidden`", "按鈕：在邊緣內側，不會被切掉"],
   ]}
 />
+
+## 動態效果
+
+共有三種時間長度，都使用 ease-out。電腦設定為減少動態效果時，全部變成 0 ms。元件已經內建，自己的元素可以使用：
+
+<TextTable
+  head={["Class", "時間", "適合用在"]}
+  rows={[
+    ["`transition-colors duration-fast`", "120 ms", "滑過、按下和選取的狀態、Tooltip"],
+    ["`transition duration-base`", "200 ms", "選單、Popover、Toast 和分頁"],
+    ["`transition duration-slow`", "300 ms", "對話框、Sheet 和整個頁面"],
+  ]}
+/>
+
+沒有指定時間的 `transition` class 使用 120 ms。自己寫 CSS 時使用 `var(--motion-fast)`、`var(--motion-base)` 和 `var(--motion-slow)`。

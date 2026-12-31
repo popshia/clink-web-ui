@@ -35,7 +35,7 @@ export function Collapsible({ title, preview, onOpenChange, className, children,
         />
       </div>
       {preview && <div className="pt-2">{preview}</div>}
-      <BaseCollapsible.Panel className="h-(--collapsible-panel-height) overflow-hidden transition-[height] duration-150 ease-out data-ending-style:h-0 data-starting-style:h-0 motion-reduce:transition-none">
+      <BaseCollapsible.Panel className="h-(--collapsible-panel-height) overflow-hidden transition-[height] duration-base data-ending-style:h-0 data-starting-style:h-0">
         <div className="flex flex-col gap-2 pt-2">{children}</div>
       </BaseCollapsible.Panel>
     </BaseCollapsible.Root>

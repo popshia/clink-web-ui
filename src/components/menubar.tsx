@@ -40,7 +40,7 @@ export function MenubarMenu({ label, disabled, children }: MenubarMenuProps) {
     <Menu.Root disabled={disabled}>
       <Menu.Trigger
         className={cn(
-          "flex h-control-sm cursor-pointer items-center rounded-sm px-3 type-body-small-strong text-text-primary transition-colors duration-100 select-none",
+          "flex h-control-sm cursor-pointer items-center rounded-sm px-3 type-body-small-strong text-text-primary transition-colors duration-fast select-none",
           "not-data-disabled:not-data-popup-open:hover:bg-bg-hover data-popup-open:bg-bg-pressed data-disabled:cursor-not-allowed data-disabled:text-text-disabled",
           focusInset,
         )}

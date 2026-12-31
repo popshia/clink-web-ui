@@ -1,4 +1,5 @@
 import * as React from "react";
+import { RefreshCw } from "lucide-react";
 import { cn } from "../lib/cn.js";
 import { useLocale, useMessages } from "../lib/messages.js";
 import { sortRows, type SortValue } from "../lib/sort.js";
@@ -6,6 +7,7 @@ import { Button } from "./button.js";
 import { Checkbox } from "./checkbox.js";
 import { Empty } from "./empty.js";
 import { Pagination } from "./pagination.js";
+import { Skeleton } from "./skeleton.js";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow, type TableProps } from "./table.js";
 
 export interface BulkActionBarProps extends React.ComponentProps<"div"> {
@@ -115,6 +117,10 @@ export interface DataTableProps<Row> {
 
   /** Shows gray shapes while the first rows load. Later, keep the old rows on screen. */
   loading?: boolean;
+  /** Replaces the rows when they did not load. `true` shows a general text. Say the reason when you know it. */
+  error?: boolean | { title?: React.ReactNode; description?: React.ReactNode };
+  /** Loads the rows again, from the button below `error`. Set `loading` while it runs. */
+  onRetry?: () => void;
   /** Replaces the text when there are no rows. For a search, repeat what was typed. */
   empty?: { title: React.ReactNode; description?: React.ReactNode; action?: React.ReactNode };
 
@@ -147,6 +153,8 @@ export function DataTable<Row>({
   onPageChange,
   total,
   loading,
+  error,
+  onRetry,
   empty,
   density,
   maxHeight,
@@ -169,7 +177,8 @@ export function DataTable<Row>({
     const value = !fromServer && sort && columns.find(({ key }) => key === sort.key)?.sortValue;
     return value ? sortRows(rows, value, sort.direction, locale) : rows;
   }, [rows, columns, sort, fromServer, locale]);
-  const shown = fromServer ? sorted : sorted.slice((page - 1) * pageSize, page * pageSize);
+  const failed = Boolean(error) && !loading;
+  const shown = failed ? [] : fromServer ? sorted : sorted.slice((page - 1) * pageSize, page * pageSize);
 
   // Without a server the table knows all rows, so it can drop the ones that are gone.
   const kept = selectedProp ?? innerSelected;
@@ -194,7 +203,9 @@ export function DataTable<Row>({
   };
 
   const columnCount = columns.length + (bulkActions ? 1 : 0) + (rowActions ? 1 : 0);
-  const firstLoad = loading && rows.length === 0;
+  // After an error, a retry starts from the shapes again.
+  const firstLoad = loading && (rows.length === 0 || Boolean(error));
+  const reason = { title: messages.loadFailed, description: messages.loadFailedHint, ...(typeof error === "object" && error) };
 
   return (
     <div className={cn("flex w-full min-w-0 flex-col gap-3", className)}>
@@ -210,7 +221,7 @@ export function DataTable<Row>({
         </BulkActionBar>
       )}
       <span role="status" className="sr-only">
-        {loading ? messages.loading : messages.results(count)}
+        {loading ? messages.loading : failed ? reason.title : messages.results(count)}
       </span>
       <Table
         aria-label={label}
@@ -256,13 +267,11 @@ export function DataTable<Row>({
         </TableHeader>
         <TableBody>
           {firstLoad
-            ? Array.from({ length: Math.min(pageSize, 5) }, (_, index) => (
+            ? Array.from({ length: Math.min(pageSize, 4) }, (_, index) => (
                 <TableRow key={index} aria-hidden className="hover:bg-bg-surface!">
-                  {Array.from({ length: columnCount }, (_, cell) => (
-                    <TableCell key={cell}>
-                      <span className="block h-3 w-3/5 min-w-4 animate-pulse rounded-sm bg-bg-pressed motion-reduce:animate-none" />
-                    </TableCell>
-                  ))}
+                  <TableCell colSpan={columnCount} className="h-auto border-0 p-0">
+                    <Skeleton type="table-row" className={cn("overflow-hidden", density === "compact" && "h-10 py-0")} />
+                  </TableCell>
                 </TableRow>
               ))
             : shown.map((row, index) => {
@@ -296,20 +305,36 @@ export function DataTable<Row>({
                         {column.cell(row)}
                       </TableCell>
                     ))}
-                    {rowActions && <TableCell className="w-17">{rowActions(row)}</TableCell>}
+                    {rowActions && (
+                      <TableCell className="w-17 [&>[data-slot=icon-button]:not([data-disabled],[aria-pressed=true])]:text-icon-secondary">
+                        {rowActions(row)}
+                      </TableCell>
+                    )}
                   </TableRow>
                 );
               })}
           {!firstLoad && shown.length === 0 && (
             <TableRow className="hover:bg-bg-surface!">
               <TableCell colSpan={columnCount} className="border-0 p-0 whitespace-normal">
-                <Empty title={messages.noRows} {...empty} className="gap-2 py-12" />
+                <Empty
+                  {...(failed ? reason : { title: messages.noRows, ...empty })}
+                  action={
+                    failed
+                      ? onRetry && (
+                          <Button variant="secondary" size="sm" icon={<RefreshCw />} onClick={onRetry} className="mt-2">
+                            {messages.reload}
+                          </Button>
+                        )
+                      : empty?.action && <div className="mt-2">{empty.action}</div>
+                  }
+                  className="gap-1 py-12"
+                />
               </TableCell>
             </TableRow>
           )}
         </TableBody>
       </Table>
-      {!firstLoad && count > 0 && (count > pageSize || fromServer) && (
+      {!firstLoad && !failed && count > 0 && (count > pageSize || fromServer) && (
         <Pagination page={page} pageSize={pageSize} total={count} onPageChange={goTo} />
       )}
     </div>

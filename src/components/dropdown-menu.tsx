@@ -173,7 +173,7 @@ export function DropdownMenuRadioItem({
       closeOnClick
       className={cn(
         popupItem,
-        "not-data-disabled:data-checked:bg-accent-subtle not-data-disabled:data-checked:text-accent-text not-data-disabled:data-checked:data-highlighted:bg-accent-subtle-hover",
+        "not-data-disabled:data-checked:bg-accent-subtle not-data-disabled:data-checked:text-accent-text not-data-disabled:data-checked:data-highlighted:bg-accent-subtle-hover not-data-disabled:data-checked:focus-visible:data-highlighted:bg-accent-subtle",
         className,
       )}
       {...props}

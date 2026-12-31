@@ -168,6 +168,12 @@ export const Checkboxes: Story = {
       <Checkbox label="部分已選" indeterminate />
       <Checkbox label="停用" disabled />
       <Checkbox label="停用且已選" disabled defaultChecked />
+      <div className="flex flex-col gap-1">
+        <Checkbox label="我同意使用條款" invalid aria-describedby="terms-error" />
+        <span id="terms-error" className="type-caption text-status-danger-text">
+          請先同意使用條款
+        </span>
+      </div>
       <CheckboxGroup
         className="mt-4"
         label="要匯出的欄位"
@@ -185,6 +191,10 @@ export const Checkboxes: Story = {
     const report = canvas.getByRole("checkbox", { name: "寄送每日報表" });
     await userEvent.click(canvas.getByText("寄送每日報表"));
     await expect(report).toBeChecked();
+
+    const terms = canvas.getByRole("checkbox", { name: "我同意使用條款" });
+    await expect(terms).toBeInvalid();
+    await expect(terms).toHaveAccessibleDescription("請先同意使用條款");
 
     const all = canvas.getByRole("checkbox", { name: "全選" });
     await expect(all).toBePartiallyChecked();

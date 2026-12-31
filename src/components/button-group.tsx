@@ -39,7 +39,7 @@ export function ButtonGroupItem({ label, className, ...props }: ButtonGroupItemP
       type={props.render ? undefined : "button"}
       aria-label={label}
       className={cn(
-        "inline-flex h-control-md cursor-pointer items-center justify-center gap-2 bg-bg-surface type-body-default-strong whitespace-nowrap text-text-primary transition-colors duration-100 select-none [&>svg]:size-icon-sm",
+        "inline-flex h-control-md cursor-pointer items-center justify-center gap-2 bg-bg-surface type-body-default-strong whitespace-nowrap text-text-primary transition-colors duration-fast select-none [&>svg]:size-icon-sm",
         "not-data-disabled:not-data-popup-open:hover:bg-bg-hover not-data-disabled:not-data-popup-open:active:bg-bg-pressed data-popup-open:bg-bg-pressed data-disabled:cursor-not-allowed data-disabled:bg-bg-disabled data-disabled:text-text-disabled",
         label ? "w-9 not-data-disabled:[&>svg]:text-icon-primary" : "px-4",
         focusInset,

@@ -1,3 +1,4 @@
+import { TextTable } from "../blocks";
 import { Colors } from "../foundations";
 
 # 顏色
@@ -16,6 +17,28 @@ import { Colors } from "../foundations";
 Class 是用途加上 Figma 中的名稱。把 `bg/surface` 當作背景是 `bg-bg-surface`，把 `text/primary` 當作文字顏色是 `text-text-primary`。自己寫 CSS 時使用變數：`var(--bg-surface)`。
 
 每個表格列出最常用的 class，其他的也能使用，例如 `border-accent-default`。
+
+## 可以搭配的顏色
+
+列出亮色、暗色和兩個品牌中最低的對比。文字需要 4.5:1，圖形和圖示需要 3:1。沒有列在這裡的搭配還沒有檢查過。
+
+<TextTable
+  head={["顏色", "可以放在", "不要放在", "最低對比"]}
+  rows={[
+    ["`text-primary`、`text-secondary`", "所有背景", "無", "5.17:1"],
+    ["`text-tertiary`", "`bg-canvas`、`bg-surface`、`bg-surface-raised`、`bg-subtle`、`bg-hover`、`accent-subtle`、`accent-subtle-hover`", "`bg-pressed`", "4.54:1"],
+    ["`text-link`", "`bg-canvas`、`bg-surface`、`bg-surface-raised`、`bg-subtle`、`bg-hover`、`accent-subtle`、`accent-subtle-hover`", "`bg-pressed`", "4.59:1"],
+    ["`accent-text`", "所有背景", "無", "6.14:1"],
+    ["`text-on-accent`", "`accent-default`、`accent-hover`、`accent-pressed`", "其他任何顏色", "4.51:1"],
+    ["`text-on-danger`", "`status-danger-default`、`status-danger-hover`、`status-danger-pressed`", "其他任何顏色", "5.76:1"],
+    ["狀態的文字顏色，例如 `status-info-text`", "相同狀態的 subtle 顏色、`bg-surface`、`bg-subtle`", "其他狀態的顏色", "6.01:1"],
+    ["Danger Soft 按鈕上的 `status-danger-text`", "`status-danger-soft`、`status-danger-soft-hover`", "`status-danger-soft-pressed`，按下按鈕時除外", "5.70:1"],
+    ["標籤的文字顏色，例如 `tag-blue-fg`", "相同標籤的背景", "其他標籤的背景", "6.08:1"],
+    ["當作圖形的 `accent-default`", "`bg-canvas`、`bg-surface`、`bg-surface-raised`、`bg-subtle`、`accent-subtle`", "`bg-hover`、`bg-pressed`、`accent-subtle-hover`", "3.00:1"],
+    ["`icon-secondary`、`border-input`、`border-focus`", "`bg-canvas`、`bg-surface`、`bg-surface-raised`、`bg-subtle`、`bg-hover`、`accent-subtle`", "`bg-pressed`、`accent-subtle-hover`", "3.05:1"],
+    ["圖表顏色", "`bg-canvas`、`bg-surface`、`bg-surface-raised`", "`bg-subtle` 和其他所有背景", "3.24:1"],
+  ]}
+/>
 
 ## 所有顏色
 

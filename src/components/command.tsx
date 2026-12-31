@@ -105,7 +105,7 @@ export function Command({
           className={cn(
             "fixed top-[min(20vh,10rem)] left-1/2 z-50 flex max-h-[min(30rem,calc(100dvh-2rem-min(20vh,10rem)))] w-120 max-w-[calc(100vw-2rem)] -translate-x-1/2 flex-col overflow-hidden",
             "rounded-lg border border-border-default bg-bg-surface-raised shadow-modal outline-hidden",
-            "transition-[opacity,scale] duration-150 data-ending-style:scale-98 data-ending-style:opacity-0 data-starting-style:scale-98 data-starting-style:opacity-0",
+            "transition-[opacity,scale] duration-base data-ending-style:scale-98 data-ending-style:opacity-0 data-starting-style:scale-98 data-starting-style:opacity-0",
           )}
         >
           <Autocomplete.Root

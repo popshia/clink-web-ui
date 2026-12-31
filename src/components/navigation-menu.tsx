@@ -6,7 +6,7 @@ import { focusInset } from "../lib/focus.js";
 import { popoverSurface } from "./popover.js";
 
 const bar = cn(
-  "group flex h-control-md cursor-pointer items-center gap-1 rounded-md px-3 type-body-default-strong whitespace-nowrap text-text-primary transition-colors duration-100 select-none hover:bg-bg-hover data-popup-open:bg-bg-pressed",
+  "group flex h-control-md cursor-pointer items-center gap-1 rounded-md px-3 type-body-default-strong whitespace-nowrap text-text-primary transition-colors duration-fast select-none hover:bg-bg-hover data-popup-open:bg-bg-pressed",
   focusInset,
 );
 
@@ -58,7 +58,7 @@ export function NavigationMenuItem({ label, href, render, current, children }: N
             <ChevronDown
               aria-hidden
               className={cn(
-                "size-icon-sm transition-transform duration-150 group-data-popup-open:rotate-180 motion-reduce:transition-none",
+                "size-icon-sm transition-transform duration-base group-data-popup-open:rotate-180",
                 !current && "text-icon-secondary",
               )}
             />
@@ -105,7 +105,7 @@ export function NavigationMenuLink({ title, description, icon, href, render, cur
         render={render}
         active={current}
         closeOnClick
-        className={cn("flex h-full gap-3 rounded-md p-3 transition-colors duration-100 hover:bg-bg-hover", focusInset)}
+        className={cn("flex h-full gap-3 rounded-md p-3 transition-colors duration-fast hover:bg-bg-hover", focusInset)}
       >
         {icon && (
           <span

@@ -25,7 +25,7 @@ export function Progress({ value, tone = "default", label, className }: Progress
       <BaseProgress.Track className="relative h-1.5 overflow-hidden rounded-full bg-bg-subtle">
         <BaseProgress.Indicator
           className={cn(
-            "h-full rounded-full transition-[width] duration-200",
+            "h-full rounded-full transition-[width] duration-base",
             tones[tone],
             value === null && "absolute left-[30%] w-2/5 animate-indeterminate motion-reduce:animate-none",
           )}

@@ -215,6 +215,9 @@ export const ToastStory: Story = {
       <Button variant="secondary" onClick={() => toast.info("已複製連結")}>
         資訊
       </Button>
+      <Button variant="secondary" onClick={() => toast.warning("已儲存，但有 2 筆資料不完整")}>
+        注意
+      </Button>
       <Button variant="secondary" onClick={() => toast.error("無法儲存，請再試一次")}>
         錯誤
       </Button>
@@ -229,6 +232,8 @@ export const ToastStory: Story = {
 
     // A new toast replaces the old one.
     await userEvent.click(canvas.getByRole("button", { name: "資訊" }));
+    await userEvent.click(canvas.getByRole("button", { name: "注意" }));
+    await waitFor(() => expect(screen.getAllByText("已儲存，但有 2 筆資料不完整")[0]).toBeVisible());
     await userEvent.click(canvas.getByRole("button", { name: "錯誤" }));
     await waitFor(() => expect(document.querySelectorAll("button[aria-label=關閉]")).toHaveLength(1));
     await expect(screen.getAllByText("無法儲存，請再試一次")[0]).toBeVisible();

@@ -20,7 +20,7 @@ import {
   type DataTableColumn,
   type DataTableSort,
 } from "../src/index.js";
-import { Download, Ellipsis, Pencil, Plus, Search, Trash2 } from "../src/icons.js";
+import { Download, EllipsisVertical, Pencil, Plus, Search, Trash2 } from "../src/icons.js";
 
 const meta = { title: "Components/Data Table and charts" } satisfies Meta;
 export default meta;
@@ -76,6 +76,7 @@ const shared = {
 };
 
 const onDelete = fn();
+const onRetry = fn();
 export const DataTableStory: Story = {
   name: "Data Table",
   render: () => {
@@ -133,7 +134,7 @@ export const DataTableStory: Story = {
             <DropdownMenuTrigger
               render={
                 <IconButton size="sm" label={`${member.name}的動作`}>
-                  <Ellipsis />
+                  <EllipsisVertical />
                 </IconButton>
               }
             />
@@ -217,20 +218,21 @@ export const DataTableServer: Story = {
     );
   },
   play: async ({ canvas }) => {
-    await expect(canvas.getByText("第 1–4 筆，共 1,284 筆")).toBeVisible();
+    await expect(canvas.getByText("共 1,284 筆・第 1–4 筆")).toBeVisible();
     await userEvent.click(canvas.getByRole("button", { name: "第 2 頁" }));
-    await expect(canvas.getByText("第 5–8 筆，共 1,284 筆")).toBeVisible();
+    await expect(canvas.getByText("共 1,284 筆・第 5–8 筆")).toBeVisible();
     await userEvent.click(canvas.getByRole("button", { name: "姓名" }));
-    await expect(canvas.getByText("第 1–4 筆，共 1,284 筆")).toBeVisible();
+    await expect(canvas.getByText("共 1,284 筆・第 1–4 筆")).toBeVisible();
     await expect(canvas.getByRole("columnheader", { name: "姓名" })).toHaveAttribute("aria-sort", "descending");
   },
 };
 
 export const DataTableStates: Story = {
-  name: "Data Table, loading, empty and fixed header",
+  name: "Data Table, loading, error, empty and fixed header",
   render: () => (
     <div className="flex flex-col gap-6">
       <DataTable {...shared} label="載入中的成員" rows={[]} loading pageSize={3} />
+      <DataTable {...shared} label="讀取失敗的成員" rows={[]} error onRetry={onRetry} />
       <DataTable
         {...shared}
         label="沒有成員"
@@ -242,6 +244,10 @@ export const DataTableStates: Story = {
   ),
   play: async ({ canvas }) => {
     await expect(canvas.getByRole("table", { name: "載入中的成員" })).toHaveAttribute("aria-busy", "true");
+    const failed = within(canvas.getByRole("table", { name: "讀取失敗的成員" }));
+    await expect(failed.getByText("讀不到資料")).toBeVisible();
+    await userEvent.click(failed.getByRole("button", { name: "重新載入" }));
+    await expect(onRetry).toHaveBeenCalled();
     const table = canvas.getByRole("table", { name: "全部成員" });
     const box = table.parentElement!;
     await expect(box.clientHeight).toBeLessThanOrEqual(240);
@@ -255,15 +261,19 @@ export const DataTableStates: Story = {
 };
 
 const hours = Array.from({ length: 24 }, (_, hour) => String(hour).padStart(2, "0"));
+// It is 14:00. The hours still to come have no value yet.
+const now = 14;
+const past = (values: number[]) => values.map((value, hour) => (hour > now ? null : value));
 const done = [3, 2, 2, 2, 2, 5, 12, 42, 86, 64, 52, 48, 62, 56, 92, 36, 44, 58, 28, 10, 7, 6, 4, 3];
 const waiting = [1, 1, 1, 1, 1, 1, 3, 8, 16, 11, 10, 9, 11, 10, 20, 7, 8, 11, 4, 3, 2, 1, 1, 1];
 const hourly = {
   title: "每小時數量",
   labels: hours,
   series: [
-    { name: "已完成", values: done },
-    { name: "待處理", values: waiting },
+    { name: "已完成", values: past(done) },
+    { name: "待處理", values: past(waiting) },
   ],
+  current: now,
   formatLabel: (label: string) => `${label}:00 – ${String(Number(label) + 1).padStart(2, "0")}:00`,
 };
 
@@ -273,6 +283,13 @@ export const BarChartStory: Story = {
     <div className="grid max-w-5xl gap-4 md:grid-cols-2">
       <BarChart {...hourly} />
       <BarChart title="每小時數量，沒有資料" labels={hours} series={[]} />
+      <BarChart
+        title="這週的訂單"
+        labels={["一", "二", "三", "四", "五", "六", "日"]}
+        series={[{ name: "訂單", values: [128, 142, 96, 57, null, null, null] }]}
+        current={3}
+        currentLabel="今天"
+      />
       <BarChart
         title="每季訂單"
         height={160}
@@ -291,12 +308,17 @@ export const BarChartStory: Story = {
     await userEvent.keyboard("{Home}{ArrowRight}");
     await expect(await canvas.findByRole("status")).toHaveTextContent("01:00 – 02:00");
     await userEvent.keyboard("{End}");
-    await expect(canvas.getByRole("status")).toHaveTextContent("23:00 – 24:00已完成3待處理1");
+    await expect(canvas.getByRole("status")).toHaveTextContent("23:00 – 24:00已完成—待處理—");
     await userEvent.keyboard("{Escape}");
     await expect(canvas.queryByRole("status")).toBeNull();
     // The same numbers as a table, for screen readers.
     const table = within(canvas.getByRole("table", { name: "每小時數量" }));
     await expect(table.getByRole("row", { name: /^14:00/ })).toHaveTextContent("9220");
+    await expect(table.getByRole("row", { current: "time" })).toHaveTextContent("14:00");
+    await expect(canvas.getByText("現在")).toBeVisible();
+    await expect(canvas.getByText("今天")).toBeVisible();
+    // Every day of a week fits, also those without a value yet.
+    await expect(canvas.getAllByText("六").some((label) => label.checkVisibility())).toBe(true);
     await expect(canvas.getByText("還沒有資料")).toBeVisible();
   },
 };

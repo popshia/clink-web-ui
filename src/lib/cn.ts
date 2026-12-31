@@ -24,6 +24,7 @@ const twMerge = extendTailwindMerge<"type">({
       "inset-shadow": ["focus-ring"],
     },
     classGroups: {
+      duration: [{ duration: ["fast", "base", "slow"] }],
       type: [
         {
           type: [

@@ -36,7 +36,7 @@ export function Tooltip({
           <BaseTooltip.Popup
             className={cn(
               "flex max-w-70 flex-col gap-0.5 rounded-sm bg-bg-inverse px-3 py-2 type-caption text-text-inverse",
-              "transition-opacity duration-100 data-ending-style:opacity-0 data-starting-style:opacity-0",
+              "transition-opacity duration-fast data-ending-style:opacity-0 data-starting-style:opacity-0",
               className,
             )}
           >

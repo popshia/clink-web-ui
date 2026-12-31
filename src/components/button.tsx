@@ -12,7 +12,7 @@ import { Tooltip, type TooltipProps } from "./tooltip.js";
 const disabledFilled = "bg-bg-disabled text-text-disabled";
 
 const button = cva(
-  "relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-md whitespace-nowrap select-none transition-colors duration-100",
+  "relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-md whitespace-nowrap select-none transition-colors duration-fast",
   {
     variants: {
       variant: {
@@ -126,7 +126,7 @@ export function Button({
 }
 
 const iconButton = cva(
-  "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-md transition-colors duration-100 data-disabled:cursor-not-allowed data-disabled:text-text-disabled",
+  "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-md transition-colors duration-fast data-disabled:cursor-not-allowed data-disabled:text-text-disabled",
   {
     variants: {
       variant: {

@@ -54,7 +54,7 @@ export function AccordionItem({ title, className, children, ...props }: Accordio
       <BaseAccordion.Header>
         <BaseAccordion.Trigger
           className={cn(
-            "group flex w-full cursor-pointer items-center gap-3 rounded-md px-2 py-3 text-start type-body-default-strong text-text-primary transition-colors duration-100",
+            "group flex w-full cursor-pointer items-center gap-3 rounded-md px-2 py-3 text-start type-body-default-strong text-text-primary transition-colors duration-fast",
             "not-data-disabled:hover:bg-bg-hover data-disabled:cursor-not-allowed data-disabled:text-text-disabled",
             focusInset,
           )}
@@ -62,11 +62,11 @@ export function AccordionItem({ title, className, children, ...props }: Accordio
           <span className="min-w-0 flex-1">{title}</span>
           <ChevronDown
             aria-hidden
-            className="size-icon-sm shrink-0 text-icon-secondary transition-transform duration-150 group-data-disabled:text-text-disabled group-data-panel-open:rotate-180 motion-reduce:transition-none"
+            className="size-icon-sm shrink-0 text-icon-secondary transition-transform duration-base group-data-disabled:text-text-disabled group-data-panel-open:rotate-180"
           />
         </BaseAccordion.Trigger>
       </BaseAccordion.Header>
-      <BaseAccordion.Panel className="h-(--accordion-panel-height) overflow-hidden transition-[height] duration-150 ease-out data-ending-style:h-0 data-starting-style:h-0 motion-reduce:transition-none">
+      <BaseAccordion.Panel className="h-(--accordion-panel-height) overflow-hidden transition-[height] duration-base data-ending-style:h-0 data-starting-style:h-0">
         <div className="px-2 pt-1 pb-4 type-body-default text-text-secondary">{children}</div>
       </BaseAccordion.Panel>
     </BaseAccordion.Item>

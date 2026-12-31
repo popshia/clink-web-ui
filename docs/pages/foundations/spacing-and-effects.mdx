@@ -10,7 +10,7 @@ import Chinese from "../../zh-TW/spacing-and-effects.mdx";
 
 # Spacing and effects
 
-Space, corners, sizes, shadows and focus. Everything is built on a 4 px grid.
+Space, corners, sizes, shadows, focus and motion. Everything is built on a 4 px grid.
 
 ## Spacing
 
@@ -23,6 +23,7 @@ Tailwind's own numbers match the library. Use them for padding (`p-4`), gaps (`g
     { name: "gap-1", px: "4", use: "Label to field" },
     { name: "gap-1.5", px: "6", use: "Inside small controls" },
     { name: "gap-2", px: "8", use: "Icon to text, buttons in a row" },
+    { name: "gap-2.5", px: "10", use: "Where 8 px is too tight and 12 px too loose" },
     { name: "gap-3", px: "12", use: "Items in a list" },
     { name: "gap-4", px: "16", use: "Inside cards and between fields" },
     { name: "gap-5", px: "20", use: "Between blocks in a card" },
@@ -98,5 +99,20 @@ The same 2 px ring everywhere, for people who use the keyboard. The components h
     ["`focus-visible:inset-shadow-focus-ring outline-hidden`", "Buttons: inside the edge, so it is never cut off"],
   ]}
 />
+
+## Motion
+
+Three durations, all ease-out. When the computer asks for reduced motion, every duration is 0 ms. The components use them already. For your own elements:
+
+<TextTable
+  head={["Class", "Duration", "Use it for"]}
+  rows={[
+    ["`transition-colors duration-fast`", "120 ms", "Hover, pressed and selected states, tooltips"],
+    ["`transition duration-base`", "200 ms", "Menus, popovers, toasts and tabs"],
+    ["`transition duration-slow`", "300 ms", "Dialogs, sheets and full pages"],
+  ]}
+/>
+
+A `transition` class without a duration uses 120 ms. In handwritten CSS, use `var(--motion-fast)`, `var(--motion-base)` and `var(--motion-slow)`.
 
 </Translated>

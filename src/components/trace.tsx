@@ -6,7 +6,7 @@ import { useMessages } from "../lib/messages.js";
 import { Spinner } from "./spinner.js";
 
 const panel =
-  "h-(--collapsible-panel-height) overflow-hidden transition-[height] duration-150 ease-out data-ending-style:h-0 data-starting-style:h-0 motion-reduce:transition-none";
+  "h-(--collapsible-panel-height) overflow-hidden transition-[height] duration-base data-ending-style:h-0 data-starting-style:h-0";
 const trigger =
   "cursor-pointer rounded-xs text-start outline-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus";
 

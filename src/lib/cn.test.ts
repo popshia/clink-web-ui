@@ -7,6 +7,7 @@ test("a class from the app replaces the library's own class of the same kind", (
   expect(cn("shadow-raised", "shadow-card")).toBe("shadow-card");
   expect(cn("size-icon-sm", "size-5")).toBe("size-5");
   expect(cn("text-text-primary", "text-text-link")).toBe("text-text-link");
+  expect(cn("duration-fast", "duration-slow")).toBe("duration-slow");
 });
 
 test("different kinds stay together", () => {

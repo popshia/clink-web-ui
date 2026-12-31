@@ -95,7 +95,7 @@ export function AlertDialog({
             <BaseAlertDialog.Close
               disabled={busy}
               render={
-                <IconButton label={messages.close} tooltip={false} className="-me-2">
+                <IconButton label={messages.close} tooltip={false}>
                   <X />
                 </IconButton>
               }

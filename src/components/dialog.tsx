@@ -6,10 +6,10 @@ import { useMessages } from "../lib/messages.js";
 import { IconButton } from "./button.js";
 
 export const dialogBackdrop =
-  "fixed inset-0 z-50 bg-bg-scrim/40 transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0";
+  "fixed inset-0 z-50 bg-bg-scrim/40 transition-opacity duration-slow data-ending-style:opacity-0 data-starting-style:opacity-0";
 
 export const dialogPopup =
-  "fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-3rem)] max-w-[calc(100vw-2rem)] -translate-x-1/2 -translate-y-1/2 flex-col rounded-xl bg-bg-surface-raised shadow-modal outline-hidden transition-[opacity,scale] duration-150 data-ending-style:scale-98 data-ending-style:opacity-0 data-starting-style:scale-98 data-starting-style:opacity-0";
+  "fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-3rem)] max-w-[calc(100vw-2rem)] -translate-x-1/2 -translate-y-1/2 flex-col rounded-xl bg-bg-surface-raised shadow-modal outline-hidden transition-[opacity,scale] duration-slow data-ending-style:scale-98 data-ending-style:opacity-0 data-starting-style:scale-98 data-starting-style:opacity-0";
 
 export const firstField =
   "input:not([type=hidden], [aria-hidden=true], :disabled), select:not(:disabled), textarea:not(:disabled), button:not(:disabled), a[href], [tabindex='0']";
