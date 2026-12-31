@@ -22,6 +22,7 @@ The colors, states and motion of the Figma library of December 31, 2026.
 - `DataTable` shows four gray rows while it loads. The text below the table says the total first, such as `共 1,284 筆・第 1–20 筆`.
 - `FilePicker` keeps its text while a file is over it. The built-in text `releaseFile` is gone, so remove it if you pass your own.
 - `Select` shows the focus ring while its list is open.
+- Example text has the same gray in every field: `text-tertiary`. It was darker in `Input`, `Select`, `Combobox` and the search field of menus.
 - Your editor now explains every prop when you point at it.
 
 **Fixed**

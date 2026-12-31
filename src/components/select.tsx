@@ -106,7 +106,7 @@ export function Select<Value extends string = string>({
         )}
         <BaseSelect.Value
           placeholder={placeholder ?? messages.selectPlaceholder}
-          className={cn("min-w-0 flex-1 truncate", !disabled && "data-placeholder:text-text-secondary")}
+          className={cn("min-w-0 flex-1 truncate", !disabled && "data-placeholder:text-text-tertiary")}
         />
         {!readOnly && (
           <BaseSelect.Icon className="shrink-0 text-icon-secondary">

@@ -48,7 +48,7 @@ export function Input({
         className={cn(
           controlBox,
           controlHover,
-          "placeholder:text-text-secondary placeholder:opacity-100 disabled:placeholder:text-text-disabled",
+          "placeholder:text-text-tertiary placeholder:opacity-100 disabled:placeholder:text-text-disabled",
           "data-readonly:border-border-subtle data-readonly:bg-bg-subtle",
           icon && "ps-9",
           trailing && "pe-9",

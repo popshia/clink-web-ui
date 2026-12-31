@@ -53,7 +53,7 @@ interface MultipleProps<Value extends string> extends SharedProps<Value> {
 export type ComboboxProps<Value extends string = string> = SingleProps<Value> | MultipleProps<Value>;
 
 const inputStyle =
-  "h-5.5 min-w-12 flex-1 bg-transparent type-body-default text-text-primary outline-hidden placeholder:text-text-secondary placeholder:opacity-100 disabled:cursor-not-allowed disabled:text-text-disabled disabled:placeholder:text-text-disabled";
+  "h-5.5 min-w-12 flex-1 bg-transparent type-body-default text-text-primary outline-hidden placeholder:text-text-tertiary placeholder:opacity-100 disabled:cursor-not-allowed disabled:text-text-disabled disabled:placeholder:text-text-disabled";
 
 /** A field to type in that filters a long list. For eight options or fewer, use Select. */
 export function Combobox<Value extends string = string>(props: ComboboxProps<Value>) {
@@ -92,7 +92,7 @@ export function Combobox<Value extends string = string>(props: ComboboxProps<Val
       className={cn(
         inputStyle,
         // Beside chips, the placeholder shows only while people can type.
-        pickedOptions.length > 0 && "placeholder:text-text-tertiary not-focus:placeholder:text-transparent",
+        pickedOptions.length > 0 && "not-focus:placeholder:text-transparent",
       )}
     />
   );

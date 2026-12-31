@@ -172,7 +172,7 @@ export function SearchMenu<Value extends string = string>({
               <BaseCombobox.Input
                 aria-label={placeholder ?? messages.searchOptions}
                 placeholder={placeholder ?? messages.searchOptions}
-                className={cn(controlBox, controlHover, "ps-9 placeholder:text-text-secondary placeholder:opacity-100")}
+                className={cn(controlBox, controlHover, "ps-9 placeholder:text-text-tertiary placeholder:opacity-100")}
               />
             </div>
             <div aria-hidden className="my-1 h-px shrink-0 bg-border-subtle" />
