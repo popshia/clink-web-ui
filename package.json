@@ -1,6 +1,6 @@
 {
   "name": "@c-link/webui",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "description": "C-LINK WebUI components for React, built from the C-LINK WebUI Figma library",
   "repository": {

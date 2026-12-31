@@ -2,7 +2,7 @@
 
 Until version 1.0.0, a new release can change how a component is used. This page says so when it does.
 
-## Next release
+## 0.5.0
 
 The colors, states and motion of the Figma library of December 31, 2026.
 
