@@ -190,7 +190,7 @@ export function SearchMenu<Value extends string = string>({
                   disabled={option.disabled}
                   className={cn(
                     popupItem,
-                    "data-selected:bg-accent-subtle data-selected:text-accent-text data-selected:data-highlighted:bg-accent-subtle-hover",
+                    "data-selected:bg-accent-subtle data-selected:text-accent-text data-selected:data-highlighted:bg-accent-subtle-hover data-selected:focus-visible:data-highlighted:bg-accent-subtle",
                   )}
                 >
                   {option.dot && (

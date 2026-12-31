@@ -39,12 +39,12 @@ export interface Messages {
   start: string;
   end: string;
   days: (count: number) => string;
+  separator: string;
   endBeforeStart: string;
   copy: string;
   copied: string;
   code: string;
   dropFile: string;
-  releaseFile: string;
   uploading: string;
   uploaded: string;
   chooseAnotherFile: string;
@@ -71,6 +71,9 @@ export interface Messages {
   selectRow: (row: string) => string;
   actions: string;
   noRows: string;
+  loadFailed: string;
+  loadFailedHint: string;
+  reload: string;
   character: (index: number, length: number) => string;
   ruleMet: string;
   all: string;
@@ -79,6 +82,7 @@ export interface Messages {
   ruleNotMet: string;
   resizePanels: string;
   chartKeys: string;
+  now: string;
   uploadProgress: (percent?: number) => string;
   reading: string;
   uploadFailed: string;
@@ -129,7 +133,7 @@ const zhTW: Messages = {
   pagination: "分頁",
   page: (page) => `第 ${page} 頁`,
   range: (from, to, total) =>
-    `第 ${from.toLocaleString("en-US")}–${to.toLocaleString("en-US")} 筆，共 ${total.toLocaleString("en-US")} 筆`,
+    `共 ${total.toLocaleString("en-US")} 筆・第 ${from.toLocaleString("en-US")}–${to.toLocaleString("en-US")} 筆`,
   mainNavigation: "主選單",
   collapseSidebar: "收合選單",
   expandSidebar: "展開選單",
@@ -155,12 +159,12 @@ const zhTW: Messages = {
   start: "開始",
   end: "結束",
   days: (count) => `已選 ${count} 天`,
+  separator: "・",
   endBeforeStart: "結束時間不可早於開始時間",
   copy: "複製",
   copied: "已複製",
   code: "程式碼",
   dropFile: "把檔案拖曳到這裡，或點選選擇檔案",
-  releaseFile: "放開就會開始上傳",
   uploading: "上傳中，請稍候",
   uploaded: "上傳完成",
   chooseAnotherFile: "重新選擇",
@@ -187,6 +191,9 @@ const zhTW: Messages = {
   selectRow: (row) => `選取${row}`,
   actions: "動作",
   noRows: "還沒有資料",
+  loadFailed: "讀不到資料",
+  loadFailedHint: "連線中斷或系統忙碌。請再試一次。",
+  reload: "重新載入",
   character: (index, length) => `第 ${index} 碼，共 ${length} 碼`,
   ruleMet: "符合：",
   all: "全部",
@@ -195,6 +202,7 @@ const zhTW: Messages = {
   ruleNotMet: "不符合：",
   resizePanels: "調整面板大小",
   chartKeys: "用左右方向鍵查看數值",
+  now: "現在",
   uploadProgress: (percent) => (percent === undefined ? "上傳中" : `上傳中 ${percent}%`),
   reading: "讀取中",
   uploadFailed: "上傳失敗",
@@ -272,12 +280,12 @@ const en: Messages = {
   start: "Start",
   end: "End",
   days: (count) => (count === 1 ? "1 day selected" : `${count} days selected`),
+  separator: " · ",
   endBeforeStart: "The end must be after the start",
   copy: "Copy",
   copied: "Copied",
   code: "Code",
   dropFile: "Drag a file here, or click to browse",
-  releaseFile: "Release to upload",
   uploading: "Uploading, please wait",
   uploaded: "Uploaded",
   chooseAnotherFile: "Choose again",
@@ -304,6 +312,9 @@ const en: Messages = {
   selectRow: (row) => `Select ${row}`,
   actions: "Actions",
   noRows: "Nothing here yet",
+  loadFailed: "The data did not load",
+  loadFailedHint: "The connection was lost or the system is busy. Please try again.",
+  reload: "Load again",
   character: (index, length) => `Character ${index} of ${length}`,
   ruleMet: "Met: ",
   all: "All",
@@ -312,6 +323,7 @@ const en: Messages = {
   ruleNotMet: "Not met: ",
   resizePanels: "Resize panels",
   chartKeys: "Use the left and right arrow keys to read the values",
+  now: "Now",
   uploadProgress: (percent) => (percent === undefined ? "Uploading" : `Uploading ${percent}%`),
   reading: "Reading",
   uploadFailed: "Upload failed",

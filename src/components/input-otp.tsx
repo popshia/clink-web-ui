@@ -59,7 +59,7 @@ export function InputOTP({
             {...(index === 0 && label && { "aria-labelledby": firstId })}
             {...(invalid && { "data-invalid": "", "aria-invalid": true })}
             className={cn(
-              "h-11 w-10 min-w-0 shrink rounded-md border border-border-input bg-bg-surface text-center type-heading-h3 text-text-primary transition-colors duration-100",
+              "h-11 w-10 min-w-0 shrink rounded-md border border-border-input bg-bg-surface text-center type-heading-h3 text-text-primary transition-colors duration-fast",
               "focus:outline-2 focus:-outline-offset-2 focus:outline-border-focus data-invalid:border-status-danger-default",
               "disabled:cursor-not-allowed disabled:border-border-default disabled:bg-bg-disabled disabled:text-text-disabled",
             )}

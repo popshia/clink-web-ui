@@ -64,7 +64,7 @@ export function Attachment({
   const waiting = state === "uploading" || state === "processing";
   const type = /\.([^.]{1,5})$/.exec(name)?.[1]?.toUpperCase();
   const meta = {
-    ready: [type, size !== undefined && fileSize(size)].filter(Boolean).join("・"),
+    ready: [type, size !== undefined && fileSize(size)].filter(Boolean).join(messages.separator),
     uploading: messages.uploadProgress(progress === undefined ? undefined : Math.round(progress)),
     processing: messages.reading,
     failed: error ?? messages.uploadFailed,

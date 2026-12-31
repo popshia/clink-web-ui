@@ -72,7 +72,7 @@ export function Textarea({
         />
         <GripHorizontal
           aria-hidden
-          className="pointer-events-none absolute inset-e-1 bottom-1 hidden size-3 text-icon-secondary peer-disabled:text-text-disabled supports-[selector(::-webkit-resizer)]:block"
+          className="pointer-events-none absolute inset-e-1 bottom-1 hidden size-3 text-icon-secondary supports-[selector(::-webkit-resizer)]:block"
         />
       </div>
       {(hint || limit !== undefined) && (

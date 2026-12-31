@@ -43,7 +43,7 @@ import {
 } from "../src/index.js";
 import {
   Cctv,
-  Ellipsis,
+  EllipsisVertical,
   KeyRound,
   LayoutDashboard,
   ListChecks,
@@ -257,7 +257,7 @@ function CameraPage() {
                       <DropdownMenuTrigger
                         render={
                           <IconButton size="sm" label={`${camera.name}的更多動作`}>
-                            <Ellipsis />
+                            <EllipsisVertical />
                           </IconButton>
                         }
                       />

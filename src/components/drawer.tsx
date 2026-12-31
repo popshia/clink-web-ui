@@ -43,7 +43,7 @@ export function DrawerContent({
   const bodyRef = React.useRef<HTMLDivElement>(null);
   return (
     <BaseDrawer.Portal>
-      <BaseDrawer.Backdrop className="fixed inset-0 z-50 bg-bg-scrim/40 opacity-[calc(1-var(--drawer-swipe-progress))] transition-opacity duration-300 data-ending-style:opacity-0 data-starting-style:opacity-0 data-swiping:duration-0" />
+      <BaseDrawer.Backdrop className="fixed inset-0 z-50 bg-bg-scrim/40 opacity-[calc(1-var(--drawer-swipe-progress))] transition-opacity duration-slow data-ending-style:opacity-0 data-starting-style:opacity-0 data-swiping:duration-0" />
       <BaseDrawer.Viewport className="fixed inset-0 z-50 flex items-end justify-center">
         <BaseDrawer.Popup
           initialFocus={() => bodyRef.current?.querySelector<HTMLElement>(firstField) ?? true}
@@ -51,7 +51,7 @@ export function DrawerContent({
             "relative flex max-h-[calc(100dvh-3rem)] w-full max-w-160 flex-col rounded-t-xl bg-bg-surface-raised pt-2 shadow-modal outline-hidden",
             // Fills the gap when people pull it further up.
             "after:absolute after:inset-x-0 after:top-full after:h-24 after:bg-inherit",
-            "translate-y-(--drawer-swipe-movement-y) transition-transform duration-300 ease-out data-ending-style:translate-y-full data-starting-style:translate-y-full data-swiping:duration-0 data-swiping:select-none motion-reduce:transition-none",
+            "translate-y-(--drawer-swipe-movement-y) transition-transform duration-slow data-ending-style:translate-y-full data-starting-style:translate-y-full data-swiping:duration-0 data-swiping:select-none",
             size === "tall" && "h-140",
             className,
           )}

@@ -36,7 +36,7 @@ export function Toggle({
       aria-label={showLabel ? undefined : label}
       onPressedChange={(pressed) => onPressedChange?.(pressed)}
       className={cn(
-        "inline-flex w-fit cursor-pointer items-center justify-center gap-1.5 rounded-md text-text-primary transition-colors duration-100 select-none [&>svg]:size-icon-sm",
+        "inline-flex w-fit cursor-pointer items-center justify-center gap-1.5 rounded-md text-text-primary transition-colors duration-fast select-none [&>svg]:size-icon-sm",
         size === "sm" ? "h-control-sm min-w-7 px-1.5 type-body-small-strong" : "h-control-md min-w-9 px-2 type-body-default-strong",
         "not-data-disabled:hover:bg-bg-hover data-disabled:cursor-not-allowed data-disabled:text-text-disabled",
         "data-pressed:bg-accent-subtle not-data-disabled:data-pressed:text-accent-text not-data-disabled:data-pressed:hover:bg-accent-subtle-hover",

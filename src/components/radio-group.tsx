@@ -6,10 +6,14 @@ import { focusOuter } from "../lib/focus.js";
 import { tagDot, type TagColor } from "./badge.js";
 
 const ring = cn(
-  "size-4 shrink-0 rounded-full border border-border-input bg-bg-surface transition-colors duration-100",
+  "size-4 shrink-0 rounded-full border border-border-input bg-bg-surface transition-colors duration-fast",
   "data-checked:border-[5px] data-checked:border-accent-default",
   "data-disabled:border-border-default data-disabled:bg-bg-disabled data-checked:data-disabled:border-text-disabled",
+  "not-data-disabled:data-invalid:border-status-danger-default",
 );
+
+/** Inside a Field with an error, Base UI marks the radios by itself. */
+const invalidRadio = (error: React.ReactNode) => Boolean(error) && { "data-invalid": "" };
 
 interface GroupProps<Value extends string> {
   /** The question above the options. */
@@ -29,13 +33,19 @@ interface GroupProps<Value extends string> {
   className?: string;
 }
 
-interface GroupFrameProps<Value extends string> extends GroupProps<Value> {
+interface CheckedGroupProps<Value extends string> extends GroupProps<Value> {
+  /** Say how to fix it, such as 請選一個選項. It shows below the options, and the rings turn red. */
+  error?: React.ReactNode;
+}
+
+interface GroupFrameProps<Value extends string> extends CheckedGroupProps<Value> {
   listClassName: string;
   children: React.ReactNode;
 }
 
 function Group<Value extends string>({
   label,
+  error,
   onValueChange,
   className,
   listClassName,
@@ -43,9 +53,11 @@ function Group<Value extends string>({
   ...props
 }: GroupFrameProps<Value>) {
   const labelId = React.useId();
+  const errorId = React.useId();
   return (
     <BaseRadioGroup
       aria-labelledby={labelId}
+      {...(Boolean(error) && { "aria-invalid": true, "aria-describedby": errorId })}
       onValueChange={(value) => onValueChange?.(value as Value)}
       className={cn("flex flex-col gap-2", className)}
       {...props}
@@ -54,6 +66,11 @@ function Group<Value extends string>({
         {label}
       </span>
       <div className={listClassName}>{children}</div>
+      {error && (
+        <span id={errorId} className="type-caption text-status-danger-text">
+          {error}
+        </span>
+      )}
     </BaseRadioGroup>
   );
 }
@@ -68,7 +85,7 @@ export interface RadioOption<Value extends string = string> {
   disabled?: boolean;
 }
 
-export interface RadioGroupProps<Value extends string = string> extends GroupProps<Value> {
+export interface RadioGroupProps<Value extends string = string> extends CheckedGroupProps<Value> {
   /** The options, in order. */
   options: readonly RadioOption<Value>[];
   /** Below each other, or side by side for a few short options. */
@@ -97,11 +114,12 @@ export function RadioGroup<Value extends string = string>({
           <BaseRadio.Root
             value={option.value}
             disabled={option.disabled}
+            {...invalidRadio(props.error)}
             className={cn(
               ring,
               focusOuter,
-              "group-hover/radio:not-data-disabled:data-unchecked:border-accent-default group-hover/radio:not-data-disabled:data-unchecked:bg-accent-subtle",
-              "group-hover/radio:not-data-disabled:data-checked:border-accent-hover",
+              "group-hover/radio:not-data-disabled:not-data-invalid:data-unchecked:border-accent-default group-hover/radio:not-data-disabled:not-data-invalid:data-unchecked:bg-accent-subtle",
+              "group-hover/radio:not-data-disabled:not-data-invalid:data-checked:border-accent-hover",
             )}
           />
           {option.label}
@@ -117,7 +135,7 @@ export interface ChoiceCardOption<Value extends string = string> extends RadioOp
   description?: string;
 }
 
-export interface ChoiceCardGroupProps<Value extends string = string> extends GroupProps<Value> {
+export interface ChoiceCardGroupProps<Value extends string = string> extends CheckedGroupProps<Value> {
   /** The options, in order. */
   options: readonly ChoiceCardOption<Value>[];
   /** Cards side by side. On a narrow page they go below each other. */
@@ -141,7 +159,7 @@ export function ChoiceCardGroup<Value extends string = string>({
           <label
             key={option.value}
             className={cn(
-              "flex items-start gap-3 rounded-md border bg-bg-surface p-4 transition-colors duration-100",
+              "flex items-start gap-3 rounded-md border bg-bg-surface p-4 transition-colors duration-fast",
               "has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-border-focus",
               disabled
                 ? "cursor-not-allowed border-border-default bg-bg-disabled"
@@ -149,6 +167,7 @@ export function ChoiceCardGroup<Value extends string = string>({
                     "cursor-pointer border-border-strong not-has-data-checked:hover:bg-bg-hover",
                     // The second pixel of the border is drawn inside, so the text does not move.
                     "has-data-checked:border-accent-default has-data-checked:bg-accent-subtle has-data-checked:inset-ring has-data-checked:inset-ring-accent-default",
+                    "has-data-invalid:border-status-danger-default has-data-invalid:inset-ring-status-danger-default",
                   ],
             )}
           >
@@ -156,6 +175,7 @@ export function ChoiceCardGroup<Value extends string = string>({
               <BaseRadio.Root
                 value={option.value}
                 disabled={option.disabled}
+                {...invalidRadio(props.error)}
                 className={cn(ring, "outline-hidden")}
               />
             </span>
@@ -203,13 +223,13 @@ export function ColorChoiceGroup<Value extends TagColor = TagColor>({
           key={option.value}
           className={cn(
             "group/color relative flex min-w-9 flex-col items-center gap-1",
-            props.disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer",
+            props.disabled ? "cursor-not-allowed" : "cursor-pointer",
           )}
         >
           <span
             className={cn(
-              "flex size-9 items-center justify-center rounded-full border border-transparent transition-colors duration-100",
-              !props.disabled && "group-hover/color:border-border-strong group-hover/color:bg-bg-hover",
+              "flex size-9 items-center justify-center rounded-full border border-transparent transition-colors duration-fast",
+              props.disabled ? "opacity-40" : "group-hover/color:border-border-strong group-hover/color:bg-bg-hover",
               "group-has-data-checked/color:border-2 group-has-focus-visible/color:border-0! group-has-focus-visible/color:inset-shadow-focus-ring",
               swatch[option.value],
             )}
@@ -217,7 +237,12 @@ export function ColorChoiceGroup<Value extends TagColor = TagColor>({
             <span className={cn("size-4 rounded-full", tagDot[option.value])} />
           </span>
           <BaseRadio.Root value={option.value} className="absolute inset-x-0 top-0 mx-auto size-9 rounded-full outline-hidden" />
-          <span className="type-caption text-text-secondary group-has-data-checked/color:type-caption-strong group-has-data-checked/color:text-text-primary">
+          <span
+            className={cn(
+              "type-caption group-has-data-checked/color:type-caption-strong",
+              props.disabled ? "text-text-disabled" : "text-text-secondary group-has-data-checked/color:text-text-primary",
+            )}
+          >
             {option.label}
           </span>
         </label>

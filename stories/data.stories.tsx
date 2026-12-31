@@ -17,7 +17,7 @@ import {
   TableRow,
   type SortDirection,
 } from "../src/index.js";
-import { Ellipsis } from "../src/icons.js";
+import { EllipsisVertical } from "../src/icons.js";
 
 const meta = { title: "Components/Data" } satisfies Meta;
 export default meta;
@@ -177,7 +177,7 @@ export const TableSelection: Story = {
                 <TableCell truncate>{`long-department-name.${person.email}`}</TableCell>
                 <TableCell>
                   <IconButton size="sm" label={`${person.name}的更多動作`}>
-                    <Ellipsis />
+                    <EllipsisVertical />
                   </IconButton>
                 </TableCell>
               </TableRow>
@@ -223,11 +223,11 @@ export const Paginations: Story = {
     );
   },
   play: async ({ canvas }) => {
-    await expect(canvas.getByText("第 1–20 筆，共 1,284 筆")).toBeVisible();
+    await expect(canvas.getByText("共 1,284 筆・第 1–20 筆")).toBeVisible();
     await expect(canvas.getAllByRole("button", { name: "上一頁" })[0]).toBeDisabled();
     await userEvent.click(canvas.getByRole("button", { name: "第 65 頁" }));
     await expect(canvas.getByRole("button", { name: "第 65 頁" })).toHaveAttribute("aria-current", "page");
-    await expect(canvas.getByText("第 1,281–1,284 筆，共 1,284 筆")).toBeVisible();
+    await expect(canvas.getByText("共 1,284 筆・第 1,281–1,284 筆")).toBeVisible();
     await expect(canvas.getAllByRole("button", { name: "下一頁" })[0]).toBeDisabled();
     await userEvent.click(canvas.getByRole("button", { name: "第 63 頁" }));
     await userEvent.click(canvas.getAllByRole("button", { name: "上一頁" })[0]!);

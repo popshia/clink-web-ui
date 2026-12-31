@@ -1,6 +1,6 @@
 /** The surface shared by the Select list and menus. */
 export const popupSurface =
-  "rounded-lg border border-border-default bg-bg-surface-raised p-1.5 shadow-popover outline-hidden transition-opacity duration-100 data-ending-style:opacity-0 data-starting-style:opacity-0";
+  "rounded-lg border border-border-default bg-bg-surface-raised p-1.5 shadow-popover outline-hidden transition-opacity duration-base data-ending-style:opacity-0 data-starting-style:opacity-0";
 
 /** One line in a menu or list. */
 export const popupItem =

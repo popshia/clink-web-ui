@@ -93,6 +93,8 @@ export function Select<Value extends string = string>({
           controlBox,
           controlHover,
           "flex cursor-pointer items-center gap-2 text-start select-none",
+          // While the list is open, the focus is in the list.
+          "data-popup-open:outline-2 data-popup-open:-outline-offset-2 data-popup-open:outline-border-focus",
           "data-readonly:cursor-default data-readonly:border-border-subtle data-readonly:bg-bg-subtle data-readonly:select-text",
           className,
         )}
@@ -113,7 +115,7 @@ export function Select<Value extends string = string>({
         )}
       </BaseSelect.Trigger>
       <BaseSelect.Portal>
-        <BaseSelect.Positioner alignItemWithTrigger={false} align="start" sideOffset={4} className="z-50">
+        <BaseSelect.Positioner alignItemWithTrigger={false} align="start" sideOffset={6} className="z-50">
           <BaseSelect.Popup className={cn(popupSurface, "w-(--anchor-width) min-w-40")}>
             <BaseSelect.List className="max-h-58.5 overflow-y-auto [scrollbar-color:var(--border-strong)_transparent] [scrollbar-width:thin]">
               {options.map((option) => (
@@ -123,7 +125,7 @@ export function Select<Value extends string = string>({
                   disabled={option.disabled}
                   className={cn(
                     popupItem,
-                    "data-selected:bg-accent-subtle data-selected:text-accent-text data-selected:data-highlighted:bg-accent-subtle-hover",
+                    "data-selected:bg-accent-subtle data-selected:text-accent-text data-selected:data-highlighted:bg-accent-subtle-hover data-selected:focus-visible:data-highlighted:bg-accent-subtle",
                   )}
                 >
                   {option.dot && (

@@ -52,7 +52,7 @@ export function StatCard({
           card,
           "flex min-w-0 flex-col gap-3 px-5 py-4",
           isLink &&
-            "transition-colors duration-100 hover:border-border-strong focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-border-focus",
+            "transition-colors duration-fast hover:border-border-strong focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-border-focus",
           className,
         ),
         children: (

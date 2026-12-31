@@ -173,7 +173,7 @@ export function SidebarItem({ icon, label, active, count, render, className, ...
         "aria-current": active ? "page" : undefined,
         "aria-label": collapsed ? (countText ? `${label} (${countText})` : label) : undefined,
         className: cn(
-          "relative flex h-10 shrink-0 items-center rounded-md transition-colors duration-100",
+          "relative flex h-10 shrink-0 items-center rounded-md transition-colors duration-fast",
           navFocus,
           collapsed ? "w-10 justify-center" : "gap-3 px-3",
           active

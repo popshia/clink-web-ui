@@ -65,7 +65,7 @@ export function Slider({
           <BaseSlider.Thumb
             getAriaLabel={() => label}
             className={cn(
-              "group/thumb size-4.5 rounded-full border-2 border-accent-default bg-bg-surface transition-colors duration-100",
+              "group/thumb size-4.5 rounded-full border-2 border-accent-default bg-bg-surface transition-colors duration-fast",
               "has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-border-focus",
               "data-dragging:bg-accent-default data-disabled:border-border-strong",
               // The halo around the handle.

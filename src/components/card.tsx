@@ -48,7 +48,7 @@ export function Card({
             ? "border-accent-default inset-ring-1 inset-ring-accent-default"
             : "inset-ring-2 inset-ring-accent-default"),
         opens && [
-          "transition-[border-color,box-shadow] duration-100",
+          "transition-[border-color,box-shadow] duration-fast",
           !selected && "hover:border-border-strong hover:shadow-card",
           "has-[[data-cover]:focus-visible]:outline-2 has-[[data-cover]:focus-visible]:-outline-offset-2 has-[[data-cover]:focus-visible]:outline-border-focus",
           aboveCover,

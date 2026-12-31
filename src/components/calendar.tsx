@@ -22,9 +22,9 @@ const classNames: DayPickerProps["classNames"] = {
   week: "flex",
   day: "group/day size-9 p-0",
   day_button: cn(
-    "flex size-9 cursor-pointer items-center justify-center rounded-md type-numeric-data text-text-primary outline-hidden transition-colors duration-100",
+    "flex size-9 cursor-pointer items-center justify-center rounded-md type-numeric-data text-text-primary outline-hidden transition-colors duration-fast",
     "hover:bg-bg-hover focus-visible:inset-shadow-focus-ring disabled:cursor-not-allowed disabled:bg-transparent disabled:text-text-disabled",
-    "group-data-today/day:not-disabled:border group-data-today/day:not-disabled:border-accent-default group-data-today/day:not-disabled:text-accent-text",
+    "group-data-today/day:not-disabled:border group-data-today/day:not-disabled:border-accent-default group-data-today/day:group-not-data-selected/day:not-disabled:text-accent-text",
     "group-data-selected/day:not-disabled:bg-accent-default group-data-selected/day:not-disabled:text-text-on-accent group-data-selected/day:hover:not-disabled:bg-accent-hover",
   ),
   // The band behind a range. The ends cover half of their cell.

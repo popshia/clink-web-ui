@@ -3,7 +3,7 @@ import { Popover as BasePopover } from "@base-ui/react/popover";
 import { cn } from "../lib/cn.js";
 
 export const popoverSurface =
-  "rounded-lg border border-border-default bg-bg-surface-raised shadow-popover outline-hidden transition-opacity duration-100 data-ending-style:opacity-0 data-starting-style:opacity-0";
+  "rounded-lg border border-border-default bg-bg-surface-raised shadow-popover outline-hidden transition-opacity duration-base data-ending-style:opacity-0 data-starting-style:opacity-0";
 
 /** A small panel next to the button that opened it. Holds the trigger and the content. */
 export const Popover = BasePopover.Root;

@@ -1,6 +1,6 @@
 import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, fn, userEvent, waitFor } from "storybook/test";
+import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import {
   ChoiceCardGroup,
   ColorChoiceGroup,
@@ -107,6 +107,14 @@ export const RadioGroupStory: Story = {
           { value: "month", label: "每月" },
         ]}
       />
+      <RadioGroup
+        label="收件人"
+        error="請選一個選項"
+        options={[
+          { value: "me", label: "只有我" },
+          { value: "team", label: "整個團隊" },
+        ]}
+      />
     </div>
   ),
   play: async ({ canvas }) => {
@@ -115,13 +123,16 @@ export const RadioGroupStory: Story = {
     await userEvent.keyboard("{ArrowDown}");
     await expect(canvas.getByRole("radio", { name: "不通知" })).toBeChecked();
     await expect(canvas.getByRole("radiogroup", { name: "頻率" })).toBeVisible();
+    const people = canvas.getByRole("radiogroup", { name: "收件人" });
+    await expect(people).toBeInvalid();
+    await expect(people).toHaveAccessibleDescription("請選一個選項");
   },
 };
 
 export const ChoiceCards: Story = {
   name: "Choice Card",
   render: () => (
-    <div className="max-w-140">
+    <div className="flex max-w-140 flex-col gap-6">
       <ChoiceCardGroup
         label="角色"
         defaultValue="viewer"
@@ -132,34 +143,55 @@ export const ChoiceCards: Story = {
           { value: "owner", label: "擁有者", description: "只能有一位。", disabled: true },
         ]}
       />
+      <ChoiceCardGroup
+        label="方案"
+        error="請選一個方案"
+        options={[
+          { value: "month", label: "每月付款", description: "隨時可以取消。" },
+          { value: "year", label: "每年付款", description: "一次付一整年，比較便宜。" },
+        ]}
+      />
     </div>
   ),
   play: async ({ canvas }) => {
-    const cards = canvas.getAllByRole("radio").map((radio) => radio.closest("label")!);
+    const cards = within(canvas.getByRole("radiogroup", { name: "角色" })).getAllByRole("radio").map((radio) => radio.closest("label")!);
     const sizes = new Set(cards.map((card) => `${card.offsetWidth}x${card.offsetHeight}`));
     await expect(sizes.size).toBe(1);
     await userEvent.click(canvas.getByText("可以新增與修改資料。"));
     await expect(canvas.getByRole("radio", { name: /編輯者/ })).toBeChecked();
     // Picking a card must not change its size.
     await expect(new Set(cards.map((card) => `${card.offsetWidth}x${card.offsetHeight}`))).toEqual(sizes);
+    await expect(canvas.getByRole("radiogroup", { name: "方案" })).toHaveAccessibleDescription("請選一個方案");
   },
 };
 
 export const ColorChoices: Story = {
   name: "Color Choice",
   render: () => (
-    <ColorChoiceGroup
-      label="標籤顏色"
-      defaultValue="violet"
-      options={[
-        { value: "violet", label: "紫色" },
-        { value: "blue", label: "藍色" },
-        { value: "teal", label: "青色" },
-        { value: "amber", label: "橘色" },
-      ]}
-    />
+    <div className="flex flex-col gap-6">
+      <ColorChoiceGroup
+        label="標籤顏色"
+        defaultValue="violet"
+        options={[
+          { value: "violet", label: "紫色" },
+          { value: "blue", label: "藍色" },
+          { value: "teal", label: "青色" },
+          { value: "amber", label: "橘色" },
+        ]}
+      />
+      <ColorChoiceGroup
+        disabled
+        label="停用"
+        defaultValue="green"
+        options={[
+          { value: "green", label: "綠色" },
+          { value: "red", label: "紅色" },
+        ]}
+      />
+    </div>
   ),
   play: async ({ canvas }) => {
+    await expect(canvas.getByRole("radio", { name: "綠色" })).toHaveAttribute("aria-disabled", "true");
     await userEvent.click(canvas.getByText("藍色"));
     await expect(canvas.getByRole("radio", { name: "藍色" })).toBeChecked();
     await userEvent.keyboard("{ArrowRight}");
@@ -227,6 +259,7 @@ export const FilePickerStory: Story = {
           status="error"
           statusText="檔案讀取失敗，請重新選擇"
         />
+        <FilePicker {...shared} disabled aria-label="停用" file={null} hint="上傳完成後才能再選一個檔案" />
       </div>
     );
   },

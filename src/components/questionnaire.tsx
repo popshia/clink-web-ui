@@ -174,7 +174,7 @@ export function Questionnaire({
             <label
               key={option.value}
               className={cn(
-                "flex min-h-10.5 items-center gap-3 rounded-md border px-3 py-2 type-body-default transition-colors duration-100",
+                "flex min-h-10.5 items-center gap-3 rounded-md border px-3 py-2 type-body-default transition-colors duration-fast",
                 "has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-border-focus",
                 chosen.has(option.value) ? "border-accent-default" : "border-border-default",
                 option.disabled

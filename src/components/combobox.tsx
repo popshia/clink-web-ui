@@ -103,7 +103,7 @@ export function Combobox<Value extends string = string>(props: ComboboxProps<Val
         ref={boxRef}
         {...(invalid && { "data-invalid": "" })}
         className={cn(
-          "flex h-fit min-h-control-md w-full cursor-text items-center gap-1.5 rounded-md border border-border-input bg-bg-surface py-1.25 pe-2 ps-3 transition-colors duration-100",
+          "flex h-fit min-h-control-md w-full cursor-text items-center gap-1.5 rounded-md border border-border-input bg-bg-surface py-1.25 pe-2 ps-3 transition-colors duration-fast",
           controlHover,
           "has-[input:focus]:outline-2 has-[input:focus]:-outline-offset-2 has-[input:focus]:outline-border-focus",
           "data-invalid:border-status-danger-default",

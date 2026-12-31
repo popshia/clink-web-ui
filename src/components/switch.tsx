@@ -25,14 +25,14 @@ export function Switch({ label, disabled, className, ...props }: SwitchProps) {
       <BaseSwitch.Root
         disabled={disabled}
         className={cn(
-          "flex h-5 w-9 shrink-0 items-center rounded-full bg-border-input p-0.5 transition-colors duration-150",
+          "flex h-5 w-9 shrink-0 items-center rounded-full bg-border-input p-0.5 transition-colors duration-fast",
           focusOuter,
           "group-hover/switch:bg-icon-secondary data-checked:bg-accent-default group-hover/switch:data-checked:bg-accent-hover",
           "data-disabled:bg-bg-pressed group-hover/switch:data-disabled:bg-bg-pressed",
         )}
         {...props}
       >
-        <BaseSwitch.Thumb className="size-4 rounded-full bg-bg-surface shadow-raised transition-transform duration-150 data-checked:translate-x-4 rtl:data-checked:-translate-x-4" />
+        <BaseSwitch.Thumb className="size-4 rounded-full bg-bg-surface shadow-raised transition-transform duration-fast data-checked:translate-x-4 rtl:data-checked:-translate-x-4" />
       </BaseSwitch.Root>
       {label}
     </label>

@@ -82,7 +82,7 @@ export function BubbleReactions({ value, defaultValue = null, onValueChange, cla
             onValueChange?.(next);
           }}
           className={cn(
-            "flex size-6 cursor-pointer items-center justify-center rounded-full transition-colors duration-100",
+            "flex size-6 cursor-pointer items-center justify-center rounded-full transition-colors duration-fast",
             picked === name ? "bg-accent-subtle text-accent-text" : "text-icon-secondary hover:bg-bg-hover",
             focusInset,
           )}

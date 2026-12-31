@@ -138,7 +138,6 @@ function TimeInput({ label, value, onValueChange }: TimeInputProps) {
           const time = parseTime(value);
           if (time) onValueChange(formatTime(withTime(new Date(), time)));
         }}
-        inputClassName="type-numeric-data"
       />
     </Field>
   );
@@ -337,12 +336,12 @@ export function DateRangePicker({
       {showTime && (
         <div className="grid grid-cols-2 gap-6 border-t border-border-subtle pt-3">
           <TimeInput
-            label={draft ? `${messages.start}・${formatDate(draft.from)}` : messages.start}
+            label={draft ? `${messages.start}${messages.separator}${formatDate(draft.from)}` : messages.start}
             value={start}
             onValueChange={setStart}
           />
           <TimeInput
-            label={last ? `${messages.end}・${formatDate(last)}` : messages.end}
+            label={last ? `${messages.end}${messages.separator}${formatDate(last)}` : messages.end}
             value={end}
             onValueChange={setEnd}
           />
@@ -355,7 +354,7 @@ export function DateRangePicker({
         >
           {backwards
             ? messages.endBeforeStart
-            : [draft && last && messages.days(countDays(draft.from, last)), hint].filter(Boolean).join("・")}
+            : [draft && last && messages.days(countDays(draft.from, last)), hint].filter(Boolean).join(messages.separator)}
         </span>
         <Button variant="secondary" size="sm" onClick={() => setOpen(false)}>
           {messages.cancel}

@@ -65,7 +65,7 @@ export function NotificationPanel({ notifications, onSelect, onMarkAllAsRead, fo
             {unread > 0 && (
               <span
                 aria-hidden
-                className="absolute top-1.5 inset-e-1.5 size-2 rounded-full bg-status-danger-default ring-2 ring-bg-surface"
+                className="absolute top-1.5 inset-e-1.5 size-2 rounded-full bg-status-danger-default"
               />
             )}
           </IconButton>
@@ -108,7 +108,7 @@ export function NotificationPanel({ notifications, onSelect, onMarkAllAsRead, fo
                       onSelect(notification);
                     }}
                     className={cn(
-                      "flex w-full cursor-pointer items-start gap-3 px-4 py-3 text-start transition-colors duration-100 hover:bg-bg-hover",
+                      "flex w-full cursor-pointer items-start gap-3 px-4 py-3 text-start transition-colors duration-fast hover:bg-bg-hover",
                       focusInset,
                     )}
                   >

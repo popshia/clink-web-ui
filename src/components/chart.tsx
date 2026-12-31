@@ -1,6 +1,6 @@
 import * as React from "react";
 import { cn } from "../lib/cn.js";
-import { axisTicks, labelIndexes, percentages, slicePath } from "../lib/chart.js";
+import { axisHalves, axisTicks, labelIndexes, percentages, slicePath, spreadIndexes } from "../lib/chart.js";
 import { useMessages } from "../lib/messages.js";
 
 /*
@@ -8,7 +8,10 @@ import { useMessages } from "../lib/messages.js";
  * without measuring the page.
  */
 
-/** 1 to 5 are the chart colors. `accent` is the main color, `muted` a gray for the less important part. */
+/**
+ * 1 to 5 are the chart colors. `accent` is the main color, `muted` a gray for the
+ * less important part. A BarChart draws `muted` as an outline.
+ */
 export type ChartColor = 1 | 2 | 3 | 4 | 5 | "accent" | "muted";
 
 const fills: Record<ChartColor, string> = {
@@ -62,18 +65,29 @@ interface SeriesChartProps extends FrameProps {
 
 const plain = (value: number) => value.toLocaleString("en-US");
 
-function Swatch({ color, className }: { color: ChartColor; className?: string }) {
-  return <span aria-hidden className={cn("size-2.5 shrink-0 rounded-[2px]", fills[color], className)} />;
+/** An outline differs from a filled bar by more than its color. The line is drawn inside, so it adds no height. */
+const outline = "bg-bg-surface inset-ring-[1.5px] inset-ring-border-input";
+
+function Swatch({ color, outlined, className }: { color: ChartColor; outlined?: boolean; className?: string }) {
+  return (
+    <span aria-hidden className={cn("size-2.5 shrink-0 rounded-[2px]", outlined ? outline : fills[color], className)} />
+  );
 }
 
 function Frame({
   title,
   legend,
   legendClassName = "gap-x-4",
+  swatchClassName,
   className,
   children,
   ...props
-}: FrameProps & { legendClassName?: string; legend?: { name: string; color: ChartColor }[]; children: React.ReactNode }) {
+}: FrameProps & {
+  legendClassName?: string;
+  swatchClassName?: string;
+  legend?: { name: string; color: ChartColor; outlined?: boolean }[];
+  children: React.ReactNode;
+}) {
   return (
     <figure
       className={cn(
@@ -86,9 +100,9 @@ function Frame({
         <span className="type-heading-h3 text-text-primary">{title}</span>
         {legend && legend.length > 1 && (
           <span aria-hidden className={cn("flex flex-wrap gap-y-1", legendClassName)}>
-            {legend.map(({ name, color }) => (
+            {legend.map(({ name, color, outlined }) => (
               <span key={name} className="flex items-center gap-1.5 type-caption text-text-secondary">
-                <Swatch color={color} />
+                <Swatch color={color} outlined={outlined} className={swatchClassName} />
                 {name}
               </span>
             ))}
@@ -101,7 +115,14 @@ function Frame({
 }
 
 /** The same numbers for screen readers. */
-function HiddenTable({ title, labels, series, formatValue = plain, formatLabel }: SeriesChartProps) {
+function HiddenTable({
+  title,
+  labels,
+  series,
+  formatValue = plain,
+  formatLabel,
+  current,
+}: SeriesChartProps & { current?: number }) {
   const messages = useMessages();
   return (
     <div className="sr-only">
@@ -119,7 +140,7 @@ function HiddenTable({ title, labels, series, formatValue = plain, formatLabel }
         </thead>
         <tbody>
           {labels.map((label, index) => (
-            <tr key={index}>
+            <tr key={index} aria-current={index === current ? "time" : undefined}>
               <th scope="row">{formatLabel?.(label, index) ?? label}</th>
               {series.map(({ name, values }) => {
                 const value = values[index];
@@ -137,26 +158,28 @@ function Tooltip({
   title,
   rows,
   position,
+  className,
 }: {
   title: string;
-  rows: { name: string; color: ChartColor; value: string }[];
+  rows: { name: string; color: ChartColor; outlined?: boolean; value: string }[];
   /** 0 to 100, from the left of the plot. */
   position: number;
+  className?: string;
 }) {
   return (
     <div
       // Beside the mark, on the side with more room.
       style={position > 50 ? { right: `${100 - position}%` } : { left: `${position}%` }}
-      className={cn("pointer-events-none absolute top-0 z-10", position > 50 ? "pr-3" : "pl-3")}
+      className={cn("pointer-events-none absolute top-0 z-10", position > 50 ? "pr-3" : "pl-3", className)}
     >
       <div
         role="status"
         className="flex min-w-36.5 flex-col gap-1 rounded-md border border-border-default bg-bg-surface-raised px-3 py-2 shadow-popover"
       >
         <span className="type-caption-strong whitespace-nowrap text-text-primary">{title}</span>
-        {rows.map(({ name, color, value }) => (
+        {rows.map(({ name, color, outlined, value }) => (
           <span key={name} className="flex items-center gap-2">
-            <Swatch color={color} className="size-2" />
+            <Swatch color={color} outlined={outlined} className="size-2" />
             <span className="flex-1 type-caption whitespace-nowrap text-text-secondary">{name}</span>
             <span className="type-numeric-data text-text-primary">{value}</span>
           </span>
@@ -206,83 +229,168 @@ const hasData = (labels: readonly string[], series: readonly ChartSeries[]) =>
 export interface BarChartProps extends SeriesChartProps {
   /** The height of the bars in pixels. */
   height?: number;
+  /**
+   * The position in `labels` of the hour, day or month in progress, starting at 0.
+   * Its bar is darker and its label says Now (現在). Use `null` for the values still to come.
+   */
+  current?: number;
+  /** Replaces Now (現在) below the current bar, such as 今天 in a chart of days. */
+  currentLabel?: string;
+  /** Three values beside the bars, from zero, with grid lines. Leave it on unless the exact size does not matter. */
+  axis?: boolean;
+  /** Writes a number on the axis, such as 10K. */
+  formatTick?: (value: number) => string;
 }
 
-/** Amounts per hour, day or month. With several series, each bar shows the total and its parts. */
-export function BarChart({ height = 80, className, ...props }: BarChartProps) {
+/**
+ * Amounts per hour, day or month, best for one or two series. Each bar shows the
+ * total and its parts. Of two series, the second is drawn as an outline.
+ */
+export function BarChart({
+  height = 80,
+  current,
+  currentLabel,
+  axis = true,
+  formatTick = plain,
+  className,
+  ...props
+}: BarChartProps) {
   const { title, labels, series, formatValue = plain, formatLabel, ...rest } = props;
   const messages = useMessages();
   const { active, setActive, keyboard } = useActive(labels.length);
-  const colors = series.map(({ color }, index) => colorOf(color, index, series.length < 3 ? ["accent", "muted"] : order));
+  const looks = series.map(({ color }, index) => {
+    const look = colorOf(color, index, series.length < 3 ? ["accent", "muted"] : order);
+    return { color: look, outlined: look === "muted" };
+  });
   const filled = hasData(labels, series);
   const totals = labels.map((_, index) => series.reduce((sum, { values }) => sum + Math.max(0, values[index] ?? 0), 0));
-  const max = Math.max(...totals, 0) || 1;
-  const shown = new Set(labelIndexes(labels.length, 6));
+  const counted = series.every(({ values }) => values.every((value) => Number.isInteger(value ?? 0)));
+  const ticks = axisHalves(Math.max(...totals, 0), counted);
+  const max = ticks[2];
+
+  // Many narrow bars have a label now and then, few wide ones a label below each.
+  const dense = labels.length > 12;
+  const last = labels.length - 1;
+  const shown = new Set(labelIndexes(labels.length, dense ? 4 : 7));
+  if (dense) {
+    // The end of the time is always there, unless the label before it is close.
+    if (last - Math.max(...shown) >= Math.ceil(labels.length / 4) / 2) shown.add(last);
+    // Leaves space for the current label.
+    if (filled && current !== undefined) {
+      for (const index of shown) if (Math.abs(index - current) <= labels.length / 24) shown.delete(index);
+    }
+  }
 
   return (
-    <Frame title={title} legend={series.map(({ name }, i) => ({ name, color: colors[i]! }))} legendClassName="gap-x-3" className={className} {...rest}>
+    <Frame
+      title={title}
+      legend={series.map(({ name }, i) => ({ name, ...looks[i]! }))}
+      legendClassName="gap-x-3"
+      swatchClassName="rounded-xs"
+      className={className}
+      {...rest}
+    >
       {/* Time runs from left to right in every language. */}
-      <div dir="ltr" className="flex flex-col gap-4">
-        {filled ? (
+      <div dir="ltr" className="flex gap-2">
+        {filled && axis && (
           <div
-            role="img"
-            aria-label={`${title}・${messages.chartKeys}`}
-            {...keyboard}
-            style={{ height }}
-            className={cn("relative flex border-b border-border-default", labels.length > 12 ? "gap-0" : "gap-1", plotFocus)}
+            aria-hidden
+            // Half a line more above and below, so each number is centered on its line.
+            style={{ height: height + 16 }}
+            className="flex shrink-0 flex-col justify-between text-end type-caption whitespace-nowrap text-text-secondary"
           >
-            {labels.map((_, index) => (
-              <div
-                key={index}
-                onPointerEnter={() => setActive(index)}
-                // The space above a low bar also reacts.
-                className="flex h-full min-w-0 flex-1 justify-center px-0.5"
-              >
-                <div
+            {[...ticks].reverse().map((tick) => (
+              <span key={tick}>{formatTick(tick)}</span>
+            ))}
+          </div>
+        )}
+        <div className="flex min-w-0 flex-1 flex-col gap-2 pt-2">
+          {filled ? (
+            <div
+              role="img"
+              aria-label={`${title}${messages.separator}${messages.chartKeys}`}
+              {...keyboard}
+              style={{ height }}
+              className={cn("relative border-b border-border-default", plotFocus, "rounded-b-none")}
+            >
+              {axis && (
+                <>
+                  <span className="absolute inset-x-0 top-0 h-px bg-chart-grid" />
+                  <span className="absolute inset-x-0 top-1/2 h-px bg-chart-grid" />
+                </>
+              )}
+              {/* The space between two bars belongs to them, so the tooltip does not flicker. */}
+              <div className={cn("absolute inset-y-0", dense ? "-inset-x-0.5 flex" : "inset-x-0 flex gap-1")}>
+                {labels.map((_, index) => (
+                  <div
+                    key={index}
+                    onPointerEnter={() => setActive(index)}
+                    // The space above a low bar also reacts.
+                    className="flex h-full min-w-0 flex-1 justify-center px-0.5"
+                  >
+                    <div
+                      className={cn(
+                        "flex h-full w-full max-w-10 flex-col-reverse gap-0.5 transition-opacity duration-fast",
+                        active !== null && active !== index && "opacity-45",
+                      )}
+                    >
+                      {series.map(({ name, values }, part) => {
+                        const value = Math.max(0, values[index] ?? 0);
+                        if (value === 0) return null;
+                        const { color, outlined } = looks[part]!;
+                        const top = series.slice(part + 1).every((other) => !(Number(other.values[index]) > 0));
+                        return (
+                          <span
+                            key={name}
+                            style={{ height: `${(value / max) * 100}%` }}
+                            className={cn(
+                              "min-h-px w-full",
+                              outlined ? outline : index === current && color === "accent" ? "bg-accent-hover" : fills[color],
+                              top && "rounded-t-[2px]",
+                            )}
+                          />
+                        );
+                      })}
+                    </div>
+                  </div>
+                ))}
+              </div>
+              {active !== null && (
+                <Tooltip
+                  className="-top-2"
+                  title={formatLabel?.(labels[active]!, active) ?? labels[active]!}
+                  position={((active + (active + 0.5 > labels.length / 2 ? 0 : 1)) / labels.length) * 100}
+                  rows={series.map(({ name, values }, i) => ({
+                    name,
+                    ...looks[i]!,
+                    value: values[active] == null ? "—" : formatValue(values[active]!),
+                  }))}
+                />
+              )}
+            </div>
+          ) : (
+            <NoData height={height} line />
+          )}
+          <div aria-hidden className={cn("flex h-4.5", !dense && "gap-1")}>
+            {labels.map((label, index) => {
+              const isCurrent = filled && index === current;
+              return (
+                <span
+                  key={index}
                   className={cn(
-                    "flex h-full w-full max-w-10 flex-col-reverse gap-0.5 transition-opacity duration-100",
-                    active !== null && active !== index && "opacity-45",
+                    "flex min-w-0 flex-1 type-caption whitespace-nowrap text-text-secondary",
+                    isCurrent && "text-text-primary",
+                    !dense || isCurrent ? "justify-center" : index === last ? "justify-end" : "justify-start",
                   )}
                 >
-                  {series.map(({ name, values }, part) => {
-                    const value = Math.max(0, values[index] ?? 0);
-                    if (value === 0) return null;
-                    const top = series.slice(part + 1).every((other) => !(Number(other.values[index]) > 0));
-                    return (
-                      <span
-                        key={name}
-                        style={{ height: `${(value / max) * 100}%` }}
-                        className={cn("min-h-px w-full", fills[colors[part]!], top && "rounded-t-[3px]")}
-                      />
-                    );
-                  })}
-                </div>
-              </div>
-            ))}
-            {active !== null && (
-              <Tooltip
-                title={formatLabel?.(labels[active]!, active) ?? labels[active]!}
-                position={((active + (active + 0.5 > labels.length / 2 ? 0 : 1)) / labels.length) * 100}
-                rows={series.map(({ name, values }, i) => ({
-                  name,
-                  color: colors[i]!,
-                  value: values[active] == null ? "—" : formatValue(values[active]!),
-                }))}
-              />
-            )}
+                  {isCurrent ? <span>{currentLabel ?? messages.now}</span> : shown.has(index) && <span>{label}</span>}
+                </span>
+              );
+            })}
           </div>
-        ) : (
-          <NoData height={height} line />
-        )}
-        <div aria-hidden className="flex h-4.5">
-          {labels.map((label, index) => (
-            <span key={index} className="flex min-w-0 flex-1 justify-center type-caption whitespace-nowrap text-text-secondary">
-              {shown.has(index) && <span>{label}</span>}
-            </span>
-          ))}
         </div>
       </div>
-      {filled && <HiddenTable {...props} />}
+      {filled && <HiddenTable {...props} current={current} />}
     </Frame>
   );
 }
@@ -319,8 +427,11 @@ export function LineChart({ area, height = 180, formatTick = plain, className, .
   const colors = series.map(({ color }, index) => colorOf(color, index));
   const filled = hasData(labels, series);
   const values = series.flatMap((one) => one.values.filter((value) => value !== null));
-  const ticks = axisTicks(Math.max(...values, 0));
-  const top = ticks.at(-1)!;
+  const largest = Math.max(...values, 0);
+  const scale = axisTicks(largest);
+  const top = scale.at(-1)!;
+  // No line above the largest value, where there is nothing to read.
+  const ticks = scale.filter((tick, index) => index < 2 || tick <= largest);
   const x = (index: number) => (labels.length > 1 ? (index / (labels.length - 1)) * 100 : 50);
   const y = (value: number) => 100 - (Math.max(0, value) / top) * 100;
 
@@ -335,7 +446,23 @@ export function LineChart({ area, height = 180, formatTick = plain, className, .
     return result.filter((piece) => piece.length > 0);
   };
 
-  const shown = labelIndexes(labels.length, 6);
+  const axisLabels = (
+    <div aria-hidden dir="ltr" className="relative h-4.5">
+      {spreadIndexes(labels.length).map((index) => (
+        <span
+          key={index}
+          style={{ left: `${x(index)}%` }}
+          className={cn(
+            "absolute type-caption whitespace-nowrap text-text-tertiary",
+            index === 0 && labels.length > 1 ? "" : index === labels.length - 1 ? "-translate-x-full" : "-translate-x-1/2",
+          )}
+        >
+          {labels[index]}
+        </span>
+      ))}
+    </div>
+  );
+
   return (
     <Frame
       title={title}
@@ -361,7 +488,7 @@ export function LineChart({ area, height = 180, formatTick = plain, className, .
           <div className="flex min-w-0 flex-1 flex-col gap-2">
             <div
               role="img"
-              aria-label={`${title}・${messages.chartKeys}`}
+              aria-label={`${title}${messages.separator}${messages.chartKeys}`}
               {...keyboard}
               onPointerMove={(event) => {
                 const box = event.currentTarget.getBoundingClientRect();
@@ -427,6 +554,7 @@ export function LineChart({ area, height = 180, formatTick = plain, className, .
               })}
               {active !== null && (
                 <Tooltip
+                  className={cn("top-4", x(active) > 50 ? "pr-5.5" : "pl-5.5")}
                   title={formatLabel?.(labels[active]!, active) ?? labels[active]!}
                   position={x(active)}
                   rows={series.map((one, i) => ({
@@ -437,24 +565,14 @@ export function LineChart({ area, height = 180, formatTick = plain, className, .
                 />
               )}
             </div>
-            <div aria-hidden className="relative h-4.5">
-              {shown.map((index) => (
-                <span
-                  key={index}
-                  style={{ left: `${x(index)}%` }}
-                  className={cn(
-                    "absolute type-caption whitespace-nowrap text-text-tertiary",
-                    index === 0 && labels.length > 1 ? "" : index === labels.length - 1 ? "-translate-x-full" : "-translate-x-1/2",
-                  )}
-                >
-                  {labels[index]}
-                </span>
-              ))}
-            </div>
+            {axisLabels}
           </div>
         </div>
       ) : (
-        <NoData height={height + 26} />
+        <div className="flex flex-col gap-2">
+          <NoData height={height} />
+          {axisLabels}
+        </div>
       )}
       {filled && <HiddenTable {...props} />}
     </Frame>
@@ -503,7 +621,7 @@ export function DonutChart({ title, parts, unit, formatValue = plain, className,
         <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
           <div
             role="img"
-            aria-label={`${title}・${messages.chartKeys}`}
+            aria-label={`${title}${messages.separator}${messages.chartKeys}`}
             {...keyboard}
             className={cn("relative size-40 shrink-0", plotFocus, "rounded-full")}
           >
@@ -518,7 +636,7 @@ export function DonutChart({ title, parts, unit, formatValue = plain, className,
                       fill="currentColor"
                       strokeWidth={value === total ? 0 : 2}
                       className={cn(
-                        "stroke-bg-surface transition-opacity duration-100",
+                        "stroke-bg-surface transition-opacity duration-fast",
                         inks[colors[index]!],
                         active !== null && active !== index && "opacity-45",
                       )}

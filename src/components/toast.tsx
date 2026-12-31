@@ -1,11 +1,11 @@
 import { useDirection } from "@base-ui/react/direction-provider";
 import { Toast as BaseToast } from "@base-ui/react/toast";
-import { CircleAlert, CircleCheck, Info, X } from "lucide-react";
+import { CircleAlert, CircleCheck, Info, TriangleAlert, X } from "lucide-react";
 import { cn } from "../lib/cn.js";
 import { useMessages } from "../lib/messages.js";
 import { IconButton } from "./button.js";
 
-type ToastType = "success" | "info" | "error";
+type ToastType = "success" | "info" | "warning" | "error";
 
 interface ToastData {
   type: ToastType;
@@ -43,16 +43,18 @@ function show(type: ToastType, message: string, { action, duration = 5000 }: Toa
 export const toast = {
   success: (message: string, options?: ToastOptions) => show("success", message, options),
   info: (message: string, options?: ToastOptions) => show("info", message, options),
+  warning: (message: string, options?: ToastOptions) => show("warning", message, options),
   error: (message: string, options?: Pick<ToastOptions, "action">) => show("error", message, options),
   close: () => {
     if (current) manager.close(current);
   },
 };
 
-const icons = { success: CircleCheck, info: Info, error: CircleAlert };
+const icons = { success: CircleCheck, info: Info, warning: TriangleAlert, error: CircleAlert };
 const iconColor = {
   success: "text-status-success-text",
   info: "text-status-info-text",
+  warning: "text-status-warning-text",
   error: "text-status-danger-text",
 };
 
@@ -88,7 +90,7 @@ function ToastList() {
         swipeDirection={direction === "rtl" ? "left" : "right"}
         className={cn(
           "absolute top-0 inset-e-0 flex w-max max-w-[min(30rem,calc(100vw-3rem))] items-center gap-2 rounded-lg border border-border-default bg-bg-surface px-3 py-2 shadow-popover",
-          "translate-x-(--toast-swipe-movement-x) transition-[opacity,translate] duration-200 data-ending-style:opacity-0 data-starting-style:-translate-y-2 data-starting-style:opacity-0",
+          "translate-x-(--toast-swipe-movement-x) transition-[opacity,translate] duration-base data-ending-style:opacity-0 data-starting-style:-translate-y-2 data-starting-style:opacity-0",
           "focus-visible:outline-2 focus-visible:outline-border-focus",
         )}
       >

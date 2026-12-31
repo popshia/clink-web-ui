@@ -7,19 +7,22 @@ import { focusOuter } from "../lib/focus.js";
 
 /** The 16px box. Also used by menu items, where the item itself is the control. */
 export const checkboxBox = cn(
-  "flex size-4 shrink-0 items-center justify-center rounded-xs border border-border-input bg-bg-surface text-text-on-accent transition-colors duration-100",
+  "flex size-4 shrink-0 items-center justify-center rounded-xs border border-border-input bg-bg-surface text-text-on-accent transition-colors duration-fast",
   "data-checked:border-transparent data-checked:bg-accent-default not-data-disabled:data-indeterminate:border-transparent not-data-disabled:data-indeterminate:bg-accent-default",
   "data-disabled:border-border-default data-disabled:bg-bg-disabled data-disabled:text-text-disabled",
+  "not-data-disabled:data-invalid:border-status-danger-default not-data-disabled:data-checked:data-invalid:bg-status-danger-default not-data-disabled:data-indeterminate:data-invalid:bg-status-danger-default",
 );
 
 export interface CheckboxProps extends Omit<BaseCheckbox.Root.Props, "className" | "children"> {
   /** Write it as a positive statement. Without it, set `aria-label`. */
   label?: React.ReactNode;
+  /** Shows the error color. Say below the checkbox how to fix it. Inside a Field, set `error` on the Field instead. */
+  invalid?: boolean;
   className?: string;
 }
 
 /** Turns one option on or off, or picks several from a list. `indeterminate` means some, not all. */
-export function Checkbox({ label, disabled, className, ...props }: CheckboxProps) {
+export function Checkbox({ label, invalid, disabled, className, ...props }: CheckboxProps) {
   return (
     <label
       className={cn(
@@ -31,11 +34,12 @@ export function Checkbox({ label, disabled, className, ...props }: CheckboxProps
     >
       <BaseCheckbox.Root
         disabled={disabled}
+        {...(invalid && { "data-invalid": "", "aria-invalid": true })}
         className={cn(
           checkboxBox,
           focusOuter,
-          "group-hover/checkbox:not-data-disabled:data-unchecked:not-data-indeterminate:border-accent-default group-hover/checkbox:not-data-disabled:data-unchecked:not-data-indeterminate:bg-accent-subtle",
-          "group-hover/checkbox:not-data-disabled:data-checked:bg-accent-hover group-hover/checkbox:not-data-disabled:data-indeterminate:bg-accent-hover",
+          "group-hover/checkbox:not-data-disabled:not-data-invalid:data-unchecked:not-data-indeterminate:border-accent-default group-hover/checkbox:not-data-disabled:not-data-invalid:data-unchecked:not-data-indeterminate:bg-accent-subtle",
+          "group-hover/checkbox:not-data-disabled:not-data-invalid:data-checked:bg-accent-hover group-hover/checkbox:not-data-disabled:not-data-invalid:data-indeterminate:bg-accent-hover",
         )}
         {...props}
       >
