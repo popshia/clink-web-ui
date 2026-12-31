@@ -4,9 +4,29 @@ Until version 1.0.0, a new release can change how a component is used. This page
 
 ## Next release
 
+The colors, states and motion of the Figma library of December 31, 2026.
+
+**New**
+
+- Error states: `invalid` on `Checkbox`, and `error` with a text on `RadioGroup` and `ChoiceCardGroup`
+- `DataTable`: `error` and `onRetry` for rows that did not load
+- `BarChart`: an axis with grid lines, and `current` marks the hour, day or month in progress. `currentLabel` and `formatTick` change the texts, and `axis={false}` leaves the axis out. A week shows the names of all seven days.
+- `toast.warning`
+- Motion classes: `duration-fast`, `duration-base` and `duration-slow`. All of them are 0 ms when the computer asks for reduced motion.
+
 **Changed**
 
-- Your editor now explains every prop when you point at it. How the components look and work stays the same.
+- Colors: in dark mode, the accent of C-LINK is a little lighter, and Grobest has new accent colors. In light mode, selected rows of Grobest have a new color under the pointer.
+- `BarChart` with two series draws the second one as an outline. The color `muted` is always an outline.
+- `LineChart` shows four labels, spread evenly from the first to the last, when there are more than six.
+- `DataTable` shows four gray rows while it loads. The text below the table says the total first, such as `共 1,284 筆・第 1–20 筆`.
+- `FilePicker` keeps its text while a file is over it. The built-in text `releaseFile` is gone, so remove it if you pass your own.
+- `Select` shows the focus ring while its list is open.
+- Your editor now explains every prop when you point at it.
+
+**Fixed**
+
+- `Calendar` and `DatePicker`: when today is selected, its number is readable again.
 
 ## 0.4.0
 

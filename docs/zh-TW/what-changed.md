@@ -4,9 +4,29 @@
 
 ## 下一個版本
 
+加入 2026 年 12 月 31 日 Figma 元件庫的顏色、狀態和動態效果。
+
+**新增**
+
+- 錯誤狀態：`Checkbox` 的 `invalid`，以及 `RadioGroup` 和 `ChoiceCardGroup` 可以加上文字的 `error`
+- `DataTable`：資料讀取失敗時使用 `error` 和 `onRetry`
+- `BarChart`：加上座標軸和格線，`current` 會標示目前這個小時、這一天或這個月。`currentLabel` 和 `formatTick` 可以改變文字，`axis={false}` 會拿掉座標軸。以一週為單位時，七天的名稱都會顯示。
+- `toast.warning`
+- 動態效果的 class：`duration-fast`、`duration-base` 和 `duration-slow`。電腦設定為減少動態效果時，全部變成 0 ms。
+
 **變更**
 
-- 在編輯器中把滑鼠移到屬性上，都會顯示說明。元件的外觀和行為不變。
+- 顏色：在暗色模式中，C-LINK 的主色稍微變亮，Grobest 有新的主色。在亮色模式中，滑過 Grobest 已選取的列時有新的顏色。
+- `BarChart` 有兩個數列時，第二個畫成外框。顏色 `muted` 一律畫成外框。
+- `LineChart` 超過六個標籤時，從第一個到最後一個平均顯示四個。
+- `DataTable` 載入時顯示四列灰色形狀。表格下方的文字先顯示總數，例如「共 1,284 筆・第 1–20 筆」。
+- 檔案拖曳到 `FilePicker` 上方時，文字保持不變。內建文字 `releaseFile` 已移除，如果你有傳入自己的版本，請刪除。
+- `Select` 的清單打開時會顯示焦點外框。
+- 在編輯器中把滑鼠移到屬性上，都會顯示說明。
+
+**修正**
+
+- `Calendar` 和 `DatePicker`：選取今天時，可以再次看清楚日期數字。
 
 ## 0.4.0
 
